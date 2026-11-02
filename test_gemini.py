@@ -18,7 +18,7 @@ client = genai.Client(api_key=api_key)
 # Send a simple test request
 response = client.models.generate_content(
     model=model,
-    contents="Reply with exactly: PathwayAI API test successful."
+    contents="Reply with exactly: TigerTrack API test successful."
 )
 
 print("Model used: " + model)
