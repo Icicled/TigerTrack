@@ -46,3 +46,8 @@ streamlit run app.py
 Note: You must have Python 3.15 installed. To access the virtual environment to run the app use the command below in the project folder:
 
 .\.venv\Scripts\Activate.ps1
+
+
+To run the evaluation builder to create the mock dataset run from the main project folder:
+
+py -m streamlit run evaluation\evaluation_builder.py
