@@ -1,0 +1,793 @@
+[
+  {
+    "case_id": "TRANSFER_01",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "What classes at CCBC fulfill Towson\u2019s COSC 175 requirement?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "EQUIVALENT_FOUND",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "CSIT 111 -> COSC 175",
+        "CSIT 214 -> COSC 175",
+        "CSIT 216 -> COSC 175"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "CSIT 111 fulfills COSC 175 per line 384 of the CCBC Transfer Equivalency spreadsheet.  \nCSIT 214 fulfills COSC 175 per line 403 of the CCBC Transfer Equivalency spreadsheet.  \nCSIT 216 fulfills COSC 175 per line 405 of the CCBC Transfer Equivalency spreadsheet."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "384, 403, 405",
+      "pages": null,
+      "url": null
+    },
+    "notes": "CSIT 111 requires course exception for Core placement. Does not satisfy Core for current Towson University students. Core 4."
+  },
+  {
+    "case_id": "TRANSFER_02",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "I\u2019ve received credit at CCBC for CSIT 214. Does a course equivalent exist at Towson University?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": [
+        "CSIT 214"
+      ]
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "EQUIVALENT_FOUND",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "CSIT 214 -> COSC 175"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "CSIT 214 fulfills COSC 175 per line 403 of the CCBC Transfer Equivalency spreadsheet."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Speadsheet",
+      "location_type": "rows",
+      "location": "403",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "TRANSFER_03",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "Is CSIT 211 at CCBC equivalent to Towson University\u2019s CIS 211?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "ELECTIVE_CREDIT",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "CSIT 211 -> COSC TLL",
+        "CSIT 210 + CSIT 211 -> COSC 236 + COSC 237"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "No. CSIT 211 at CCBC is not directly equivalent to Towson University\u2019s CIS 211.\n\nPer row 401 of the CCBC Transfer Equivalency, CSIT 211 by itself transfers as a lower-level COSC elective. When CSIT 210 and CSIT 211 are both completed and satisfy the applicable transfer conditions, the combination transfers as Towson\u2019s COSC 236 and COSC 237."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "401",
+      "pages": null,
+      "url": null
+    },
+    "notes": "CSIT210 and CSIT211 = COSC236 and COSC237. Information Technology majors who take CSIT 210 will receive ITEC 236 (CSIT 211 transfers as ITEC TLL)"
+  },
+  {
+    "case_id": "TRANSFER_04",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "What class at CCBC is equivalent to Towson University\u2019s COSC 236?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "ELECTIVE_CREDIT",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "There is not a single CCBC course that directly transfers as Towson University\u2019s COSC 236.",
+        "CSIT 210 by itself transfers as lower-level COSC elective credit. To receive COSC 236 and COSC 237 equivalency, the student must complete both CSIT 210 and CSIT 211 under the applicable transfer conditions."
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "There is not a single CCBC course that directly transfers as Towson University\u2019s COSC 236.\n\nPer row 400 of the CCBC Transfer Equivalency spreadsheet, CSIT 210 by itself transfers as lower-level COSC elective credit. To receive COSC 236 and COSC 237 equivalency, the student must complete both CSIT 210 and CSIT 211 under the applicable transfer conditions."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "400",
+      "pages": null,
+      "url": null
+    },
+    "notes": "CSIT210 and CSIT211 = COSC236 and COSC237. Information Technology majors who take CSIT 210 will receive ITEC 236 (CSIT 211 transfers as ITEC TLL)."
+  },
+  {
+    "case_id": "TRANSFER_05",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "What class can be taken at CCBC to give me transfer credit for Towson University\u2019s CIS 377?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "EQUIVALENT_FOUND",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "CSIT 161 -> CIS 377",
+        "DCOM 258 -> CIS 377"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "CSIT 161 fulfills CIS 377 per line 398 of the CCBC Transfer Equivalency spreadsheet.\nDCOM 258 fulfills CIS 377 per line 405 of the CCBC Transfer Equivalency spreadsheet."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "398, 488",
+      "pages": null,
+      "url": null
+    },
+    "notes": "Lower level version of upper level course at receiving institution. Student may still need to complete upper division requirement. Due to possible course overlap, student may not take the upper level course listed."
+  },
+  {
+    "case_id": "TRANSFER_06",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "I need credit for Towson University\u2019s Math 231 class. Is Math 163 at CCBC equivalent?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "EQUIVALENT_FOUND",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "MATH 153 -> MATH 253"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "MATH 153 at CCBC fulfills MATH 253 at Towson University per line 892 of the CCBC Transfer Equivalency spreadsheet."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "892",
+      "pages": null,
+      "url": null
+    },
+    "notes": "Core 3"
+  },
+  {
+    "case_id": "TRANSFER_07",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "I need to take a class that is equivalent to Towson University\u2019s Discrete Mathematics class. What class at CCBC is equivalent?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "EQUIVALENT_FOUND",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "MATH 243 -> 263"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "MATH 243 at CCBC fulfills MATH 263 at Towson University per line 896 of the CCBC Transfer Equivalency spreadsheet."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "896",
+      "pages": null,
+      "url": null
+    },
+    "notes": "Requires course exception for Core placement.  Does not satisfy Core for current Towson University students. Core 3."
+  },
+  {
+    "case_id": "TRANSFER_08",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "Math 273 at Towson University is Calculus 1. Does CCBC have a course equivalent?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "EQUIVALENT_FOUND",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "MATH 251 -> MATH 273"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "MATH 251 at CCBC fulfills MATH 273 at Towson University per line 897 of the CCBC Transfer Equivalency spreadsheet."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "897",
+      "pages": null,
+      "url": null
+    },
+    "notes": "Core 3"
+  },
+  {
+    "case_id": "TRANSFER_09",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "I\u2019ve taken DCOM 258. Is there a Towson University course equivalent?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "EQUIVALENT_FOUND",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "DCOM 258 -> CIS 377"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "DCOM 258 fulfills CIS 377 per line 405 of the CCBC Transfer Equivalency spreadsheet."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "405",
+      "pages": null,
+      "url": null
+    },
+    "notes": "Lower level version of upper level course at receiving institution. Student may still need to complete upper division requirement. Due to possible course overlap, student may not take the upper level course listed."
+  },
+  {
+    "case_id": "TRANSFER_10",
+    "category": "Transfer",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "Once I transfer to Towson, I will be required to take CIS 211. Does CCBC have an equivalent course that I can take for credit?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": "CCBC",
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "TRANSFER_EQUIVALENCY",
+      "expected_status": "EQUIVALENT_FOUND",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [
+        "CSIT 142 -> CIS 211"
+      ],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "CSIT 142 fulfills CIS 211 per line 394 of the CCBC Transfer Equivalency spreadsheet."
+    },
+    "source": {
+      "title": "CCBC Transfer Equivalency Spreadsheet",
+      "location_type": "rows",
+      "location": "394",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_01",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What is the prerequisite course at Towson University for Math 263?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_LOOKUP",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [
+        "COSC 236"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "COSC 236 is the prerequisite of MATH 263 per page 660 of the 2026-27 Towson University 2026-2027 Undergraduate Catalog."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "660",
+      "pages": "660",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_02",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Is there a class I need to take before COSC 236?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_LOOKUP",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [
+        "COSC 175",
+        "AND one of:",
+        "MATH 115",
+        "MATH 117",
+        "MATH 119",
+        "MATH 211",
+        "MATH 231 or ECON 205",
+        "MATH 273",
+        "MATH 274",
+        "MATH 275",
+        "Qualifying Math Placement Exam score"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "Yes. COSC 175 is required before COSC 236. COSC 236 also requires at least one qualifying mathematics course or a qualifying score on the Math Placement Exam, according to the COSC 236 course description on page 568 of the Towson University 2026-2027 Undergraduate Catalog."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "568",
+      "pages": "568",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_03",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "I\u2019ve taken a COSC 236 course equivalent at my current school. Can I use that transferred course to satisfy the prerequisite for COSC 237 at Towson University?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_ELIGIBILITY",
+      "expected_status": "NOT_SATISFIED",
+      "expected_prerequisites": [
+        "COSC 236 \u2014 COSC 236 and COSC 237 must be taken together at the same institution"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [
+        "COSC 236 completed at the same institution as COSC 237"
+      ],
+      "catalog_findings": [],
+      "explanation": "No. Although COSC 236 is a prerequisite for COSC 237, a transferred COSC 236 equivalent cannot be used to satisfy that prerequisite for COSC 237 at Towson. The 2026-2027 Undergraduate Catalog states that COSC 236 and COSC 237 must be taken together at the same institution."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "363-365",
+      "pages": "363-365",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_04",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "I\u2019m taking CIS 379 and CIS 458 now. What CIS courses will I be eligible to take next semester?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [
+        "CIS 379",
+        "CIS 458"
+      ],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_ELIGIBILITY",
+      "expected_status": "SATISFIED",
+      "expected_prerequisites": [
+        "CIS 426: CIS 379 or ITEC 411",
+        "CIS 435: CIS 379 or ITEC 345",
+        "CIS 436: CIS 379 or ITEC 411",
+        "CIS 440: CIS 379 or ITEC 411",
+        "CIS 445: CIS 379 or ITEC 411",
+        "CIS 475: (CIS 379 or ITEC 411) and CIS 458",
+        "CIS 479: CIS 379"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "Assuming the student successfully completes CIS 379 and CIS 458, they will satisfy the stated prerequisite conditions for CIS 426, CIS 435, CIS 436, CIS 440, CIS 445, CIS 475, and CIS 479 according to page 567 of the Towson University 2026-2027 Undergraduate Catalog.\n\nAccording to page 566 of the Towson University 2026-2027 Undergraduate Catalog, CIS 425 should not be listed as eligible because it also requires MATH 231, and the question does not provide enough information to determine whether that requirement has been satisfied."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "566-567",
+      "pages": "566-567",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_05",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "I\u2019m taking CIS 211 and COSC 237 currently. What CIS courses will I be eligible to take next semester?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [
+        "CIS 211",
+        "COSC 237"
+      ],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_ELIGIBILITY",
+      "expected_status": "SATISFIED",
+      "expected_prerequisites": [
+        "CIS 239: COSC 236 and CIS 211",
+        "CIS 334: COSC 237",
+        "CIS 379: CIS 211 and COSC 237; MATH 263 may be taken concurrently"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [
+        "CIS 379: MATH 263, unless taken concurrently"
+      ],
+      "catalog_findings": [],
+      "explanation": "Assuming the student successfully completes CIS 211 and COSC 237, they will be eligible to take CIS 239 and CIS 334 according to page 566 of the Towson University 2026-2027 Undergraduate Catalog. CIS 239 requires CIS 211 and COSC 236; according to page 568 of the Towson University 2026-2027 Undergraduate Catalog, COSC 236 can be inferred as previously satisfied because it is a prerequisite for the student's current COSC 237 enrollment. CIS 334 requires COSC 237 according to page 566 of the Towson University 2026-2027 Undergraduate Catalog.\n\nThe student may also take CIS 379 if MATH 263 has already been completed or is taken concurrently with CIS 379. CIS 379 requires CIS 211 and COSC 237, with MATH 263 permitted concurrently according to page 566 of the Towson University 2026-2027 Undergraduate Catalog."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "566, 568",
+      "pages": "566, 568",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_06",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "I need to take CIS 350. What classes do I need to complete before taking it?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_LOOKUP",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [
+        "Option 1:",
+        "CIS 239",
+        "AND",
+        "(CIS 334 OR COSC 336)",
+        "OR",
+        "Option 2:",
+        "ITEC 315",
+        "AND",
+        "ITEC 325"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "According to page 566 of the Towson University 2026-2027 Undergraduate Catalog, CIS 350 has two prerequisite pathways. A student must complete either CIS 239 together with CIS 334 or COSC 336, or complete both ITEC 315 and ITEC 325."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "566",
+      "pages": "566",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_07",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Are there any prerequisites for CIS 211?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_LOOKUP",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "According to page 566 of the Towson University 2026-2027 Undergraduate Catalog, there are no prerequisites for CIS 211."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "566",
+      "pages": "566",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_08",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What prerequisites exist for COSC 237?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_LOOKUP",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [
+        "COSC 236",
+        "AND",
+        "(MATH 211 OR MATH 273)"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "According to page 568 of the Towson University 2026-2027 Undergraduate Catalog, COSC 237 requires COSC 236 and either MATH 211 or MATH 273. A student must satisfy COSC 236 plus one of the two listed mathematics prerequisites."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "568",
+      "pages": "568",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_09",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Are there prerequisites for CIS 377?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_LOOKUP",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [
+        "major or minor in CIS, COSC, CSMA, or ITEC with sophomore or higher standing."
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "According to page 568 of the Towson University 2026-2027 Undergraduate Catalog, there are no course prerequisites, but you must have a major or minor in CIS, COSC, CSMA, or ITEC, as well as sophomore or higher standing."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "566",
+      "pages": "566",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_10",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What classes do I need to complete to do my CIS Capstone?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_LOOKUP",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [
+        "CIS 379 or ITEC 411, AND CIS 458. CIS 435 is also a corequisite."
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "According to page 567 of the Towson University 2026-2027 Undergraduate Catalog, the prerequisites of CIS 379 or ITEC 411, as well as CIS 458. CIS 435 is also a corequisite."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "567",
+      "pages": "567",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "PREREQUISITE_11",
+    "category": "Prerequisite",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "I\u2019m taking CIS 211 and COSC 237 currently. What classes will I be eligible to take next semester?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [
+        "CIS 211",
+        "COSC 237"
+      ],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_ELIGIBILITY",
+      "expected_status": "SATISFIED",
+      "expected_prerequisites": [
+        "CIS 239: COSC 236 AND CIS 211",
+        "CIS 334: COSC 237",
+        "ITEC 217: CIS 211",
+        "ITEC 231: CIS 211 AND (COSC 236 OR ITEC 236)",
+        "ITEC 236: COSC 175 AND MATH 115 or higher",
+        "ITEC 250: COSC 236 OR ITEC 236",
+        "ITEC 270: 6 units of ITEC, CIS, and/or COSC",
+        "ITEC 274: COSC 236 OR ITEC 236",
+        "ITEC 336: CIS 211; corequisite COSC 236 OR ITEC 236",
+        "CIS 379: CIS 211 AND COSC 237; MATH 263 may be taken concurrently",
+        "ITEC 315: CIS 211 AND MATH 263 AND (COSC 236 OR ITEC 236); MATH 263 may be taken concurrently"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "Assuming successful completion of CIS 211 and COSC 237, according to page 566, 568, and 634-635 of the Towson University 2026-2027 Undergraduate Catalog, the student can be confirmed eligible for CIS 239, CIS 334, ITEC 217, ITEC 231, ITEC 236, ITEC 250, ITEC 270, ITEC 274, and ITEC 336.\n\nAccording to page 567 of the Towson University 2026-2027 Undergraduate Catalog, current enrollment in COSC 237 also establishes that the prerequisite requirements for COSC 236 and either MATH 211 or MATH 273 have previously been satisfied. This prerequisite chain supports the eligibility determinations above.\n\nCIS 379 and ITEC 315 are conditionally available if MATH 263 has already been completed or is taken concurrently. Courses requiring additional prerequisites not established by the scenario should not be reported as eligible."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "566, 568, 634-635",
+      "pages": "566, 568, 634-635",
+      "url": null
+    },
+    "notes": null
+  }
+]

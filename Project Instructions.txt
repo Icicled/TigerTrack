@@ -51,3 +51,7 @@ Note: You must have Python 3.15 installed. To access the virtual environment to 
 To run the evaluation builder to create the mock dataset run from the main project folder:
 
 py -m streamlit run evaluation\evaluation_builder.py
+
+To run the evaluation runner to get/grade model responses run from the main project folder:
+
+py -m streamlit run evaluation\evaluation_runner.py
