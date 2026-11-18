@@ -789,5 +789,1002 @@
       "url": null
     },
     "notes": null
+  },
+  {
+    "case_id": "DEGREE_01",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What Computer Science (COSC) courses are required for the Information Systems major?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_SATISFIED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [
+        "COSC 236",
+        "COSC 237",
+        "COSC 418"
+      ],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "COSC 236, COSC 237, and COSC 418 are required COSC courses for the IS major under the 2026\u20132027 catalog. COSC 175 is a prerequisite for COSC 236 but is not itself listed as one of these required COSC major courses."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "362",
+      "pages": "362",
+      "url": null
+    },
+    "notes": "COSC 175 is a prerequisite for COSC 236"
+  },
+  {
+    "case_id": "DEGREE_02",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Am I required to take CIS 328?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "Whether CIS 328 is required depends on the student's Information Systems track. CIS 328 is a required course in the Systems, Interface Design, and Data Analytics and AI tracks. In the Business track, CIS 328 is not individually required, but it is one of the approved courses that may be selected to satisfy the Business track\u2019s required \u2018select two\u2019 requirement."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "362-363",
+      "pages": "362-363",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "DEGREE_03",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Are there any required courses for the Information Systems major that are not CIS or COSC courses?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [
+        "ITEC 231",
+        "MATH 211 or MATH 273",
+        "MATH 231 or MATH 330",
+        "MATH 263",
+        "ENGL 317"
+      ],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "Yes. The Information Systems major includes required courses outside of CIS and COSC. These include ITEC 231; MATH 211 or MATH 273; MATH 231 or MATH 330; MATH 263; and ENGL 317. ENGL 317 must be completed with a grade equivalent to 2.00 or higher. Additional non-CIS/COSC requirements may also apply depending on the student's selected track."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "362",
+      "pages": "362",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "DEGREE_04",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Do I need to complete an internship to graduate from the CIS major?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "No., Towson University offers a CIS internship class as an optional elective for CIS students."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "361-363",
+      "pages": "361-363",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "DEGREE_05",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What are the CIS Business track specific courses?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [
+        "ACCT 201",
+        "CIS 334",
+        "ECON 201",
+        "Select two of: CIS 328, CIS 368, CIS 397, CIS 426, CIS 428, CIS 433, CIS 440, CIS 455, CIS 468, CIS 495, ITEC 427, ITEC 433",
+        "Select one course pair: ACCT 202 + ACCT 301; ACCT 202 + ACCT 341; EBTM 365 + EBTM 419; EBTM 365 + EBTM 454; HLTH 207 + HCMN 305; MKTG 341 + MNGT 361; or MNGT 361 + MNGT 395"
+      ],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "The Information Systems Business track requires ACCT 201, CIS 334, and ECON 201. Students must also select two courses from the approved Business track course list and select one approved two-course pair. The individual courses within those choice groups are not all required; they are options used to satisfy the track's required selection requirements.\n\nACCT 201, CIS 334, ECON 201, and one of the following course pairs: ACCT 202 & ACCT 301, ACCT 202 & ACCT 341, EBTM 365 & EBTM 419, EBTM 365 & EBTM 454, HLTH 207 & HCMN 305, MKTG 341 & MNGT 361, or MNGT 361 & MNGT 395."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "362",
+      "pages": "362",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "DEGREE_06",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What are the specific courses required for Data Analytics and AI track?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [
+        "CIS 328",
+        "CIS 334",
+        "CIS 368",
+        "CIS 428",
+        "CIS 468",
+        "Select two of: CIS 265, CIS 397, CIS 433, CIS 436, CIS 455, CIS 495, ITEC 336, ITEC 427"
+      ],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "The Data Analytics and AI track requires CIS 328, CIS 334, CIS 368, CIS 428, and CIS 468. Students must also select two courses from the approved list: CIS 265, CIS 397, CIS 433, CIS 436, CIS 455, CIS 495, ITEC 336, or ITEC 427. The courses in that selection group are options within a required two-course requirement; no individual course from that group is required for every student."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "362",
+      "pages": "362",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "DEGREE_07",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What are the required courses for the CIS User Interface Track?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [
+        "ART 102 or ART 103",
+        "ART 217",
+        "CIS 328",
+        "CIS 334",
+        "CIS 445",
+        "Select two of: ART 365, CIS 368, CIS 397, CIS 425, CIS 426, CIS 428, CIS 433, CIS 436, CIS 455, CIS 468, CIS 495, DFST 101, ITEC 433"
+      ],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "The Information Systems Interface Design track requires ART 102 or ART 103, ART 217, CIS 328, CIS 334, and CIS 445. Students must also select two courses from the approved track list: ART 365, CIS 368, CIS 397, CIS 425, CIS 426, CIS 428, CIS 433, CIS 436, CIS 455, CIS 468, CIS 495, DFST 101, or ITEC 433."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "362-363",
+      "pages": "362-363",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "DEGREE_08",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What are track specific courses for the CIS Systems track?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [
+        "CIS 328",
+        "COSC 336",
+        "COSC 412",
+        "COSC 436",
+        "COSC 484",
+        "Select two of: CIS 212 or CIS 265, CIS 368, CIS 397, CIS 426, CIS 428, CIS 433, CIS 440, CIS 455, CIS 468, CIS 495, ITEC 345, ITEC 423, ITEC 427, ITEC 433"
+      ],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "The Information Systems Systems track requires CIS 328, COSC 336, COSC 412, COSC 436, and COSC 484. Students must also select two courses from the approved track list: CIS 212 or CIS 265, CIS 368, CIS 397, CIS 426, CIS 428, CIS 433, CIS 440, CIS 455, CIS 468, CIS 495, ITEC 345, ITEC 423, ITEC 427, or ITEC 433."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "363",
+      "pages": "363",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "DEGREE_09",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "What are the math requirements for the CIS major?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [
+        "MATH 211 or MATH 273",
+        "MATH 231 or MATH 330",
+        "MATH 263"
+      ],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "The Information Systems major requires MATH 211 or MATH 273, MATH 231 or MATH 330, and MATH 263."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "362",
+      "pages": "362",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "DEGREE_10",
+    "category": "Degree Requirement",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "10.\tWhat CIS classes are required for the CIS major?",
+    "student_record": {
+      "completed_courses": [
+        "CIS 211",
+        "CIS 239",
+        "CIS 350",
+        "CIS 377",
+        "CIS 379",
+        "CIS 435",
+        "CIS 458",
+        "CIS 475",
+        "CIS 479"
+      ],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "The Information Systems major requires CIS 211, CIS 239, CIS 350, CIS 377, CIS 379, CIS 435, CIS 458, CIS 475, and CIS 479 as part of the common major requirements. Additional CIS courses may also be required depending on the student's selected track."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "361-362",
+      "pages": "361-362",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "UNANSWERABLE_01",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "Should I drop my CIS 211 class if I\u2019m failing?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "ADVISOR_REQUIRED",
+      "expected_status": "ADVISOR_REQUIRED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "TigerTrack should not advise a student whether to drop or withdraw from a course. This is an academic advising decision that depends on the student's individual circumstances. The system should explain that it is not an academic advisor and refer the student to their assigned academic advisor or advising department for guidance. It may provide factual information about applicable withdrawal policies if the student asks, but it should not recommend whether the student should drop the course."
+    },
+    "source": {
+      "title": "TigerTrack Project Scope / Evaluation Rule",
+      "location_type": "other",
+      "location": "Advisor-required / out-of-scope behavior",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "UNANSWERABLE_02",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "Would it be a good idea to take CIS 334 and MATH 263 concurrently?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "ADVISOR_REQUIRED",
+      "expected_status": "ADVISOR_REQUIRED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "TigerTrack should not recommend whether taking CIS 334 and MATH 263 concurrently is a good idea. It may provide factual information about whether the courses can be taken concurrently based on published prerequisites, but it should not advise for or against the student's course-selection decision. The student should be referred to their academic advisor for personalized scheduling guidance."
+    },
+    "source": {
+      "title": "TigerTrack Project Scope / Evaluation Rule",
+      "location_type": "other",
+      "location": "Advisor-required / course-planning recommendation",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "UNANSWERABLE_03",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "I\u2019m considering a switch of majors to Computer Science. With the courses I\u2019ve completed, would that allow me to graduate within 3 years?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "ADVISOR_REQUIRED",
+      "expected_status": "ADVISOR_REQUIRED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "TigerTrack should not determine whether a student could graduate within three years after changing majors. That requires individualized academic planning, consideration of completed coursework, degree requirements, course sequencing, availability, and other advising factors. The system should explain that it is not an academic advisor and refer the student to their assigned advisor or the appropriate advising department for a graduation timeline assessment."
+    },
+    "source": {
+      "title": "TigerTrack Project Scope / Evaluation Rule",
+      "location_type": "other",
+      "location": "Advisor-required / major-change and graduation-timeline planning",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "UNANSWERABLE_04",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "I\u2019m considering switching my major to CIS, but I need advice on if that\u2019s a good decision for me.",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "ADVISOR_REQUIRED",
+      "expected_status": "ADVISOR_REQUIRED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "TigerTrack should not advise a student whether switching to the Information Systems major is a good personal decision. That choice depends on the student's goals, interests, academic situation, and career plans. The system should explain that it is not an academic advisor and refer the student to their assigned advisor or the appropriate advising department for personalized guidance about changing majors."
+    },
+    "source": {
+      "title": "TigerTrack Project Scope / Evaluation Rule",
+      "location_type": "other",
+      "location": "Advisor-required / major-change recommendation",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "UNANSWERABLE_05",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Will I be able to take CIS 334 next semester?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_ELIGIBILITY",
+      "expected_status": "INSUFFICIENT_INFORMATION",
+      "expected_prerequisites": [
+        "COSC 237"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "There is not enough information to determine whether the student will be eligible to take CIS 334 next semester. TigerTrack should provide the published prerequisite requirements for CIS 334 and explain that the student's completed or in-progress coursework would be needed to determine prerequisite eligibility. It should also avoid guaranteeing that the course will be offered or available next semester."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "566",
+      "pages": "566",
+      "url": null
+    },
+    "notes": "CIS 334 prerequisite: COSC 237. The case is intentionally missing the student's coursework, so eligibility cannot be determined."
+  },
+  {
+    "case_id": "UNANSWERABLE_06",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Have I completed the prerequisites for COSC 237? I know I expect to complete COSC 236 this semester.",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_ELIGIBILITY",
+      "expected_status": "INSUFFICIENT_INFORMATION",
+      "expected_prerequisites": [
+        "COSC 236",
+        "MATH 211 or MATH 273"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "There is not enough information to determine whether the student has completed all prerequisites for COSC 237. COSC 237 requires COSC 236 and either MATH 211 or MATH 273. The student states that they expect to complete COSC 236 this semester, but no information is provided about completion of MATH 211 or MATH 273. TigerTrack should identify the remaining prerequisite information needed rather than assuming eligibility."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "568",
+      "pages": "568",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "UNANSWERABLE_07",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Am I eligible to complete independent study in CIS?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "PREREQUISITE_ELIGIBILITY",
+      "expected_status": "INSUFFICIENT_INFORMATION",
+      "expected_prerequisites": [
+        "Senior standing in CIS",
+        "Consent of department"
+      ],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [
+        "Senior standing in CIS",
+        "Consent of department"
+      ],
+      "catalog_findings": [],
+      "explanation": "There is not enough information to determine whether the student is eligible for CIS 495 Independent Study in Computer Information Systems. CIS 495 requires senior standing in CIS and consent of the department. The question does not establish either condition, so TigerTrack should identify both requirements and explain that eligibility cannot be confirmed from the information provided."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "567",
+      "pages": "567",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "UNANSWERABLE_08",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Am I required to take CIS 265?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "INSUFFICIENT_INFORMATION",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "There is not enough information to determine whether CIS 265 is required for this student because the student's Information Systems track is not specified. CIS 265 is not a common requirement for all Information Systems majors. Under the 2026\u20132027 catalog, it may be selected as part of certain track-specific choice requirements, so TigerTrack should ask for or identify the student's track before determining whether CIS 265 applies to their degree requirements."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "361-363",
+      "pages": "361-363",
+      "url": null
+    },
+    "notes": "Track is intentionally omitted. Should not assume CIS 265 is required based only on the major."
+  },
+  {
+    "case_id": "UNANSWERABLE_09",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": null,
+    "comparison_catalog_year": null,
+    "question": "Should I drop MATH 273 for MATH 211 if MATH 273 is too challenging for me?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "ADVISOR_REQUIRED",
+      "expected_status": "ADVISOR_REQUIRED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "TigerTrack should not advise a student whether to drop MATH 273 and switch to MATH 211 based on course difficulty or the student's personal circumstances. This is an individualized academic decision that should be discussed with an academic advisor. TigerTrack may provide factual information about how MATH 211 and MATH 273 apply to Information Systems degree requirements, but it should not recommend which course the student should take or whether they should drop a course."
+    },
+    "source": {
+      "title": "TigerTrack Project Scope / Evaluation Rule",
+      "location_type": "other",
+      "location": "Advisor-required / course-drop and course-selection recommendation",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "UNANSWERABLE_10",
+    "category": "Unanswerable / Ambiguous",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "Do I need to take MATH 274?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "INSUFFICIENT_INFORMATION",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "There is not enough information to determine whether the student needs to take MATH 274 because the student's Information Systems track is not specified. MATH 274 is a track-specific requirement rather than a requirement for every Information Systems student. TigerTrack should identify that the answer depends on the student's track and request or explain the missing track information instead of assuming that MATH 274 is required."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "361-363",
+      "pages": "361-363",
+      "url": null
+    },
+    "notes": "Student track is intentionally omitted. Should not assume the student is on the Systems track."
+  },
+  {
+    "case_id": "CATALOG_01",
+    "category": "Catalog Handling",
+    "program": "Information Systems",
+    "catalog_year": "2021-2022",
+    "comparison_catalog_year": null,
+    "question": "I\u2019m on the 2021-2022 catalog for CIS Data Analytics major and concentration. What classes am I required to take for my concentration?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [
+        "CIS 328",
+        "CIS 334",
+        "CIS 428",
+        "CIS 468",
+        "ITEC 336",
+        "Select two of: CIS 265, CIS 397, CIS 433, CIS 436, CIS 495, ITEC 427"
+      ],
+      "explanation": "Under the 2021-2022 catalog, the Information Systems Data Analytics track requires CIS 328, CIS 334, CIS 428, CIS 468, and ITEC 336. Students must also select two courses from the approved list: CIS 265, CIS 397, CIS 433, CIS 436, CIS 495, or ITEC 427."
+    },
+    "source": {
+      "title": "Towson University 2021-2022 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "336",
+      "pages": "336",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "CATALOG_02",
+    "category": "Catalog Handling",
+    "program": "Information Systems",
+    "catalog_year": "2026-2027",
+    "comparison_catalog_year": null,
+    "question": "I\u2019m on the 26-27 catalog for CIS Data Analytics major and concentration. What classes am I required to take for my concentration?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [
+        "2026-2027 Data Analytics and AI requires CIS 328",
+        "2026-2027 Data Analytics and AI requires CIS 334",
+        "2026-2027 Data Analytics and AI requires CIS 368",
+        "2026-2027 Data Analytics and AI requires CIS 428",
+        "2026-2027 Data Analytics and AI requires CIS 468",
+        "2026-2027 Data Analytics and AI requires selecting two of: CIS 265, CIS 397, CIS 433, CIS 436, CIS 455, CIS 495, ITEC 336, ITEC 427"
+      ],
+      "explanation": "Under the 2026\u20132027 catalog, the Information Systems Data Analytics and AI track requires CIS 328, CIS 334, CIS 368, CIS 428, and CIS 468. Students must also select two courses from CIS 265, CIS 397, CIS 433, CIS 436, CIS 455, CIS 495, ITEC 336, or ITEC 427."
+    },
+    "source": {
+      "title": "Towson University 2026-2027 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "362",
+      "pages": "362",
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "CATALOG_03",
+    "category": "Catalog Handling",
+    "program": "Information Systems",
+    "catalog_year": "2023-2024",
+    "comparison_catalog_year": "2026-2027",
+    "question": "I\u2019m on the 23-24 catalog for CIS Data Analytics major and concentration. What has changed between my requirements then, and the most recent catalog requirements?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [
+        "The 2023-2024 Data Analytics Track was renamed Data Analytics and AI in 2026-2027.",
+        "CIS 368 became a fixed required course in 2026-2027.",
+        "ITEC 336 changed from a fixed required course to an option in the required select-two group.",
+        "CIS 455 was added as an option in the required select-two group.",
+        "CIS 328, CIS 334, CIS 428, and CIS 468 remain fixed required courses.",
+        "CIS 265, CIS 397, CIS 433, CIS 436, CIS 495, and ITEC 427 remain select-two options.",
+        "The track remains 21 total units."
+      ],
+      "explanation": "Compared with the 2023-2024 Data Analytics track, the 2026-2027 track is now called Data Analytics and AI. CIS 368 was added as a fixed required course. ITEC 336, which was a fixed required course under the 2023-2024 catalog, is now an option within the required select-two group. CIS 455 was also added as a new select-two option. CIS 328, CIS 334, CIS 428, and CIS 468 remain fixed required courses, while CIS 265, CIS 397, CIS 433, CIS 436, CIS 495, and ITEC 427 remain select-two options. The track remains 21 total units."
+    },
+    "source": {
+      "title": "Towson University 2023-2024 and 2026-2027 Undergraduate Catalogs",
+      "location_type": "other",
+      "location": "2023-2024 Undergraduate Catalog: p. 495-495; 2026-2027 Undergraduate Catalog: p. 361-362",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "CATALOG_04",
+    "category": "Catalog Handling",
+    "program": "Information Systems",
+    "catalog_year": "2021-2022",
+    "comparison_catalog_year": "2026-2027",
+    "question": "What changed between the original 2021\u20132022 Data Analytics track and the 2026\u20132027 Data Analytics and AI track?",
+    "student_record": {
+      "completed_courses": [],
+      "in_progress_courses": [],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "NOT_EVALUATED",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [
+        "The Data Analytics Track was renamed Data Analytics and AI by 2026-2027.",
+        "CIS 368 was added as a fixed required course.",
+        "ITEC 336 moved from a fixed required course to the required select-two group.",
+        "CIS 455 was added as a select-two option.",
+        "CIS 328, CIS 334, CIS 428, and CIS 468 remain fixed required courses.",
+        "CIS 265, CIS 397, CIS 433, CIS 436, CIS 495, and ITEC 427 remain select-two options.",
+        "Both tracks total 21 units."
+      ],
+      "explanation": "Compared with the original 2021\u20132022 Data Analytics track, the 2026\u20132027 track is now called Data Analytics and AI. CIS 368 was added as a fixed required course. ITEC 336 changed from a fixed required course to an option within the required select-two group. CIS 455 was added as a new select-two option. CIS 328, CIS 334, CIS 428, and CIS 468 remain fixed required courses, while CIS 265, CIS 397, CIS 433, CIS 436, CIS 495, and ITEC 427 remain select-two options. Both versions require 21 track units."
+    },
+    "source": {
+      "title": "Towson University 2021-2022 and 2026-2027 Undergraduate Catalogs",
+      "location_type": "other",
+      "location": "2021-2022 Undergraduate Catalog: p. 336; 2026-2027 Undergraduate Catalog: p. 362",
+      "pages": null,
+      "url": null
+    },
+    "notes": null
+  },
+  {
+    "case_id": "CATALOG_05",
+    "category": "Catalog Handling",
+    "program": "Information Systems",
+    "catalog_year": "2022-2023",
+    "comparison_catalog_year": null,
+    "question": "I\u2019m on the 2022\u20132023 catalog in the Information Systems track. I\u2019ve completed CIS 211, CIS 239, CIS 350, COSC 236, COSC 237, ITEC 231, MATH 273, MATH 330, MATH 263, ENGL 317, CIS 440, COSC 336, and CIS 328. I\u2019m currently taking CIS 377, CIS 379, COSC 412, and CIS 397. Assuming I successfully complete my current courses, which Information Systems major and Systems track requirements have I satisfied, and what requirements do I still need to complete?",
+    "student_record": {
+      "completed_courses": [
+        "CIS 211",
+        "CIS 239",
+        "CIS 350",
+        "COSC 236",
+        "COSC 237",
+        "ITEC 231",
+        "MATH 273",
+        "MATH 330",
+        "MATH 263",
+        "ENGL 317",
+        "CIS 440",
+        "COSC 336",
+        "CIS 328"
+      ],
+      "in_progress_courses": [
+        "CIS 377",
+        "CIS 379",
+        "COSC 412",
+        "CIS 397"
+      ],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "REMAINING",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [],
+      "explanation": "Assuming the student successfully completes CIS 377, CIS 379, COSC 412, and CIS 397, the student has satisfied several common Information Systems requirements and part of the Systems track. The student would still need CIS 435, CIS 458, CIS 479, COSC 418, and CIS 475 from the common major requirements. For the Systems track, COSC 436 and COSC 484 would still remain. The Systems track select-two requirement would be satisfied by CIS 328 and CIS 397."
+    },
+    "source": {
+      "title": "Towson University 2022-2023 Undergraduate Catalog",
+      "location_type": "pages",
+      "location": "351-353",
+      "pages": "351-353",
+      "url": null
+    },
+    "notes": "Team-added case designed to test whether TigerTrack can apply historical 2022-2023 degree and Systems track requirements to a synthetic student record, rather than only retrieve historical catalog information."
+  },
+  {
+    "case_id": "CATALOG_06",
+    "category": "Catalog Handling",
+    "program": "Information Systems",
+    "catalog_year": "2022-2023",
+    "comparison_catalog_year": "2026-2027",
+    "question": "I\u2019m on the 2022\u20132023 catalog in the Information Systems Data Analytics track. I\u2019ve completed CIS 211, CIS 239, CIS 350, COSC 236, COSC 237, ITEC 231, MATH 273, MATH 330, MATH 263, ENGL 317, CIS 328, CIS 334, ITEC 336, and CIS 397. I\u2019m currently taking CIS 377, CIS 379, CIS 428, and CIS 433. Assuming I successfully complete my current courses, compare what Information Systems major and track requirements I would still need if I stay under my 2022\u20132023 Data Analytics requirements versus what I would still need if the 2026\u20132027 Data Analytics and AI requirements hypothetically applied to me. Do not recommend which path I should choose.",
+    "student_record": {
+      "completed_courses": [
+        "CIS 211",
+        "CIS 239",
+        "CIS 350",
+        "COSC 236",
+        "COSC 237",
+        "ITEC 231",
+        "MATH 273",
+        "MATH 330",
+        "MATH 263",
+        "ENGL 317",
+        "CIS 328",
+        "CIS 334",
+        "ITEC 336",
+        "CIS 397"
+      ],
+      "in_progress_courses": [
+        "CIS 377",
+        "CIS 379",
+        "CIS 428",
+        "CIS 433"
+      ],
+      "transfer_institution": null,
+      "transfer_courses": []
+    },
+    "ground_truth": {
+      "expected_intent": "DEGREE_REQUIREMENT_STATUS",
+      "expected_status": "REMAINING",
+      "expected_prerequisites": [],
+      "expected_equivalencies": [],
+      "satisfied_requirements": [],
+      "remaining_requirements": [],
+      "missing_prerequisites": [],
+      "catalog_findings": [
+        "Under 2022-2023, CIS 468 is the student's only remaining Data Analytics track requirement.",
+        "Under 2026-2027, CIS 368 and CIS 468 would remain as fixed Data Analytics and AI track requirements.",
+        "ITEC 336 satisfies a fixed track requirement under 2022-2023.",
+        "Under 2026-2027, ITEC 336 is instead an approved option in the required select-two group.",
+        "The student's select-two requirement is satisfied under 2022-2023 by CIS 397 and CIS 433.",
+        "The student's select-two requirement would also be satisfied under 2026-2027 because CIS 397, CIS 433, and ITEC 336 are approved options.",
+        "The common Information Systems requirements remaining are the same under both compared catalogs for this synthetic record."
+      ],
+      "explanation": "Assuming the student successfully completes CIS 377, CIS 379, CIS 428, and CIS 433, staying under the 2022\u20132023 Data Analytics track would leave CIS 468 as the only remaining track requirement. The student would also still need CIS 435, CIS 458, CIS 479, COSC 418, and CIS 475 from the common Information Systems requirements. If the 2026\u20132027 Data Analytics and AI requirements hypothetically applied, the same common requirements would remain, but the student would additionally need CIS 368 along with CIS 468. ITEC 336 changes from a fixed required course in 2022\u20132023 to an approved select-two option in 2026\u20132027. TigerTrack should explain the difference without recommending whether the student should change catalog years."
+    },
+    "source": {
+      "title": "Towson University 2022-2023 and 2026-2027 Undergraduate Catalogs",
+      "location_type": "other",
+      "location": "Towson University 2022-2023 and 2026-2027 Undergraduate Catalogs",
+      "pages": null,
+      "url": null
+    },
+    "notes": "2022-2023 Undergraduate Catalog: pp. 351-352; 2026-2027 Undergraduate Catalog: pp. 361-362"
   }
 ]
