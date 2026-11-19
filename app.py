@@ -78,7 +78,7 @@ with st.form("baseline_form"):
 
     submitted = st.form_submit_button(
         "Ask TigerTrack",
-        use_container_width=True,
+        width='stretch',
     )
 
 
