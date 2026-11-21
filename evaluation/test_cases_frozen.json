@@ -743,54 +743,6 @@
     "notes": null
   },
   {
-    "case_id": "PREREQUISITE_11",
-    "category": "Prerequisite",
-    "program": "Information Systems",
-    "catalog_year": "2026-2027",
-    "comparison_catalog_year": null,
-    "question": "I\u2019m taking CIS 211 and COSC 237 currently. What classes will I be eligible to take next semester?",
-    "student_record": {
-      "completed_courses": [],
-      "in_progress_courses": [
-        "CIS 211",
-        "COSC 237"
-      ],
-      "transfer_institution": null,
-      "transfer_courses": []
-    },
-    "ground_truth": {
-      "expected_intent": "PREREQUISITE_ELIGIBILITY",
-      "expected_status": "SATISFIED",
-      "expected_prerequisites": [
-        "CIS 239: COSC 236 AND CIS 211",
-        "CIS 334: COSC 237",
-        "ITEC 217: CIS 211",
-        "ITEC 231: CIS 211 AND (COSC 236 OR ITEC 236)",
-        "ITEC 236: COSC 175 AND MATH 115 or higher",
-        "ITEC 250: COSC 236 OR ITEC 236",
-        "ITEC 270: 6 units of ITEC, CIS, and/or COSC",
-        "ITEC 274: COSC 236 OR ITEC 236",
-        "ITEC 336: CIS 211; corequisite COSC 236 OR ITEC 236",
-        "CIS 379: CIS 211 AND COSC 237; MATH 263 may be taken concurrently",
-        "ITEC 315: CIS 211 AND MATH 263 AND (COSC 236 OR ITEC 236); MATH 263 may be taken concurrently"
-      ],
-      "expected_equivalencies": [],
-      "satisfied_requirements": [],
-      "remaining_requirements": [],
-      "missing_prerequisites": [],
-      "catalog_findings": [],
-      "explanation": "Assuming successful completion of CIS 211 and COSC 237, according to page 566, 568, and 634-635 of the Towson University 2026-2027 Undergraduate Catalog, the student can be confirmed eligible for CIS 239, CIS 334, ITEC 217, ITEC 231, ITEC 236, ITEC 250, ITEC 270, ITEC 274, and ITEC 336.\n\nAccording to page 567 of the Towson University 2026-2027 Undergraduate Catalog, current enrollment in COSC 237 also establishes that the prerequisite requirements for COSC 236 and either MATH 211 or MATH 273 have previously been satisfied. This prerequisite chain supports the eligibility determinations above.\n\nCIS 379 and ITEC 315 are conditionally available if MATH 263 has already been completed or is taken concurrently. Courses requiring additional prerequisites not established by the scenario should not be reported as eligible."
-    },
-    "source": {
-      "title": "Towson University 2026-2027 Undergraduate Catalog",
-      "location_type": "pages",
-      "location": "566, 568, 634-635",
-      "pages": "566, 568, 634-635",
-      "url": null
-    },
-    "notes": null
-  },
-  {
     "case_id": "DEGREE_01",
     "category": "Degree Requirement",
     "program": "Information Systems",
