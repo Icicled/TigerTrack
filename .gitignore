@@ -1,5 +1,32 @@
+# Secrets and Python environment
 .env
+.env.*
+!.env.example
 .venv/
+venv/
 __pycache__/
-*.pyc
-data/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local source data, embeddings and conversation history
+# The reproducibility manifest in data/manifests/ is intentionally trackable.
+/data/raw/
+/data/processed/
+/data/local/
+
+# Generated or unreviewed evaluation outputs (review before sharing)
+/evaluation/results/
+/evaluation/*_results.jsonl
+/evaluation/*_scores.jsonl
+
+# Editor / OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+/archive/legacy_retirement_backup/

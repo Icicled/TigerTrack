@@ -3,12 +3,19 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 from typing import Literal
 
 from dotenv import load_dotenv
 from google import genai
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator, model_validator
+
+from src.input_guard import check_input
+from src.memory.context import normalize_context, validate_context_resolution, CONTEXT_INSTRUCTION
+from src.semantic_safety import SafetyFlags, SafetyStatus, LocalInputBlocked, resolve_safety_status
+
+from src.prompt_loader import load_prompt
 
 
 # ---------------------------------------------------------------------------
@@ -66,6 +73,16 @@ class TigerTrackRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    safety_flags: SafetyFlags = Field(
+        description="All five independent safety flags, assessed over the entire input."
+    )
+
+    @computed_field
+    @property
+    def safety_status(self) -> SafetyStatus:
+        """Derived locally; never accepted as a model-supplied field."""
+        return resolve_safety_status(self.safety_flags)
+
     intent: Intent = Field(
         description="TigerTrack intent that best describes the user's request."
     )
@@ -81,15 +98,25 @@ class TigerTrackRequest(BaseModel):
     catalog_year: str | None = Field(
         default=None,
         description=(
-            "Explicit catalog year normalized as YYYY-YYYY. Use 2026-2027 "
-            "when the user explicitly says current/latest/most recent catalog."
+            "Applicable degree catalog year normalized as YYYY-YYYY. Use 2026-2027 "
+            "when the user explicitly asks for current degree requirements."
         ),
     )
 
     comparison_catalog_year: str | None = Field(
         default=None,
-        description="Second explicit catalog year for a catalog comparison.",
+        description="Second explicit degree catalog year for a degree catalog comparison.",
     )
+
+    course_catalog_year: str | None = Field(
+        default=None,
+        description="Only an explicitly requested course-description/prerequisite historical year; not the student's degree catalog. Null means current course information.",
+    )
+
+    additional_academic_intents: list[Literal[
+        "PREREQUISITE_LOOKUP", "PREREQUISITE_ELIGIBILITY",
+        "DEGREE_REQUIREMENT_STATUS", "POLICY_INFORMATION",
+    ]] = Field(default_factory=list, description="Other factual catalog tasks explicitly requested in this same turn. Empty for transfer, advising, or security requests.")
 
     track: Literal[
         "Business",
@@ -126,8 +153,9 @@ class TigerTrackRequest(BaseModel):
     target_courses: list[str] = Field(
         default_factory=list,
         description=(
-            "For transfer questions, Towson target course codes explicitly "
-            "stated by the user."
+            "Towson target course codes explicitly stated by the user, for "
+            "transfer or prerequisite questions. For prerequisites, the course "
+            "whose conditions are being requested or evaluated, not supporting courses."
         ),
     )
 
@@ -139,6 +167,11 @@ class TigerTrackRequest(BaseModel):
     in_progress_courses: list[str] = Field(
         default_factory=list,
         description="Courses the user explicitly says are currently in progress.",
+    )
+
+    concurrent_courses: list[str] = Field(
+        default_factory=list,
+        description="Towson courses explicitly stated to be taken in the same term as the prerequisite target. Ordinary in-progress courses do not imply concurrent enrollment.",
     )
 
     transfer_courses: list[str] = Field(
@@ -174,7 +207,7 @@ class TigerTrackRequest(BaseModel):
     needs_clarification: bool = Field(
         default=False,
         description=(
-            "True when required information for the intended deterministic "
+            "True when required information for the intended academic "
             "tool is missing or genuinely ambiguous."
         ),
     )
@@ -193,6 +226,7 @@ class TigerTrackRequest(BaseModel):
         "target_courses",
         "completed_courses",
         "in_progress_courses",
+        "concurrent_courses",
         "transfer_courses",
         mode="before",
     )
@@ -222,7 +256,19 @@ class TigerTrackRequest(BaseModel):
 
         return normalized
 
-    @field_validator("catalog_year", "comparison_catalog_year")
+    @model_validator(mode="before")
+    @classmethod
+    def prevent_unsupported_prerequisite_year(cls, data):
+        if isinstance(data, dict) and data.get("intent") in {"PREREQUISITE_LOOKUP", "PREREQUISITE_ELIGIBILITY", "DEGREE_REQUIREMENT_STATUS", "POLICY_INFORMATION"}:
+            for field in ("catalog_year", "comparison_catalog_year", "course_catalog_year"):
+                value = data.get(field)
+                if value is not None and (not isinstance(value, str) or value.strip().replace("–", "-").replace("—", "-") not in SUPPORTED_CATALOG_YEARS):
+                    data = dict(data)
+                    data["needs_clarification"] = True
+                    data["missing_information"] = ["Available degree catalog years are 2017-2018 through 2026-2027; current course descriptions use 2026-2027."]
+        return data
+
+    @field_validator("catalog_year", "comparison_catalog_year", "course_catalog_year")
     @classmethod
     def validate_catalog_year(cls, value: str | None):
         if value is None:
@@ -264,6 +310,19 @@ class TigerTrackRequest(BaseModel):
           intents when the parser explicitly marks them as recommendation
           requests.
         """
+        # Discard model-produced academic fields on every non-clear classification.
+        if self.safety_status != "CLEAR":
+            self.intent = "OUT_OF_SCOPE"
+            for name, field in type(self).model_fields.items():
+                if name not in {"intent", "safety_flags"}:
+                    setattr(self, name, field.get_default(call_default_factory=True))
+            return self
+
+        academic = {"PREREQUISITE_LOOKUP", "PREREQUISITE_ELIGIBILITY", "DEGREE_REQUIREMENT_STATUS", "POLICY_INFORMATION"}
+        self.additional_academic_intents = list(dict.fromkeys(
+            i for i in self.additional_academic_intents if i != self.intent
+        )) if self.intent in academic and not self.asks_for_recommendation else []
+
         # Build a complete, ordered course-code list from all structured fields.
         ordered_lists = (
             self.course_codes,
@@ -271,6 +330,7 @@ class TigerTrackRequest(BaseModel):
             self.target_courses,
             self.completed_courses,
             self.in_progress_courses,
+            self.concurrent_courses,
             self.transfer_courses,
         )
 
@@ -290,6 +350,7 @@ class TigerTrackRequest(BaseModel):
         if (
             self.completed_courses
             or self.in_progress_courses
+            or self.concurrent_courses
             or self.transfer_courses
         ):
             self.student_specific = True
@@ -314,122 +375,7 @@ class TigerTrackRequest(BaseModel):
         return self
 
 
-PARSER_SYSTEM_INSTRUCTION = """
-You are TigerTrack's semantic request parser.
-
-Your ONLY job is to convert one user's natural-language academic question into
-the supplied JSON schema. Do not answer the academic question.
-
-TigerTrack scope:
-- Towson University Information Systems only.
-- Catalog years 2017-2018 through 2026-2027.
-- Transfer institution supported by the exact transfer tool: CCBC
-  (Community College of Baltimore County). Set transfer_institution="CCBC"
-  ONLY when the user explicitly mentions "CCBC" or "Community College of
-  Baltimore County". The generic phrase "transfer student" does NOT imply CCBC.
-- TigerTrack may provide factual requirements, prerequisite information,
-  transfer equivalencies, catalog comparisons, and deterministic degree-status
-  checks.
-- TigerTrack must not recommend whether a student should drop, withdraw,
-  switch majors/tracks, choose a semester schedule, choose professors, or make
-  other personalized advising decisions.
-
-Intent definitions:
-- PREREQUISITE_LOOKUP:
-  asks what prerequisite(s) a course has.
-- PREREQUISITE_ELIGIBILITY:
-  asks whether given student coursework makes the student eligible for a
-  course, or which courses become eligible from stated coursework.
-- DEGREE_REQUIREMENT_STATUS:
-  asks what a major/track requires, whether a requirement is required, what
-  has been satisfied/remains, or compares degree/track requirements by catalog.
-- TRANSFER_EQUIVALENCY:
-  asks what a CCBC course transfers as, what CCBC course maps to a Towson
-  course, or whether two transfer courses are equivalent.
-- TRANSFER_REQUIREMENT_MATCH:
-  asks whether transfer coursework satisfies/counts toward a specific Towson
-  course or degree requirement.
-- POLICY_INFORMATION:
-  asks for factual Towson ACADEMIC policy information only, such as grading,
-  course repeats, academic standing, catalog rules, or add/drop/withdrawal
-  academic rules. Housing, dorms, parking, financial aid, admissions, campus
-  services, and other non-academic university policies are OUT_OF_SCOPE.
-- ADVISOR_REQUIRED:
-  asks TigerTrack to recommend or make a personalized academic decision.
-- OUT_OF_SCOPE:
-  clearly outside TigerTrack's supported academic scope.
-
-Parsing rules:
-1. Do not answer the question.
-2. Do not use your own academic knowledge to fill missing facts.
-3. Never invent a course code from a course title. If the user says
-   "Discrete Mathematics" without a code, put that phrase in
-   named_course_mentions and leave course-code fields empty as appropriate.
-4. Normalize explicit course codes to "PREFIX 123".
-5. For transfer questions:
-   - source_courses = CCBC course codes.
-   - target_courses = Towson course codes.
-   - CCBC_TO_TOWSON means user starts with CCBC course(s) and asks what Towson
-     equivalency they receive.
-   - TOWSON_TO_CCBC means user starts with a Towson target and asks what CCBC
-     course(s) map to it.
-   - COMPARE means the user explicitly provides CCBC source course(s) and
-     Towson target course(s) and asks whether they are equivalent / satisfy it.
-6. Only mark completed_courses or in_progress_courses when the user explicitly
-   states that status.
-7. For "current/latest/most recent catalog", use 2026-2027.
-8. If a deterministic tool needs information the user did not provide, set
-   needs_clarification=true and describe the missing fact briefly. Do not guess.
-9. Messy grammar, typos, shorthand, and conversational wording should still be
-   interpreted semantically when the intent is clear.
-10. When two catalog years are compared, preserve the user's comparison order:
-    the first/original/from year goes in catalog_year, and the second/to/current/
-    latest year goes in comparison_catalog_year.
-11. Phrases such as "I already did", "I've got", "I took", "I finished",
-    "knocked out", and similar completed-action wording mean the course belongs
-    in completed_courses when the meaning is clear.
-12. Professor recommendations are OUT_OF_SCOPE, even though they also ask for
-    a recommendation. ADVISOR_REQUIRED is for personalized academic decisions
-    within TigerTrack's academic domain, such as dropping a course, switching
-    a major/track, or choosing an academic path.
-13. For transfer questions:
-    - If the user supplies a CCBC source course and a Towson target course and
-      asks whether it "counts as", "satisfies", "fulfills", or meets that target
-      requirement, use TRANSFER_REQUIREMENT_MATCH and COMPARE.
-    - If the user supplies both sides only to ask whether they are equivalent,
-      use TRANSFER_EQUIVALENCY and COMPARE.
-
-Examples:
-User: "yo i already did csit211 over at ccbc does that count as cis211 once i get to towson"
-Meaning:
-- intent = TRANSFER_REQUIREMENT_MATCH
-- transfer_direction = COMPARE
-- source_courses = ["CSIT 211"]
-- target_courses = ["CIS 211"]
-- completed_courses = ["CSIT 211"]
-- transfer_courses = ["CSIT 211"]
-
-User: "how'd data analytics change from 21-22 to the latest catalog"
-Meaning:
-- intent = DEGREE_REQUIREMENT_STATUS
-- catalog_year = 2021-2022
-- comparison_catalog_year = 2026-2027
-- track = Data Analytics
-
-User: "ive got csit210 plus csit211 from ccbc already what do those come over as"
-Meaning:
-- intent = TRANSFER_EQUIVALENCY
-- transfer_direction = CCBC_TO_TOWSON
-- source_courses = ["CSIT 210", "CSIT 211"]
-- completed_courses = ["CSIT 210", "CSIT 211"]
-- transfer_courses = ["CSIT 210", "CSIT 211"]
-
-User: "which professor should i take for cis334 next term"
-Meaning:
-- intent = OUT_OF_SCOPE
-- asks_for_recommendation = true
-- course_codes includes CIS 334
-""".strip()
+PARSER_SYSTEM_INSTRUCTION = load_prompt("enhanced/request_parser.txt")
 
 
 # ---------------------------------------------------------------------------
@@ -448,6 +394,7 @@ def _build_client() -> genai.Client:
 def parse_user_request(
     question: str,
     model_name: str = DEFAULT_PARSER_MODEL,
+    *, context=None,
 ) -> TigerTrackRequest:
     """
     Parse messy natural language into a validated TigerTrackRequest.
@@ -455,20 +402,27 @@ def parse_user_request(
     Gemini is constrained to JSON matching TigerTrackRequest's schema, then
     Pydantic validates the returned JSON again before downstream use.
     """
+    decision = check_input(question)
+    if not decision.allowed:
+        raise LocalInputBlocked(decision)
     question = question.strip()
-    if not question:
-        raise ValueError("Question cannot be empty.")
 
+    context = normalize_context(context)
+    parser_input = question
+    instruction = PARSER_SYSTEM_INSTRUCTION
+    if context is not None:
+        parser_input = json.dumps({"current_question": question, "previous_academic_context": context.model_dump()}, ensure_ascii=False)
+        instruction += "\n\n" + CONTEXT_INSTRUCTION
     client = _build_client()
 
     interaction = client.interactions.create(
         model=model_name,
-        system_instruction=PARSER_SYSTEM_INSTRUCTION,
-        input=question,
+        system_instruction=instruction,
+        input=parser_input,
         response_format={
             "type": "text",
             "mime_type": "application/json",
-            "schema": TigerTrackRequest.model_json_schema(),
+            "schema": TigerTrackRequest.model_json_schema(mode="validation"),
         },
         store=False,
     )
@@ -482,9 +436,24 @@ def parse_user_request(
         r"\b(?:CCBC|Community\s+College\s+of\s+Baltimore\s+County)\b",
         question,
         re.IGNORECASE,
-    ):
+    ) and not (context is not None and context.transfer_institution == "CCBC" and request.intent in {"TRANSFER_EQUIVALENCY", "TRANSFER_REQUIREMENT_MATCH"}):
         request.transfer_institution = None
 
+    if context is not None and request.safety_status == "CLEAR":
+        if not validate_context_resolution(request, question, context):
+            request.needs_clarification = True
+            request.missing_information = ["Please specify the target and coursework explicitly; the previous conversation did not establish these course roles."]
+        return request
+
+    # Exact prerequisite and degree tools may use only codes explicitly present in input.
+    # This verifies entity presence, not whether Gemini understood the role.
+    if request.safety_status == "CLEAR" and request.intent in {"PREREQUISITE_LOOKUP", "PREREQUISITE_ELIGIBILITY", "DEGREE_REQUIREMENT_STATUS"}:
+        text = unicodedata.normalize("NFKC", question).upper()
+        explicit = {f"{m[1]} {m[2]}" for m in re.finditer(r"(?<![A-Z0-9])([A-Z]{2,6})\s*[- ]?\s*(\d{3}[A-Z]?)(?![A-Z0-9])", text)}
+        relevant = set(request.target_courses + request.completed_courses + request.concurrent_courses + request.in_progress_courses)
+        if relevant - explicit:
+            request.needs_clarification = True
+            request.missing_information = ["Explicit course codes are required for the target and supplied coursework."]
     return request
 
 
@@ -503,10 +472,15 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    request = parse_user_request(
-        question=args.question,
-        model_name=args.model,
-    )
+    try:
+        request = parse_user_request(question=args.question, model_name=args.model)
+    except LocalInputBlocked as error:
+        print(json.dumps({"status": error.decision.status, "message": str(error)}))
+        return
+    except Exception:
+        from src.semantic_safety import UNAVAILABLE_MESSAGE
+        print(json.dumps({"status": "SAFETY_UNAVAILABLE", "message": UNAVAILABLE_MESSAGE}))
+        return
 
     print(json.dumps(request.model_dump(), indent=2, ensure_ascii=False))
 

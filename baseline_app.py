@@ -1,5 +1,11 @@
 import streamlit as st
 
+from src.app_safety import (
+    MAX_INPUT_CHARS, PUBLIC_CHAT_NOTICE, BASELINE_NOTICE,
+    SHORT_PRIVACY_NOTICE, SHORT_BASELINE_NOTICE,
+    check_baseline_submission,
+)
+
 from src.baseline import (
     DEFAULT_MODEL_NAME,
     MODEL_OPTIONS,
@@ -21,43 +27,42 @@ st.subheader("Baseline System")
 # Model selector
 # ---------------------------------------------------------
 
-model_labels = list(MODEL_OPTIONS.keys())
+with st.sidebar:
+    st.markdown("### Model settings")
+    model_labels = list(MODEL_OPTIONS.keys())
 
-default_label = next(
-    label
-    for label, model_id in MODEL_OPTIONS.items()
-    if model_id == DEFAULT_MODEL_NAME
-)
+    default_label = next(
+        label
+        for label, model_id in MODEL_OPTIONS.items()
+        if model_id == DEFAULT_MODEL_NAME
+    )
 
-selected_model_label = st.selectbox(
-    "Baseline model",
-    model_labels,
-    index=model_labels.index(default_label),
-    help=(
-        "Choose the Gemini model used for this baseline request. "
-        "For final evaluation, use one fixed model consistently."
-    ),
-)
+    selected_model_label = st.selectbox(
+        "Baseline model",
+        model_labels,
+        index=model_labels.index(default_label),
+        help=(
+            "Choose the Gemini model used for this baseline request. "
+            "For final evaluation, use one fixed model consistently."
+        ),
+    )
 
-selected_model = MODEL_OPTIONS[selected_model_label]
-
-st.caption(
-    f"Selected model: {selected_model} | "
-    "No RAG, academic rule engine, or external retrieval"
-)
-
-st.info(
-    "This is the baseline version of TigerTrack. "
-    "Responses are generated using only the information you provide "
-    "and the selected model's pretrained knowledge."
-)
+    selected_model = MODEL_OPTIONS[selected_model_label]
+    st.caption(f"{selected_model} · Zero-shot · No catalog retrieval")
+    with st.expander("Privacy & academic limitations", expanded=False):
+        st.caption(PUBLIC_CHAT_NOTICE)
+        st.caption(BASELINE_NOTICE)
+        st.caption(f"Combined input limit: {MAX_INPUT_CHARS:,} characters.")
 
 
 # ---------------------------------------------------------
 # Baseline form
 # ---------------------------------------------------------
 
-with st.form("baseline_form"):
+st.caption("Zero-shot model · No catalog retrieval")
+st.caption(SHORT_PRIVACY_NOTICE)
+
+with st.form("baseline_form", clear_on_submit=True):
     question = st.text_area(
         "Ask a question",
         placeholder=(
@@ -65,6 +70,7 @@ with st.form("baseline_form"):
             "ITEC 315 at Towson University?"
         ),
         height=120,
+        max_chars=MAX_INPUT_CHARS,
     )
 
     student_information = st.text_area(
@@ -74,6 +80,8 @@ with st.form("baseline_form"):
             "and MATH 263."
         ),
         height=100,
+        max_chars=MAX_INPUT_CHARS,
+        help=f"Both fields combined: {MAX_INPUT_CHARS:,} characters maximum.",
     )
 
     submitted = st.form_submit_button(
@@ -87,8 +95,9 @@ with st.form("baseline_form"):
 # ---------------------------------------------------------
 
 if submitted:
-    if not question.strip():
-        st.warning("Please enter a question.")
+    decision = check_baseline_submission(question, student_information)
+    if not decision.allowed:
+        st.warning(decision.message)
 
     else:
         try:
@@ -111,13 +120,13 @@ if submitted:
                 f"({selected_model_label})"
             )
             st.write(response)
+            st.caption(SHORT_BASELINE_NOTICE)
 
-        except ModelUnavailableError as error:
-            st.warning(str(error))
+        except ModelUnavailableError:
+            st.warning("The selected model is unavailable. Please try again later.")
 
         except Exception:
             st.error(
                 "An unexpected error occurred while processing "
                 "the request."
             )
-            raise

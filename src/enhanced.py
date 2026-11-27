@@ -3,12 +3,14 @@ from __future__ import annotations
 from typing import Any
 
 from src.orchestrator import dispatch_question
+from src.semantic_safety import SAFETY_MESSAGES, safety_stopped
 from src.request_parser import DEFAULT_PARSER_MODEL
 
 
 def ask_enhanced(
     question: str,
     parser_model: str = DEFAULT_PARSER_MODEL,
+    *, context=None,
 ) -> dict[str, Any]:
     """
     Run one TigerTrack enhanced-system request.
@@ -18,13 +20,13 @@ def ask_enhanced(
     - Deterministic transfer equivalency service
     - Advisor / out-of-scope boundaries
 
-    Other handlers are intentionally returned as NOT_IMPLEMENTED until their
-    grounded services are connected.
+    Catalog requests retrieve evidence; the fully enhanced mode interprets it.
     """
     return dispatch_question(
         question=question,
         parser_model=parser_model,
         allow_fallback=True,
+        **({"context": context} if context is not None else {}),
     )
 
 
@@ -38,6 +40,15 @@ def build_user_summary(payload: dict[str, Any]) -> str:
     """
     result = payload.get("result", {})
     status = result.get("status")
+
+    if safety_stopped(payload):
+        return SAFETY_MESSAGES[status]
+
+    if status in {"RAG_UNAVAILABLE", "RAG_NO_EVIDENCE"}:
+        return result["message"]
+    if status in {"RAG_EVIDENCE_RETRIEVED", "RAG_PARTIAL_EVIDENCE"}:
+        return ("I retrieved catalog passages, but a generated interpretation is not available. "
+                "You can inspect the retrieved evidence below. I cannot determine your requirements from it without the response model.")
 
     # ---------------------------------------------------------
     # Generic boundary / placeholder responses

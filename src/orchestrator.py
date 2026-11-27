@@ -2,26 +2,28 @@ from __future__ import annotations
 
 import argparse
 import json
-from dataclasses import asdict
 from typing import Any
+
+from src.input_guard import check_input
+from src.rag.academic_service import dispatch_catalog, ACADEMIC_INTENTS
+from src.semantic_safety import LocalInputBlocked, safety_payload
 
 from src.request_parser import (
     DEFAULT_PARSER_MODEL,
     TigerTrackRequest,
     parse_user_request,
 )
-from src.router import (
-    ADVISOR_REQUIRED,
-    OUT_OF_SCOPE,
-    TRANSFER_EQUIVALENCY,
-    TRANSFER_REQUIREMENT_MATCH,
-    route_question,
-)
+
 from src.transfer.service import (
     evaluate_transfer_record,
     find_ccbc_options_for_towson_course,
     transfer_satisfies_requirement,
 )
+
+ADVISOR_REQUIRED = "ADVISOR_REQUIRED"
+OUT_OF_SCOPE = "OUT_OF_SCOPE"
+TRANSFER_EQUIVALENCY = "TRANSFER_EQUIVALENCY"
+TRANSFER_REQUIREMENT_MATCH = "TRANSFER_REQUIREMENT_MATCH"
 
 
 NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
@@ -177,23 +179,38 @@ def _dispatch_structured_transfer(
 
 def _dispatch_structured(
     request: TigerTrackRequest,
+    *, question: str = "",
 ) -> dict[str, Any]:
     """Dispatch a validated TigerTrackRequest to the appropriate subsystem."""
+    # safety_status is computed by Python from the five validated flags.
+    if request.safety_status != "CLEAR":
+        status = "SAFETY_UNCERTAIN" if request.safety_status == "UNCERTAIN" else request.safety_status
+        output = safety_payload(status, "semantic_safety")
+        # Only booleans, not original input or extracted academic fields.
+        output["route"]["safety_flags"] = request.safety_flags.model_dump()
+        return output
+
     handler = INTENT_TO_HANDLER[request.intent]
 
-    if handler == "transfer":
-        return _dispatch_structured_transfer(request)
-
-    if request.intent == ADVISOR_REQUIRED:
+    # Preserve explicit OUT_OF_SCOPE (e.g. professor recommendations), but
+    # never dispatch tools when a request asks for a personalized decision.
+    if request.intent == ADVISOR_REQUIRED or (
+        request.asks_for_recommendation and request.intent != OUT_OF_SCOPE
+    ):
+        route = _structured_route_payload(request)
+        route.update(intent=ADVISOR_REQUIRED, handler="advisor_redirect")
         return {
-            "route": _structured_route_payload(request),
+            "route": route,
             "result": {
                 "status": ADVISOR_REQUIRED,
                 "message": (
-                    "TigerTrack can provide factual academic information, but "
-                    "it cannot make personalized advising decisions. Please "
-                    "contact your assigned academic advisor or advising "
-                    "department for this question."
+                    "Academic decisions can be difficult, and it makes sense to want "
+                    "help understanding your options. I can explain published academic "
+                    "requirements, but I can’t decide which option is right for you. "
+                    "I’d recommend talking with your assigned academic advisor or "
+                    "advising department so you can discuss your circumstances and "
+                    "how each option might affect your academic progress. If you’d "
+                    "like, I can also help you look up relevant course requirements."
                 ),
             },
         }
@@ -211,8 +228,16 @@ def _dispatch_structured(
         return _missing_result(
             request,
             "TigerTrack needs additional information before the selected "
-            "deterministic subsystem can evaluate this request safely.",
+            "academic retrieval or transfer service can evaluate this request safely.",
         )
+
+    if handler == "transfer":
+        return _dispatch_structured_transfer(request)
+
+    if request.intent in ACADEMIC_INTENTS:
+        route = _structured_route_payload(request)
+        route["handler"] = "catalog_rag"
+        return {"route": route, "result": dispatch_catalog(request, question)}
 
     return {
         "route": _structured_route_payload(request),
@@ -228,36 +253,15 @@ def _dispatch_structured(
 
 
 def _deterministic_fallback(question: str, error: Exception) -> dict[str, Any]:
-    """
-    Fall back to the regex router if the structured parser/API is unavailable.
-
-    This fallback preserves availability, but it does not attempt to recreate
-    every semantic field produced by the Gemini parser.
-    """
-    route = route_question(question)
-
-    return {
-        "route": asdict(route),
-        "result": {
-            "status": NOT_IMPLEMENTED,
-            "handler": route.handler,
-            "message": (
-                "The structured parser was unavailable, so TigerTrack fell "
-                "back to the deterministic router. Semantic tool arguments "
-                "were not executed automatically."
-            ),
-        },
-        "parser": {
-            "mode": "deterministic_fallback",
-            "error_type": type(error).__name__,
-        },
-    }
+    """Fail closed: no alternate routing, raw input, or academic generation."""
+    return safety_payload("SAFETY_UNAVAILABLE", "safety_unavailable")
 
 
 def dispatch_question(
     question: str,
     parser_model: str = DEFAULT_PARSER_MODEL,
     allow_fallback: bool = True,
+    *, context=None,
 ) -> dict[str, Any]:
     """
     End-to-end TigerTrack request orchestration.
@@ -265,20 +269,28 @@ def dispatch_question(
     1. Gemini converts messy natural language into TigerTrackRequest JSON.
     2. Pydantic validates and normalizes the request.
     3. Python dispatches validated fields to deterministic tools.
-    4. If parsing fails, the legacy deterministic router may be used as a
-       non-executing fallback.
+    4. If parsing fails, return a fixed local safety-unavailable response.
     """
+    decision = check_input(question)
+    if not decision.allowed:
+        return safety_payload(decision.status, "local_guard")
+
     try:
         request = parse_user_request(
             question=question,
             model_name=parser_model,
+            **({"context": context} if context is not None else {}),
         )
+    except LocalInputBlocked as error:
+        return safety_payload(error.decision.status, "local_guard")
     except Exception as error:
         if not allow_fallback:
-            raise
+            raise RuntimeError("TigerTrack safety assessment unavailable.") from None
         return _deterministic_fallback(question, error)
 
-    output = _dispatch_structured(request)
+    output = _dispatch_structured(request, question=question)
+    if request.safety_status != "CLEAR":
+        return output
     output["parser"] = {
         "mode": "gemini_structured",
         "model": parser_model,
@@ -308,16 +320,20 @@ def main() -> None:
     parser.add_argument(
         "--no-fallback",
         action="store_true",
-        help="Raise parser/API errors instead of using the deterministic fallback.",
+        help="Raise a generic safe error instead of returning the local fallback.",
     )
 
     args = parser.parse_args()
 
     if args.parse_only:
-        request = parse_user_request(
-            question=args.question,
-            model_name=args.model,
-        )
+        try:
+            request = parse_user_request(question=args.question, model_name=args.model)
+        except LocalInputBlocked as error:
+            print(json.dumps(safety_payload(error.decision.status, "local_guard"), indent=2))
+            return
+        except Exception:
+            print(json.dumps(safety_payload("SAFETY_UNAVAILABLE", "safety_unavailable"), indent=2))
+            return
         print(json.dumps(request.model_dump(), indent=2, ensure_ascii=False))
         return
 

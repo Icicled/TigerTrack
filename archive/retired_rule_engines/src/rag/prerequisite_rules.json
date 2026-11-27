@@ -1,0 +1,1676 @@
+{
+  "schema_version": 2,
+  "catalog_year": "2026-2027",
+  "review_status": "author_reviewed_against_extracted_text_not_independently_verified",
+  "rules": {
+    "ACCT 201": {
+      "scope": "track_candidate",
+      "source_chunk_id": "81d02ad4521809caed579004de101e1dd04ee317498257025bf7c5eb163490c5",
+      "source_text_sha256": "42a0ffcaa6a4672bdeb07e5f190f4e98288b95368a0c59c835906e5b6962ea60",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        527
+      ],
+      "rule": null,
+      "notes": []
+    },
+    "ACCT 202": {
+      "scope": "track_candidate",
+      "source_chunk_id": "3ae32f4b23ed3ac4143053a4abb0a571e201926b2e8f3473dfa4149d9b6eef7a",
+      "source_text_sha256": "08b41216a58ccd3ec10d9dd2d945f44fa6561fb0e5d5f0ee83447ffad9f67668",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        527
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "any_of": [
+              {
+                "course": "ACCT 201",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ACCT 211",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "minimum_grade": {
+              "courses": [
+                "ACCT 201",
+                "ACCT 211"
+              ],
+              "value": 2.0
+            }
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ACCT 301": {
+      "scope": "track_candidate",
+      "source_chunk_id": "32b0fcb8c1a2e6874251d2a44eec3a4d4f37fdbd257fb77894532dbcb0ee6001",
+      "source_text_sha256": "b3b90d178661ada15d65b253b58bfe4579ad6c70c9761b4238c246d1f5901593",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        527
+      ],
+      "rule": {
+        "course": "ACCT 202",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "ACCT 341": {
+      "scope": "track_candidate",
+      "source_chunk_id": "c6d3e901b9cdc06069b7c93ece47df8312f15974bbb481d0caaa283372cbc451",
+      "source_text_sha256": "3fc44ecd3f6317b27e3c0234813038deec525ea445f770c2668eadce1de61ac1",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        527
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "any_of": [
+              {
+                "course": "ACCT 202",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ACCT 212",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "minimum_grade": {
+              "courses": [
+                "ACCT 202",
+                "ACCT 212"
+              ],
+              "value": 2.0
+            }
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ART 102": {
+      "scope": "track_candidate",
+      "source_chunk_id": "e98c73e04e7d3f0cd6801b850be8ad3edf46b16aa7fd3536986b4074d14a33a4",
+      "source_text_sha256": "d4287df5992c1110218ccb57a915a10884fc9c74bfde25bddbb7a8a5af84ae69",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        533
+      ],
+      "rule": null,
+      "notes": []
+    },
+    "ART 103": {
+      "scope": "track_candidate",
+      "source_chunk_id": "8659cc5db1c3de2aae9db438b44073bb7a4c51a6d996345e464e4d4327208234",
+      "source_text_sha256": "9ad2468968d96d7c2d9aa37b206f42ef2bf03ba60c7844cbba827714cf10ba74",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        533
+      ],
+      "rule": {
+        "unknown_condition": "Major standing."
+      },
+      "notes": []
+    },
+    "ART 217": {
+      "scope": "track_candidate",
+      "source_chunk_id": "945571b418b03079a9d921ab2c6f86519ecef0296582524f31bf97fbe261ab5e",
+      "source_text_sha256": "ff02ea8ca63f89e919a4fe293cdf174e02ef7a1d501449060a5ac2a2ca8b79bd",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        534
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "all_of": [
+              {
+                "course": "ART 101",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ART 103",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "unknown_condition": "Consent of instructor."
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ART 365": {
+      "scope": "track_candidate",
+      "source_chunk_id": "5d4be690bcc1ed2a888e0fce63790d2689054c51db2ea07e3791ba27765c0868",
+      "source_text_sha256": "e3cbdccab1a673abaa96264128b63e23e4bbb1c7294b4248301d39cc08a94995",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        538
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "any_of": [
+              {
+                "course": "ART 217",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ART 219",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ART 220",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "unknown_condition": "Major/minor standing."
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 211": {
+      "scope": "common",
+      "source_chunk_id": "b21c811ef23ff9d4d50f6083b0ce877314083a6e4d103f18df7e6db615a0aab0",
+      "source_text_sha256": "499268d0e9387d08ce0c2ef3411f61c01c3aa1e32ca53656d594d461821549c4",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": null,
+      "notes": []
+    },
+    "CIS 212": {
+      "scope": "track_candidate",
+      "source_chunk_id": "d61637bb9125c0bfcc0b8355447b42c961b4422f8968e3475d118d1e18a4553c",
+      "source_text_sha256": "368be49aabd2a02dbf9e43652b90471c717fc41821ee5de49680da2d251e15ec",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "COSC 111",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "COSC 175",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": [
+        "Not open to those who successfully completed COBOL programming."
+      ]
+    },
+    "CIS 239": {
+      "scope": "common",
+      "source_chunk_id": "097911d1d8fc6a280e1793a79105865468765e57faf4a82d2d5ae22382be92cd",
+      "source_text_sha256": "e7e36800a39506d366c5c2e3c4d4823dcd89892b9c7a460fcd32fd079636cf58",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "COSC 236",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "CIS 211",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 265": {
+      "scope": "track_candidate",
+      "source_chunk_id": "f2bfcaf5ba77c7d1cfe579b82c30c05bf52e1ff3fa60b6206b4cccda414a3189",
+      "source_text_sha256": "16f30c1848b539cc89edd35758d4017add469df59f1a0a3888d396125ae1ed94",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "unknown_condition": "Programming experience required."
+      },
+      "notes": []
+    },
+    "CIS 328": {
+      "scope": "track_candidate",
+      "source_chunk_id": "0c9242abfa36f387e14a5e7a3849186f16c101edfd7e387df46c5f55cc1396a3",
+      "source_text_sha256": "df4da654856ef2f2366019ff2977af6c6fab5dfc7eecf75599f3942d9eca121c",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "all_of": [
+              {
+                "course": "CIS 211",
+                "concurrent_allowed": false
+              },
+              {
+                "any_of": [
+                  {
+                    "course": "MATH 231",
+                    "concurrent_allowed": false
+                  },
+                  {
+                    "course": "MATH 330",
+                    "concurrent_allowed": false
+                  },
+                  {
+                    "course": "ECON 205",
+                    "concurrent_allowed": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "unknown_condition": "Consent of instructor."
+          }
+        ]
+      },
+      "notes": [
+        "Consent alternative is not assumed granted; consult instructor about its scope. No additional credit for prior special-topic version."
+      ]
+    },
+    "CIS 334": {
+      "scope": "related",
+      "source_chunk_id": "efb0c2f5cf56fa0811a55b8e9d486cd6b39f71f81c29238259211cb7055200b4",
+      "source_text_sha256": "76139d4d71a4ca1de5d8c6616a84fde60053618ed73e62418020c6fe9fd0682c",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "course": "COSC 237",
+        "concurrent_allowed": false
+      },
+      "notes": [
+        "Not open to students who successfully completed COSC 336. Separate enrollment restriction."
+      ]
+    },
+    "CIS 350": {
+      "scope": "common",
+      "source_chunk_id": "d780e83083744d1fb83e06aa5682067e4f297bba3da5cf162ee32221d4261181",
+      "source_text_sha256": "85cb48763e9daba047d269b3b7375257a96d215166fd600a7bd846ec399a7381",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "all_of": [
+              {
+                "course": "CIS 239",
+                "concurrent_allowed": false
+              },
+              {
+                "any_of": [
+                  {
+                    "course": "CIS 334",
+                    "concurrent_allowed": false
+                  },
+                  {
+                    "course": "COSC 336",
+                    "concurrent_allowed": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all_of": [
+              {
+                "course": "ITEC 315",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ITEC 325",
+                "concurrent_allowed": false
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 368": {
+      "scope": "track_candidate",
+      "source_chunk_id": "34b5d42721a6dcd29bb58b1289d48becba870d26aabcdfbf9270977ae1bf047f",
+      "source_text_sha256": "c883a4390e1a7a2e25586e7ce1ae165d550221cf9185a8224005ae2c1c6fecbc",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "CIS 211",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "COSC 236",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ITEC 236",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "course": "MATH 231",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 330",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ECON 205",
+                "concurrent_allowed": false
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 377": {
+      "scope": "common",
+      "source_chunk_id": "dc606aa11643036a67af80ab13c2c55d675761b80056f1742b49a1fb11f15ca6",
+      "source_text_sha256": "46f584d942607343824b2912b95b8c8e1de79751d92df8c14e030c03f2f5cfd8",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "unknown_condition": "Major or minor in CIS, COSC, CSMA, or ITEC"
+          },
+          {
+            "unknown_condition": "Sophomore or higher standing"
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 379": {
+      "scope": "common",
+      "source_chunk_id": "4a4004b424a5b3c9170779cf6a85dd6755d56caedb354cf9d48bba1f17b10d03",
+      "source_text_sha256": "1d097a91b3f21953fee808cca25fdd3478d698541fe5de61af5f261b221458a1",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "CIS 211",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "COSC 237",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "MATH 263",
+            "concurrent_allowed": true
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 397": {
+      "scope": "track_candidate",
+      "source_chunk_id": "f91417e3eb5e9839eb4f5fc4343dcb426ac4cb5b83d3c8031270d582d0c71d3e",
+      "source_text_sha256": "c46841c4aaf3dfa8173b05ce3fb99d6ab1ff7ab10fd5b426a3f7a2d524cc1985",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "any_of": [
+              {
+                "course": "CIS 334",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "COSC 336",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "unknown_condition": "Consent of internship coordinator."
+          },
+          {
+            "unknown_condition": "Minimum GPA of 2.75; not evaluated."
+          }
+        ]
+      },
+      "notes": [
+        "Maximum 6 repeat units; only 3 toward major; S/U grading."
+      ]
+    },
+    "CIS 425": {
+      "scope": "track_candidate",
+      "source_chunk_id": "62eba0f0326649a1abab784eed6d297d9e411340d0faea522ef74fced2f25fc0",
+      "source_text_sha256": "1aa015a72bef887729c15895d901d6c680396810ef7d319a24e4a5a14fd7ad2c",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        566
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "any_of": [
+              {
+                "course": "CIS 379",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ITEC 411",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "course": "MATH 231",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 426": {
+      "scope": "track_candidate",
+      "source_chunk_id": "7c6c3d5c556bf3f3a0b91a39b34df79b8f0ebd6083979ddd6ee0ccc76a1c4d84",
+      "source_text_sha256": "7e21235537f0b880ab9794468c7108444ac4f6800446da623651b2fcf5e9121a",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "course": "CIS 379",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "ITEC 411",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 428": {
+      "scope": "track_candidate",
+      "source_chunk_id": "c946850c615842cd94e75fbd969e03380b4b204373669f754ca8717472a00434",
+      "source_text_sha256": "3b427f0d6581fd2ac2447cc3994a722b62e98a46e166daa7867f760e8b5d94fb",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "all_of": [
+              {
+                "course": "CIS 328",
+                "concurrent_allowed": false
+              },
+              {
+                "any_of": [
+                  {
+                    "course": "CIS 334",
+                    "concurrent_allowed": false
+                  },
+                  {
+                    "course": "COSC 336",
+                    "concurrent_allowed": false
+                  },
+                  {
+                    "course": "ITEC 345",
+                    "concurrent_allowed": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "unknown_condition": "Consent of instructor."
+          }
+        ]
+      },
+      "notes": [
+        "Consent alternative is not assumed granted; consult instructor about its scope."
+      ]
+    },
+    "CIS 433": {
+      "scope": "track_candidate",
+      "source_chunk_id": "6e5269533f4efa9415376efbf1444fb0333e1d8c898b65ab454ec1261f09d9f3",
+      "source_text_sha256": "87efb17b637c12b06c770f90d3c98e9836778f53c371e45cd13fd3d5a80f2af5",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "unknown_condition": "9 units of Computer Information Science."
+          },
+          {
+            "unknown_condition": "Consent of instructor."
+          }
+        ]
+      },
+      "notes": [
+        "Selected topics; may be repeated for a maximum of 3 units. Topic-specific conditions are not supplied in this record."
+      ]
+    },
+    "CIS 435": {
+      "scope": "common",
+      "source_chunk_id": "26822e339674af343a574db6612b16e6d39d6d57e727a97826f2355f76fdc8ab",
+      "source_text_sha256": "29858d3cc50c19ca91efb6407414b0bd023129caaec1d96a86d13829c909eebe",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "course": "CIS 379",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "ITEC 345",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 436": {
+      "scope": "track_candidate",
+      "source_chunk_id": "5a96791abf69e62ede7154c6e30e62c2b9e1bc88001d7129be5b2ef1753d39c5",
+      "source_text_sha256": "986693be24423b634482302f838ce3b90d3c93722206fe2ff4b3f8461b6b1dbb",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "course": "CIS 379",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "ITEC 411",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 440": {
+      "scope": "track_candidate",
+      "source_chunk_id": "27965618425b939bc8114e52b069f6d5fb5eb49e6abd0d3d469791f0b6d9cc9d",
+      "source_text_sha256": "b6e90470422ff9488e8faad640f421f8afeac90563aeb31b09ec357812a8e1a3",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "course": "CIS 379",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "ITEC 411",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 445": {
+      "scope": "track_candidate",
+      "source_chunk_id": "c931f98fda49fad70a6553b065c95f8ff4717450d47b453f644017e9d31ab86a",
+      "source_text_sha256": "470d2df7329eed1dc7fe4424feabe82effef3f04d2200b1c062675f6a1fc5bd3",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "course": "CIS 379",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "ITEC 411",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 455": {
+      "scope": "track_candidate",
+      "source_chunk_id": "66d3f1283e248e5f42bb04ce9504d7b7ba645dac80736a0d2607e7872b6a221e",
+      "source_text_sha256": "bfbd17a9fdcec0d71b3246475c23730647aed1a2c994d92fc60033c4cbbfa4b8",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "course": "CIS 435",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "CIS 458": {
+      "scope": "common",
+      "source_chunk_id": "262e3c6bb9f3c1e6629beda349dbe3bf59be2870a7be3e3c4357e749f1d01251",
+      "source_text_sha256": "b7cc0d728f689ec17acc982957281acd2ddd4302897acfd0aa8c05fb8fd4c7ab",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "MATH 263",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "CIS 334",
+                "concurrent_allowed": true
+              },
+              {
+                "course": "COSC 336",
+                "concurrent_allowed": true
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "Students cannot earn credit for both COSC 457 and CIS 458. This is a credit restriction, not an additional prerequisite."
+      ]
+    },
+    "CIS 468": {
+      "scope": "track_candidate",
+      "source_chunk_id": "9b85e66ecf7ea40338357abacc2144834c5b5f9ec7c3a7fb94b203f27eea5393",
+      "source_text_sha256": "8b2d66de9fed1cea60d0bd69bd8aeef9dc06db1cddbc8b0f1ef0fd52e056dadc",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "CIS 328",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "CIS 334",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "COSC 336",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ITEC 345",
+                "concurrent_allowed": false
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    "CIS 475": {
+      "scope": "common",
+      "source_chunk_id": "a49c5699079441d9c5c2e8e532fb5cee1d02acb1716b61ad99ec67e2fdd68b0c",
+      "source_text_sha256": "ae2d425ddaf2f5f484c943c32b57efbb0e754c2155c622dd952d09399a5ba03e",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "any_of": [
+              {
+                "course": "CIS 379",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ITEC 411",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "course": "CIS 458",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "CIS 435",
+            "concurrent_allowed": true
+          }
+        ]
+      },
+      "notes": [
+        "CIS 435 is a corequisite; the engine accepts prior completion or explicitly concurrent enrollment as a course-condition check."
+      ]
+    },
+    "CIS 479": {
+      "scope": "common",
+      "source_chunk_id": "22db4858323ebfdda8957e1b508d969cc13b14b567dcf27838c8e0d0be8c7731",
+      "source_text_sha256": "201a0b28a84f363fc66cd2c8c21b4e9b55ea5d62bbf672270c022fd58ddbcf02",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "course": "CIS 379",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "CIS 495": {
+      "scope": "track_candidate",
+      "source_chunk_id": "819cf3c63fe5e66b719eb877a635e1fbb36dce64c92cf370caaaa44ee8d2c3d6",
+      "source_text_sha256": "30f61047bbc4dc7f0a48b2ad89d1d862c4890c09a58d5f89388e8b5e8e2ee928",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        567
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "unknown_condition": "Senior standing in CIS."
+          },
+          {
+            "unknown_condition": "Consent of department."
+          }
+        ]
+      },
+      "notes": []
+    },
+    "COSC 175": {
+      "scope": "related",
+      "source_chunk_id": "0d49f1b3a7833cadf54b10ec207fc9bc0ac24e725e4a1aa1c17e8d44b6de5bb3",
+      "source_text_sha256": "d615b5e61808fbd12e979cc658cf8dfabb841dc2966f4de08e2a3c6662b55162",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        568
+      ],
+      "rule": null,
+      "notes": []
+    },
+    "COSC 236": {
+      "scope": "common",
+      "source_chunk_id": "8e72e5e742b7df6e55baea96dd3505e3502f5ace344e224a774b8a4c1665a5a7",
+      "source_text_sha256": "3d4e47a3dae86108ab49f6dd7374c8e8eafb97ae1a2d071bf06c1c95e12680fd",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        568
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "COSC 175",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "MATH 115",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 117",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 119",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 211",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 231",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 273",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 274",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 275",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ECON 205",
+                "concurrent_allowed": false
+              },
+              {
+                "unknown_condition": "Qualifying score on Math Placement Exam"
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "The 2026-2027 IS major additionally requires COSC 236 and COSC 237 at the same institution."
+      ]
+    },
+    "COSC 237": {
+      "scope": "common",
+      "source_chunk_id": "0e0f81eeb63588fefba55c27dbe4a1f426ef340f312c9a153f48b3c59b14c137",
+      "source_text_sha256": "0f486c3eaf83e777e508f0056f865503bf8dafe27834781d4cfc32a4cace97fa",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        568
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "COSC 236",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "MATH 211",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 273",
+                "concurrent_allowed": false
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "The 2026-2027 IS major additionally requires COSC 236 and COSC 237 at the same institution. This is a major requirement, not in this course prerequisite description."
+      ]
+    },
+    "COSC 336": {
+      "scope": "related",
+      "source_chunk_id": "08bfcb92633f9d405b0895ffb3d3f5e9476877500499927a9d7abce4e2edcbab",
+      "source_text_sha256": "7dc9221cf247770650c4c9ab9cb9fa525df4b7037b64b4055093c0ac0870e7a0",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        568
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "COSC 237",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "MATH 274",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "COSC 412": {
+      "scope": "track_candidate",
+      "source_chunk_id": "ecdefb0cf3eb4db5023edca473573213182c8f88eaa335bda5eec692219e6783",
+      "source_text_sha256": "11c51ac98779e0d1c051f938cbd0d98dd7df510d61126695626f59e93f69e67b",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        569
+      ],
+      "rule": {
+        "course": "COSC 336",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "COSC 418": {
+      "scope": "common",
+      "source_chunk_id": "e02c64dd7782c497b93498437560cc3b5db5181112284395156366c4aa463db4",
+      "source_text_sha256": "5d8a6f4054ebff5710625a7540db618a57dedca6ccafbef44fc8818d793e2cf6",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        569
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "unknown_condition": "Junior/senior standing"
+          },
+          {
+            "any_of": [
+              {
+                "course": "ENGL 317",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "BUSX 301",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "unknown_condition": "Previously taken a computing class (catalog does not define qualifying courses here)"
+          }
+        ]
+      },
+      "notes": []
+    },
+    "COSC 436": {
+      "scope": "track_candidate",
+      "source_chunk_id": "124dbf95e9a84d47b27a337519c2111e90c5594c00deec34c73e6016236f34d8",
+      "source_text_sha256": "ab7b8b6c3f5383f2850702193f125dc8e980eaf341d30bf42fa2bdc7f993601d",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        569
+      ],
+      "rule": {
+        "course": "COSC 336",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "COSC 484": {
+      "scope": "track_candidate",
+      "source_chunk_id": "7e72c7579f96f8bcebfc788e3a034e556fdda385a7c254565c71479d9352b5d4",
+      "source_text_sha256": "03717ca6c8309f14bb54a75c14a2577d23c769e50d6fc71609ce7285b73a0fc5",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        571
+      ],
+      "rule": {
+        "course": "COSC 336",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "DFST 101": {
+      "scope": "track_candidate",
+      "source_chunk_id": "19eef7f79824ccd02a4b6defe1f5a88609963670fb7dab31a6defea7d63a4c15",
+      "source_text_sha256": "997de792ef5113c49ab4a6c1f5e58c9d3baad55f1899517ca99b4a334e54e4b1",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        578
+      ],
+      "rule": null,
+      "notes": []
+    },
+    "EBTM 365": {
+      "scope": "track_candidate",
+      "source_chunk_id": "9e8d2fabdc5f2da97dcc81645b34d411e09fff6de403a520a7863e9f554e072a",
+      "source_text_sha256": "ff758d363ae0879d863fb872c054cea3fe6748a1ee69e8996f8aacfeed317e69",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        555
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "EBTM 251",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "EBTM 300",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "ECON 205",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 231",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MATH 233",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "unknown_condition": "Major in ACCT, BUAD, CIS, EBUS, MATH, XBACI, XCIEB or XEBBA."
+          },
+          {
+            "unknown_condition": "Junior/senior standing."
+          }
+        ]
+      },
+      "notes": [
+        "No additional credit if MNGT 365 was successfully completed. Catalog slash between MATH 231 and MATH 233 interpreted as alternatives; verify with department."
+      ]
+    },
+    "EBTM 419": {
+      "scope": "track_candidate",
+      "source_chunk_id": "7dd1c697e1c07c502f9e8da200f543e59e4142e3bdf83187db80c053b38c4ea9",
+      "source_text_sha256": "9f82c3384853ee719de6c6a1338fa910e6b5b47da5f99a55939c925dd3ffd715",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        556
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "EBTM 365",
+            "concurrent_allowed": false
+          },
+          {
+            "unknown_condition": "Junior/senior major standing."
+          }
+        ]
+      },
+      "notes": [
+        "Not open to students who successfully completed MNGT 419."
+      ]
+    },
+    "EBTM 454": {
+      "scope": "track_candidate",
+      "source_chunk_id": "ade6d2a9955f67490ec6adcab0198e6c4dc36ea2fc68914ec31d8b134bde7965",
+      "source_text_sha256": "81f1fcc47ccc0b617b4fa1348d9cf67f4ca8515b59f2c0ff87ab3c7a6075a254",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        556
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "any_of": [
+              {
+                "course": "EBTM 300",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "EBTM 337",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MNGT 337",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "course": "EBTM 365",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "MNGT 365",
+                "concurrent_allowed": false
+              }
+            ]
+          },
+          {
+            "unknown_condition": "Major standing."
+          },
+          {
+            "unknown_condition": "Junior or senior standing."
+          }
+        ]
+      },
+      "notes": [
+        "Slash-separated course codes interpreted as alternatives; verify with department."
+      ]
+    },
+    "ECON 201": {
+      "scope": "track_candidate",
+      "source_chunk_id": "93091273c8e4c47535e7da8ef08acc6fd284e1dbf41a9908be50afffeb4f2ca0",
+      "source_text_sha256": "5d91ac62fdb15ced0bedfd00c65c254d39a2a3d979909cf95bafd9259922011a",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        584
+      ],
+      "rule": null,
+      "notes": [
+        "No additional credit if ECON 203 was successfully completed."
+      ]
+    },
+    "ENGL 317": {
+      "scope": "common",
+      "source_chunk_id": "71bbe0c1033a7940680e6010ce010d0b16b6ea3c32ed914e43d13295a4962fbc",
+      "source_text_sha256": "e6beddaae1c60d1fe4aadf109b74eaa97e40693e689f346809ba3e31d77ae2b3",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        597
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "course": "ENGL 102",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "ENGL 190",
+            "concurrent_allowed": false
+          },
+          {
+            "unknown_condition": "Official equivalent of ENGL 102 or ENGL 190"
+          }
+        ]
+      },
+      "notes": [
+        "Grade of C or better is required to fulfill the Core requirement; this is not stated as an ENGL 102/190 prerequisite grade."
+      ]
+    },
+    "HCMN 305": {
+      "scope": "track_candidate",
+      "source_chunk_id": "59377ce621deabb179730dc4a1a0cbfd73d21880cbecb2c9347c9fd1b1d8a596",
+      "source_text_sha256": "d7ea36d9999bd27c15ec2c79fea7165579cede5db099b97e24d43356cd3ad559",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        620
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "unknown_condition": "Major sophomore standing."
+          },
+          {
+            "any_of": [
+              {
+                "course": "HLTH 207",
+                "concurrent_allowed": false
+              },
+              {
+                "unknown_condition": "Consent of department."
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    "HLTH 207": {
+      "scope": "track_candidate",
+      "source_chunk_id": "7bca134e9b5d0d05a27ad19cf7ad1ecf9ae30d071f74b0f51a1b6d4a4ef05234",
+      "source_text_sha256": "5517f4165a04ffa820b5a55c0532c47564ef247176e142116266177ea8f5bb90",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        621
+      ],
+      "rule": null,
+      "notes": []
+    },
+    "ITEC 231": {
+      "scope": "common",
+      "source_chunk_id": "30ff52a19626f0b6fb7e776b4ac788b87c0d17d42194f746cac061a126df0e0d",
+      "source_text_sha256": "7a7d6c8d01bccdd8b549220cd9acae81d6d595611f7fb9489056d97126c4b90c",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        634
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "CIS 211",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "COSC 236",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ITEC 236",
+                "concurrent_allowed": false
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ITEC 315": {
+      "scope": "related",
+      "source_chunk_id": "2cd2f0ef5aa1bba5247def88efe9c74894301c50d97927ed188194c0d7735b08",
+      "source_text_sha256": "1ff1de71f7be09304617209754c98308acbb8f9d6f97144e2f763c91205b4c67",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        634
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "CIS 211",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "MATH 263",
+            "concurrent_allowed": true
+          },
+          {
+            "any_of": [
+              {
+                "course": "COSC 236",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ITEC 236",
+                "concurrent_allowed": false
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ITEC 325": {
+      "scope": "related",
+      "source_chunk_id": "8daf1a1373f263eeae9a4506fbda9a67c283498af031cfba2e2133c5492eeedd",
+      "source_text_sha256": "3b814feef66909ac059760b72df7f22f4c4e854f01e59d9e18cd403bf9fd3214",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        634
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "ITEC 274",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "MATH 263",
+            "concurrent_allowed": true
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ITEC 336": {
+      "scope": "track_candidate",
+      "source_chunk_id": "5b5df17e1b5e2da4e5bbabbc95284036582d663b2245263cd29e09090ddfa412",
+      "source_text_sha256": "d1e4339c7daa5dbfb557558b96d946fdd5a5279a06d892db03ba6f590fa9e087",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        635
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "CIS 211",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "COSC 236",
+                "concurrent_allowed": true
+              },
+              {
+                "course": "ITEC 236",
+                "concurrent_allowed": true
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ITEC 345": {
+      "scope": "related",
+      "source_chunk_id": "f48e38ff53ab1d117f06a2b6c535905786c728289e6eaec9d1b1e179fdc17273",
+      "source_text_sha256": "bb98c0311af2a38e5496e47858a0325e4049a371c7e7ab62e2aa2422a7293a5b",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        635
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "MATH 263",
+            "concurrent_allowed": false
+          },
+          {
+            "any_of": [
+              {
+                "course": "COSC 236",
+                "concurrent_allowed": false
+              },
+              {
+                "course": "ITEC 236",
+                "concurrent_allowed": false
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ITEC 411": {
+      "scope": "related",
+      "source_chunk_id": "8087e00d0af911ac5c5f02b3123e8f1926b9d53d3a63eb101c9b8a22cf9cc6c2",
+      "source_text_sha256": "0e5a5d11f783a974bb844629065d6e9081c41faf6297bb76097e20538436a45c",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        635
+      ],
+      "rule": {
+        "course": "ITEC 315",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "ITEC 423": {
+      "scope": "track_candidate",
+      "source_chunk_id": "bad4dec39859c75a03143de8bff5517716a88b7c6baa907f9fbcade05073be51",
+      "source_text_sha256": "8bd10a7860cd81a97311727cda65cf41f8ea55891b7cce77cc8fe0c084d95c84",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        635
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "course": "ITEC 231",
+            "concurrent_allowed": false
+          },
+          {
+            "unknown_condition": "Consent of instructor."
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ITEC 427": {
+      "scope": "track_candidate",
+      "source_chunk_id": "b5b7ab8c857c8ae0782d49fec5b9bd3621e2ae0e4f8d457efaf581c01056cca6",
+      "source_text_sha256": "e1140332cfabc8b34532d7823b03fee59b68d5fdefaf1d73ae8778c5182873d9",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        635
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "course": "ITEC 231",
+            "concurrent_allowed": false
+          },
+          {
+            "unknown_condition": "Consent of instructor."
+          }
+        ]
+      },
+      "notes": []
+    },
+    "ITEC 433": {
+      "scope": "track_candidate",
+      "source_chunk_id": "d3f65e3f23515140b668e933105ba7c2fb1236291aaa2860eef6b11da76e7694",
+      "source_text_sha256": "57b557eb4b9c8c25a0f8ac0e878500c886a767cbae0615145dc3db4304d2238b",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        635
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "ITEC 250",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "CIS 377",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": []
+    },
+    "MATH 211": {
+      "scope": "common",
+      "source_chunk_id": "e4147f310752fb115514d2fc2935083ad219c5aeee327570face103239cdd78e",
+      "source_text_sha256": "76e955705d454e163e4a01305f80e1e9d518c91bee8df62bfaa1315082d6081d",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        659
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "unknown_condition": "Qualifying score on Math Placement Test"
+          },
+          {
+            "course": "MATH 115",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "MATH 119",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": [
+        "Not open to mathematics majors or minors. MATH 115 is marked recommended in the prerequisite text."
+      ]
+    },
+    "MATH 231": {
+      "scope": "common",
+      "source_chunk_id": "006339eb5e9b6650547f075c3d5ab65ad3e262521a125f1ab8aae628bf007f43",
+      "source_text_sha256": "6c115fcfe598824f2a2b176a7d913fe2a7bc04dfbb65a66f6e6de2a636eee2a8",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        659
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "unknown_condition": "Qualifying score on Math Placement exam"
+          },
+          {
+            "course": "MATH 100",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "MATH 102",
+            "concurrent_allowed": false
+          },
+          {
+            "unknown_condition": "A qualifying MATH course higher than MATH 102; do not infer from course number alone"
+          }
+        ]
+      },
+      "notes": [
+        "No additional credit after successful MATH 233 completion. MATH 100 is marked recommended."
+      ]
+    },
+    "MATH 263": {
+      "scope": "common",
+      "source_chunk_id": "9b4ea7dfbf00f6e0b255c053a8d1a72bf31ed94007a9c6bf4cf97bc567ffdc1f",
+      "source_text_sha256": "b02a1de1a4a600e90c6e9562db3127fe3d60fe88441641ca93ea2c7a61a8e1f2",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        660
+      ],
+      "rule": {
+        "course": "COSC 236",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "MATH 273": {
+      "scope": "common",
+      "source_chunk_id": "2733879eb991d75244cca1ba31cf964ed23eb611d16cbb5ef5510f84a299d5c1",
+      "source_text_sha256": "18c24abfbaed63211011cca479629f83f7343e854588940933be3750235436ba",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        660
+      ],
+      "rule": {
+        "any_of": [
+          {
+            "unknown_condition": "Qualifying score on Math Placement exam"
+          },
+          {
+            "course": "MATH 117",
+            "concurrent_allowed": false
+          },
+          {
+            "course": "MATH 119",
+            "concurrent_allowed": false
+          }
+        ]
+      },
+      "notes": [
+        "No additional credit after successful MATH 283 completion. The 2026-2027 Systems track requires MATH 273 rather than MATH 211 (major requirement, not prerequisite)."
+      ]
+    },
+    "MATH 330": {
+      "scope": "common",
+      "source_chunk_id": "0590df05bb37df2ea30c5899b975b59637481bcdb05f239d4e1999a33b7e7135",
+      "source_text_sha256": "145f96e3d8f30802b3da5ab0a2132577f1db6cb677c1d312805a3413727ca1c8",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        662
+      ],
+      "rule": {
+        "course": "MATH 274",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    },
+    "MKTG 341": {
+      "scope": "track_candidate",
+      "source_chunk_id": "4fb3e4d2401f66c007701fb4c512bc4f2d6ba1a5fe469f162e5a813f7ada73d5",
+      "source_text_sha256": "19ee712da2045fa07f35c0269ab330e5fd162058d97713e1f93b0c5bea0a062b",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        652
+      ],
+      "rule": {
+        "unknown_condition": "Sophomore major/minor standing."
+      },
+      "notes": []
+    },
+    "MNGT 361": {
+      "scope": "track_candidate",
+      "source_chunk_id": "4bb270462a0deeb29325dd4d7964bc60e1d381a5205211b569ae61829512a106",
+      "source_text_sha256": "e3b01eea30d0b17ae87b59b473565041d72fd143d9c1eef72aef7b7b658bd8d8",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        650
+      ],
+      "rule": {
+        "unknown_condition": "Sophomore/junior/senior major/minor standing."
+      },
+      "notes": []
+    },
+    "MNGT 395": {
+      "scope": "track_candidate",
+      "source_chunk_id": "d6d7f1602801022dad8e990352226dbfdde8620fcee9e797041dc270455e3aab",
+      "source_text_sha256": "0bea3c954ecb79814072ef105e0ad256baeb277221fcc46b29349191103d0a33",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        651
+      ],
+      "rule": {
+        "all_of": [
+          {
+            "course": "MNGT 361",
+            "concurrent_allowed": false
+          },
+          {
+            "unknown_condition": "Junior/senior major standing."
+          }
+        ]
+      },
+      "notes": [
+        "No additional credit if MNGT 421 was successfully completed."
+      ]
+    },
+    "POSC 103": {
+      "scope": "track_candidate",
+      "source_chunk_id": "84c5a0945f3b10b50609538b1355eb22679a76932669c6fb37a2d0c406dd73f0",
+      "source_text_sha256": "12b4b0e169b013d32ef97f118b5b4e770da9dd4395525dff087b3e2ae1348ce9",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        702
+      ],
+      "rule": null,
+      "notes": []
+    },
+    "POSC 207": {
+      "scope": "track_candidate",
+      "source_chunk_id": "cfa4a50ea19bbfb2a0a81dda20d7c9ac1374c8fb93e4e48c400863a955909ff9",
+      "source_text_sha256": "50b9612389bf386c57897d5acda42b6457639d9824db72a2a32adc462371b61f",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        702
+      ],
+      "rule": null,
+      "notes": []
+    },
+    "POSC 375": {
+      "scope": "track_candidate",
+      "source_chunk_id": "f3bca4b9716a6d55b687f466e591688f74565a4ea6a40649a11dea3b5375b6ae",
+      "source_text_sha256": "f1e2689978f9596dd379b9eb04e50280738e408e01271ecc212ba2cd66a05d4f",
+      "source_file": "2026-27_undergrad.pdf",
+      "catalog_pages": [
+        703
+      ],
+      "rule": {
+        "course": "POSC 103",
+        "concurrent_allowed": false
+      },
+      "notes": []
+    }
+  }
+}

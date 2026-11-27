@@ -1,6 +1,13 @@
+# Application, RAG and local conversation storage
 google-genai
 python-dotenv
 streamlit
 pandas
 openpyxl
 pydantic>=2
+pypdf>=5.9,<8
+numpy>=2
+langchain-core>=1,<2
+langchain-text-splitters>=1,<2
+langchain-google-genai>=4.5,<5
+tinydb==4.8.2

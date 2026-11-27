@@ -1,0 +1,2866 @@
+{
+  "description": "Candidate course-code mentions before first sample plan in each IS major section, including footnotes and alternatives; not a degree requirement list. Current descriptions only.",
+  "source_sha256": "15cfb28e0e16f755e74427f74992de2b44c75d924abae477c367bdad110daf20",
+  "courses": [
+    {
+      "course_code": "ACCT 201",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "81d02ad4521809caed579004de101e1dd04ee317498257025bf7c5eb163490c5",
+        "text": "ACCT 201 PRINCIPLES OF FINANCIAL\nACCOUNTING (3)\nAccounting and ﬁnancial reporting concepts and the signiﬁcance of\nﬁnancial accounting information in decision-making. Includes the\neffects of accounting events on business ﬁnancial statements; planning\nand decision-making tools in the operating cycle; and the process of\nrecording and communicating information.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 527,
+          "manifest_page": 527,
+          "catalog_page": 527,
+          "course_code": "ACCT 201",
+          "course_title": "PRINCIPLES OF FINANCIAL ACCOUNTING",
+          "units": "3",
+          "pdf_pages": [
+            527
+          ],
+          "catalog_pages": [
+            527
+          ],
+          "pdf_end_page": 527,
+          "catalog_end_page": 527,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "ACCT 202",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "3ae32f4b23ed3ac4143053a4abb0a571e201926b2e8f3473dfa4149d9b6eef7a",
+        "text": "ACCT 202 PRINCIPLES OF MANAGERIAL\nACCOUNTING (3)\nManagerial accounting concepts and the signiﬁcance of accounting\ninformation for managerial decision-making. How managers use\ninformation to carry out three essential functions in an organization: to\nplan operations, to control activities, and to make managerial decisions.\nPrerequisite: ACCT 201 or ACCT 211 with grade equivalent of 2.00 or\nhigher.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 527,
+          "manifest_page": 527,
+          "catalog_page": 527,
+          "course_code": "ACCT 202",
+          "course_title": "PRINCIPLES OF MANAGERIAL ACCOUNTING",
+          "units": "3",
+          "pdf_pages": [
+            527
+          ],
+          "catalog_pages": [
+            527
+          ],
+          "pdf_end_page": 527,
+          "catalog_end_page": 527,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ACCT 301",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "32b0fcb8c1a2e6874251d2a44eec3a4d4f37fdbd257fb77894532dbcb0ee6001",
+        "text": "ACCT 301 INTERMEDIATE ACCOUNTING I\n(3)\nAnalysis of the conceptual framework of accounting and a\ncomprehensive review of the accounting process. Examination\nof accounting and analytics related to cash, receivables, revenue\nrecognition, time value of money, and inventory. Projects include data\nanalytics using a mid-range accounting software. Discussions of data\nanalytics, ﬁnancial statement analysis, and ethics. Prerequisite: ACCT\n202.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 527,
+          "manifest_page": 527,
+          "catalog_page": 527,
+          "course_code": "ACCT 301",
+          "course_title": "INTERMEDIATE ACCOUNTING I",
+          "units": "3",
+          "pdf_pages": [
+            527
+          ],
+          "catalog_pages": [
+            527
+          ],
+          "pdf_end_page": 527,
+          "catalog_end_page": 527,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ACCT 341",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "c6d3e901b9cdc06069b7c93ece47df8312f15974bbb481d0caaa283372cbc451",
+        "text": "ACCT 341 MANAGEMENT ACCOUNTING I\n(3)\nAnalysis of components of cost systems using information and analytical\ntechnologies, including process costing, job-order costing and activity-\nbased costing (ABC). Elements of standard cost accounting, variance\nanalysis, budgeting, and cost-volume-proﬁt analysis will be presented.\nPrerequisite: ACCT 202 or ACCT 212 with a grade equivalent of 2.00 or\nhigher.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 527,
+          "manifest_page": 527,
+          "catalog_page": 527,
+          "course_code": "ACCT 341",
+          "course_title": "MANAGEMENT ACCOUNTING I",
+          "units": "3",
+          "pdf_pages": [
+            527
+          ],
+          "catalog_pages": [
+            527
+          ],
+          "pdf_end_page": 527,
+          "catalog_end_page": 527,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ART 102",
+      "mentioned_in_years": [
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "e98c73e04e7d3f0cd6801b850be8ad3edf46b16aa7fd3536986b4074d14a33a4",
+        "text": "ART 102 2D PROCESS FOR NON-ART\nMAJORS (3)\nCreative process through two-dimensional art theory and concepts.\nStudio application, lectures, research problems. Core: Creativity &\nCreative Development.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 533,
+          "manifest_page": 533,
+          "catalog_page": 533,
+          "course_code": "ART 102",
+          "course_title": "2D PROCESS FOR NON-ART MAJORS",
+          "units": "3",
+          "pdf_pages": [
+            533
+          ],
+          "catalog_pages": [
+            533
+          ],
+          "pdf_end_page": 533,
+          "catalog_end_page": 533,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "ART 103",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "8659cc5db1c3de2aae9db438b44073bb7a4c51a6d996345e464e4d4327208234",
+        "text": "ART 103 2D PROCESS (3)\nCreative process, elements, and principles of two-dimensional design and\ncolor theory through a variety of drawing processes. Prerequisite: major\nstanding. Core: Creativity & Creative Development. Lab/Class fee will be\nassessed.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 533,
+          "manifest_page": 533,
+          "catalog_page": 533,
+          "course_code": "ART 103",
+          "course_title": "2D PROCESS",
+          "units": "3",
+          "pdf_pages": [
+            533
+          ],
+          "catalog_pages": [
+            533
+          ],
+          "pdf_end_page": 533,
+          "catalog_end_page": 533,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ART 217",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "945571b418b03079a9d921ab2c6f86519ecef0296582524f31bf97fbe261ab5e",
+        "text": "ART 217 IMAGEMAKING: DIGITAL\nPROCESS (3)\nUtilizing digital tools for the process of image making. Prerequisites: ART\n101 and ART 103 or consent of instructor. Lab/Class fee will be assessed.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 534,
+          "manifest_page": 534,
+          "catalog_page": 534,
+          "course_code": "ART 217",
+          "course_title": "IMAGEMAKING: DIGITAL PROCESS",
+          "units": "3",
+          "pdf_pages": [
+            534
+          ],
+          "catalog_pages": [
+            534
+          ],
+          "pdf_end_page": 534,
+          "catalog_end_page": 534,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ART 365",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "5d4be690bcc1ed2a888e0fce63790d2689054c51db2ea07e3791ba27765c0868",
+        "text": "ART 365 DESIGN FOR THE WWW (3)\nAuthoring techniques as related to interactivity, information design and\ndigital imaging. Prerequisites: ART 217 or ART 219 or ART 220; major/\nminor standing.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 538,
+          "manifest_page": 538,
+          "catalog_page": 538,
+          "course_code": "ART 365",
+          "course_title": "DESIGN FOR THE WWW",
+          "units": "3",
+          "pdf_pages": [
+            538
+          ],
+          "catalog_pages": [
+            538
+          ],
+          "pdf_end_page": 538,
+          "catalog_end_page": 538,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 211",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "b21c811ef23ff9d4d50f6083b0ce877314083a6e4d103f18df7e6db615a0aab0",
+        "text": "CIS 211 FUNDAMENTALS OF\nINFORMATION SYSTEMS & TECHNOLOGY\n(3)\nAn introduction to information systems and technology in today's\norganizations. Topics include hardware, software and communications\nfundamentals, systems development, information management, work\nforce considerations, and related societal, legal, and ethical issues.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 211",
+          "course_title": "FUNDAMENTALS OF INFORMATION SYSTEMS & TECHNOLOGY",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "CIS 212",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "d61637bb9125c0bfcc0b8355447b42c961b4422f8968e3475d118d1e18a4553c",
+        "text": "CIS 212 INTRO TO BUSINESS\nPROGRAMMING (3)\nA study of computer programming for business applications using a\nlanguage such as COBOL. Students will design, implement, test and\ndocument programs in application areas such as payroll, accounting,\ninventory and ﬁle maintenance. Not open to those who successfully\ncompleted COBOL programming. Prerequisites: COSC 111 and COSC 175.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 212",
+          "course_title": "INTRO TO BUSINESS PROGRAMMING",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 239",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "097911d1d8fc6a280e1793a79105865468765e57faf4a82d2d5ae22382be92cd",
+        "text": "CIS 239 ENTERPRISE SYSTEMS AND\nARCHITECTURE (3)\nKey concepts of ERP systems and approaches to business process\nimprovement through the use of Information Technology (IT)\ninfrastructures including IT infrastructure frameworks, information\narchitecture, the design, implementation, and management of enterprise\nIT Solutions, and related theoretical and practical issues. Prerequisites:\nCOSC 236 and CIS 211.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 239",
+          "course_title": "ENTERPRISE SYSTEMS AND ARCHITECTURE",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 265",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "f2bfcaf5ba77c7d1cfe579b82c30c05bf52e1ff3fa60b6206b4cccda414a3189",
+        "text": "CIS 265 VISUAL BASIC PROGRAMMING\n(3)\nConcepts, tools and techniques of software development using an event-\ndriven language that supports a graphical user interface and an object-\noriented environment. Two lecture hours and two laboratory hours.\nPrerequisite: Programming experience required.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 265",
+          "course_title": "VISUAL BASIC PROGRAMMING",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 328",
+      "mentioned_in_years": [
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "0c9242abfa36f387e14a5e7a3849186f16c101edfd7e387df46c5f55cc1396a3",
+        "text": "CIS 328 INTRODUCTION TO DATA\nANALYTICS (3)\nDesigned as an entry-level course of a three-course sequence that\nprepares students to pursue a career related to data analytics. The\ncourse provides an overview of the lifecycle of data analysis, the\nintroduction and practical application of commonly used parametric and\nnon-parametric statistical tests as well as predictive data modeling. The\ndatasets and analysis cases will cover a variety of domains including\nIT, healthcare, education, manufacture, natural science. Students will\nlearn how to apply the statistical tests and modeling techniques to solve\npractical problems through widely adopted statistical and programming\ntools such as SPSS, R, and Python. This course has been offered as\na special topic; students who have earned credit for this course as a\nspecial topic will not receive additional credit for CIS 328. Prerequisites:\nCIS 211; MATH 231 or MATH 330 or ECON 205, or consent of instructor.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 328",
+          "course_title": "INTRODUCTION TO DATA ANALYTICS",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 334",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "efb0c2f5cf56fa0811a55b8e9d486cd6b39f71f81c29238259211cb7055200b4",
+        "text": "CIS 334 DATA ORGANIZATION (3)\nInformation abstraction, representation and organization, including\nrealization of data and the logic to manipulate it, concepts of levels\nof abstraction, and information organization, particularly within\norganization. Not open to students who successfully completed COSC\n336. Prerequisite: COSC 237.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 334",
+          "course_title": "DATA ORGANIZATION",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 350",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "d780e83083744d1fb83e06aa5682067e4f297bba3da5cf162ee32221d4261181",
+        "text": "CIS 350 TELECOMMUNICATIONS (3)\nAddresses telecommunications from the perspectives of technology,\nsystems, and management. Prerequisites: (CIS 239 and (CIS 334 or COSC\n336)) or (ITEC 315 and ITEC 325).",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 350",
+          "course_title": "TELECOMMUNICATIONS",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 368",
+      "mentioned_in_years": [
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "34b5d42721a6dcd29bb58b1289d48becba870d26aabcdfbf9270977ae1bf047f",
+        "text": "CIS 368 INTRODUCTION TO APPLIED\nARTIFICIAL INTELLIGENCE (3)\nAn entry-level course that prepares students to pursue a career related\nto applied artiﬁcial intelligence. This course begins with an introduction\nto machine learning and deep learning. Building on these fundamentals,\nthe course offers a comprehensive exploration of Generative Artiﬁcial\nIntelligence (AI) with a focus on Large Language Models (LLMs) and\ntheir transformative impact across industries. Students will learn the\nevolution and core principles of AI and integrate practical experience with\nAI frameworks. The course prepares students with both the technical\nexpertise and ethical awareness needed to design, implement, and\nevaluate AI-driven solutions. Prerequisites: CIS 211, COSC 236 or ITEC\n236; MATH 231 or MATH 330 or ECON 205.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 368",
+          "course_title": "INTRODUCTION TO APPLIED ARTIFICIAL INTELLIGENCE",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 377",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "dc606aa11643036a67af80ab13c2c55d675761b80056f1742b49a1fb11f15ca6",
+        "text": "CIS 377 INTRODUCTION TO\nCYBERSECURITY (3)\nProvides an overview of key cybersecurity concepts and practices and\nbroadly characterizes the global security landscape, including cyber law\nand cyber warfare. It is structured as a series of ordered modules that\ncover foundational security principles, risk management, and adversarial\nthinking as an organizing narrative for a series of modules on data\nsecurity, system security, network security, personal security, and societal\nsecurity. Prerequisites: major or minor in CIS, COSC, CSMA, or ITEC;\nsophomore or higher standing.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 377",
+          "course_title": "INTRODUCTION TO CYBERSECURITY",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 379",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "4a4004b424a5b3c9170779cf6a85dd6755d56caedb354cf9d48bba1f17b10d03",
+        "text": "CIS 379 SYSTEMS ANALYSIS AND DESIGN\n(3)\nGuides students through the stages of the evolution of data processing\nsystems, including analyses of present information flow, system\nspeciﬁcations, equipment selection, and implementation of the system\nto provide an understanding of the skills and knowledge needed for\neffective use of data processing equipment in meeting information\nneeds. Prerequisites: CIS 211 and COSC 237; MATH 263 (may be taken\nconcurrently).",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 379",
+          "course_title": "SYSTEMS ANALYSIS AND DESIGN",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 397",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "f91417e3eb5e9839eb4f5fc4343dcb426ac4cb5b83d3c8031270d582d0c71d3e",
+        "text": "CIS 397 INTERNSHIP IN CIS (3)\nStudents work in a local computing facility under on-site and faculty\nsupervision. May be repeated for a maximum of 6 units. Only 3 units\ncan be applied toward the major. Minimum of 2.75 GPA. Graded S/\nU. Prerequisites: CIS 334 or COSC 336, and consent of the internship\ncoordinator.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 397",
+          "course_title": "INTERNSHIP IN CIS",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 425",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "62eba0f0326649a1abab784eed6d297d9e411340d0faea522ef74fced2f25fc0",
+        "text": "CIS 425 DECISION SUPPORT SYSTEMS\n(3)\nComputer-based information systems for managerial decision-making.\nIncludes mathematical modeling and decision support systems, systems\narchitecture, DDS development tools, organization issues of decision\nsupport, multiparticipant DSS, and integration with other information\nsystems. Prerequisites: (CIS 379 or ITEC 411) and MATH 231.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 566,
+          "manifest_page": 566,
+          "catalog_page": 566,
+          "course_code": "CIS 425",
+          "course_title": "DECISION SUPPORT SYSTEMS",
+          "units": "3",
+          "pdf_pages": [
+            566
+          ],
+          "catalog_pages": [
+            566
+          ],
+          "pdf_end_page": 566,
+          "catalog_end_page": 566,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 426",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "7c6c3d5c556bf3f3a0b91a39b34df79b8f0ebd6083979ddd6ee0ccc76a1c4d84",
+        "text": "CIS 426 GAMING INTERFACE DESIGN (3)\nFocuses on game design and the computer gaming industry. Designed to\nintroduce the fundamental elements, frameworks and standards related\nto computer gaming. Instruction will be a combination of lectures, group/\nindividual projects and class assignments aimed at the dissemination of\nconceptual elements with practical application. Prerequisite: CIS 379 or\nITEC 411.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 426",
+          "course_title": "GAMING INTERFACE DESIGN",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 428",
+      "mentioned_in_years": [
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "c946850c615842cd94e75fbd969e03380b4b204373669f754ca8717472a00434",
+        "text": "CIS 428 TEXT ANALYTICS (3)\nProvides fundamental concepts, techniques and tools of text analytics\nfor information retrieval and knowledge discovery from various contexts\n(e.g., IT, cybersecurity, healthcare, social media, spam detection). The\ncourse covers a complete text analytics process of collecting, cleaning\nand wrangling text data using programming languages and tools as\nwell as other topics such as text mining methods (e.g., classiﬁcation,\nclustering) and applications of such methods. The course provides hand-\non labs, assignments, and a project to collect, manipulate, and extract\ninformation from real datasets including social media and open data\nsources. Prerequisite: CIS 328, (CIS 334 or COSC 336 or ITEC 345), or\nconsent of instructor.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 428",
+          "course_title": "TEXT ANALYTICS",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 433",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "6e5269533f4efa9415376efbf1444fb0333e1d8c898b65ab454ec1261f09d9f3",
+        "text": "CIS 433 SELECT TOPICS INFO SYST (1-3)\nStudies in selected areas of computer information systems. May be\nrepeated for a maximum of 3 units. Prerequisites: 9 units of Computer\nInformation Science and consent of instructor.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 433",
+          "course_title": "SELECT TOPICS INFO SYST",
+          "units": "1-3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 435",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "26822e339674af343a574db6612b16e6d39d6d57e727a97826f2355f76fdc8ab",
+        "text": "CIS 435 HUMAN-COMPUTER\nINTERACTION (3)\nEffective, productive information systems, including interactive computer\nsystems, input and output devices, screen layouts, machine design,\nhealth issues, organizational impacts, and computers and the disabled.\nPrerequisite: CIS 379 or ITEC 345.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 435",
+          "course_title": "HUMAN-COMPUTER INTERACTION",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 436",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "5a96791abf69e62ede7154c6e30e62c2b9e1bc88001d7129be5b2ef1753d39c5",
+        "text": "CIS 436 E-GOVERNMENT (3)\nProvides an overview of information technology development and use\nwithin federal, state, and local government. Addresses both external-\nfacing systems (used by citizens) and internal systems (used by\ngovernment employees), as well as current topic such as electronic\nvoting, crowdsourcing, government datasets, and open government.\nPrerequisite: CIS 379 or ITEC 411.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 436",
+          "course_title": "E-GOVERNMENT",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 440",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "27965618425b939bc8114e52b069f6d5fb5eb49e6abd0d3d469791f0b6d9cc9d",
+        "text": "CIS 440 SYSTEM DEVELOPMENT / E-\nCOMMERCE (3)\nDeveloping an organization's electronic commerce technical\ninfrastructure, hardware and software speciﬁcation issues, strategic\ndevelopment of computer-mediated business and tools, policy and\nsocietal impact issues as well as future directions in electronic\ncommerce. Prerequisite: CIS 379 or ITEC 411.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 440",
+          "course_title": "SYSTEM DEVELOPMENT / E- COMMERCE",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 445",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "c931f98fda49fad70a6553b065c95f8ff4717450d47b453f644017e9d31ab86a",
+        "text": "CIS 445 UNIVERSAL USABILITY:\nDESIGNING COMPUTER INTERFACES FOR\nBLIND USERS (3)\nDesigning computer interfaces for the needs of blind users. Prerequisite:\nCIS 379 or ITEC 411.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 445",
+          "course_title": "UNIVERSAL USABILITY: DESIGNING COMPUTER INTERFACES FOR BLIND USERS",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 455",
+      "mentioned_in_years": [
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "66d3f1283e248e5f42bb04ce9504d7b7ba645dac80736a0d2607e7872b6a221e",
+        "text": "CIS 455 HUMAN-CENTERED AI AND CO-\nCREATION (3)\nIntroduces students to the principles and practices of human-centered\nartiﬁcial intelligence (HCAI) with a focus on human-AI co-creation, where\nAI systems collaborate with humans, support, and enhance human\ncreativity. Students will explore how people perceive and interact with\nAI, examine ethical and social implications, and learn frameworks\nfor designing and evaluating AI systems that empower users across\ndomains. Prerequisite: CIS 435.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 455",
+          "course_title": "HUMAN-CENTERED AI AND CO- CREATION",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 458",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "262e3c6bb9f3c1e6629beda349dbe3bf59be2870a7be3e3c4357e749f1d01251",
+        "text": "CIS 458 ORGANIZATIONAL DATABASE\nMANAGEMENT (3)\nThe database environment in an organization. Database development,\nanalysis, design, implementation, and administration. Applications of\ndatabase programs for organizational information processing. Students\ncannot earn credit for both COSC 457 and CIS 458. Prerequisites: MATH\n263; also CIS 334 or COSC 336, which may be taken concurrently.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 458",
+          "course_title": "ORGANIZATIONAL DATABASE MANAGEMENT",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 468",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "9b85e66ecf7ea40338357abacc2144834c5b5f9ec7c3a7fb94b203f27eea5393",
+        "text": "CIS 468 APPLIED DATA SCIENCE &\nMACHINE LEARNING (3)\nProvides students with a background in traditional data mining\napproaches using computational models as well as visual analytic\napproaches which map data onto a visual model enabling knowledge\ndiscovery through human perception. Prerequisites: CIS 328 and (CIS 334\nor COSC 336 or ITEC 345).",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 468",
+          "course_title": "APPLIED DATA SCIENCE & MACHINE LEARNING",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 475",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "a49c5699079441d9c5c2e8e532fb5cee1d02acb1716b61ad99ec67e2fdd68b0c",
+        "text": "CIS 475 INFORMATION SYSTEMS\nCAPSTONE (3)\nThis senior level course integrates all core IS related competencies\nby allowing students working in teams to design and implement an\ninformation system with consideration of real-world issues including\ncost, safety, efﬁciency, and suitability for the intended user. Students\nwill display the ability to integrate and apply critical technical skills\nwith a variety of management concepts, principles, techniques, and\npractices while effectively managing people, information, information and\ncommunication technologies, and business processes for organizational\nstrategic goals. In addition, students will learn about and apply speciﬁc\nmodern information systems development methods (ISDM), such as\nAgile approaches, as a guiding process framework for developing an IS\nsolution. Corequisite: CIS 435. Prerequisites: (CIS 379 or ITEC 411) and\nCIS 458.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 475",
+          "course_title": "INFORMATION SYSTEMS CAPSTONE",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 479",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "22db4858323ebfdda8957e1b508d969cc13b14b567dcf27838c8e0d0be8c7731",
+        "text": "CIS 479 SOFTWARE PROJECT MNGT (3)\nTechnical and behavioral aspects of project management: concepts,\nneeds identiﬁcation, software project manager, software teams, software\nproject organizations, project communications, software project planning,\nscheduling, control, associated costs, using management software tools.\nPrerequisite: CIS 379.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 479",
+          "course_title": "SOFTWARE PROJECT MNGT",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "CIS 495",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "819cf3c63fe5e66b719eb877a635e1fbb36dce64c92cf370caaaa44ee8d2c3d6",
+        "text": "CIS 495 INDEPENDENT STUDY IN\nCOMPUTER INFORMATION SYSTEMS (3)\nDirected study in selected areas of Computer Information Systems for\nwhich there is no regular course offered. The use of a proposal and well-\ndeﬁned objectives as well as a formal paper or project report are required.\nPrerequisites: senior standing in CIS and consent of department.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 567,
+          "manifest_page": 567,
+          "catalog_page": 567,
+          "course_code": "CIS 495",
+          "course_title": "INDEPENDENT STUDY IN COMPUTER INFORMATION SYSTEMS",
+          "units": "3",
+          "pdf_pages": [
+            567
+          ],
+          "catalog_pages": [
+            567
+          ],
+          "pdf_end_page": 567,
+          "catalog_end_page": 567,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "COSC 175",
+      "mentioned_in_years": [
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "0d49f1b3a7833cadf54b10ec207fc9bc0ac24e725e4a1aa1c17e8d44b6de5bb3",
+        "text": "COSC 175 GEN COMPUTER SCI (4)\nComputer systems overview, algorithm development, data representation,\nsoftware design and testing methodologies, and brief overview of\nadvanced topics.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 568,
+          "manifest_page": 568,
+          "catalog_page": 568,
+          "course_code": "COSC 175",
+          "course_title": "GEN COMPUTER SCI",
+          "units": "4",
+          "pdf_pages": [
+            568
+          ],
+          "catalog_pages": [
+            568
+          ],
+          "pdf_end_page": 568,
+          "catalog_end_page": 568,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "COSC 236",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "8e72e5e742b7df6e55baea96dd3505e3502f5ace344e224a774b8a4c1665a5a7",
+        "text": "COSC 236 INTRODUCTION TO COMPUTER\nSCIENCE I (4)\nIntroduction to structured problem-solving, algorithm development and\ncomputer programming. Three lecture hours and two laboratory hours.\nPrerequisites: COSC 175 and at least one of [MATH 115, MATH 117,\nMATH 119, MATH 211, (MATH 231 or ECON 205), MATH 273, MATH 274,\nMATH 275, or a qualifying score on the Math Placement Exam].",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 568,
+          "manifest_page": 568,
+          "catalog_page": 568,
+          "course_code": "COSC 236",
+          "course_title": "INTRODUCTION TO COMPUTER SCIENCE I",
+          "units": "4",
+          "pdf_pages": [
+            568
+          ],
+          "catalog_pages": [
+            568
+          ],
+          "pdf_end_page": 568,
+          "catalog_end_page": 568,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "COSC 237",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "0e0f81eeb63588fefba55c27dbe4a1f426ef340f312c9a153f48b3c59b14c137",
+        "text": "COSC 237 INTRODUCTION TO COMPUTER\nSCIENCE II (4)\nDevelopment of programming and problem-solving skills, with a focus\non object-oriented programming and design. Students will design\nand develop programs using encapsulation and information hiding,\ninheritance, polymorphism, and generics. Introduction to data structures\nand their implementations (lists, stacks, queues, and trees), recursion,\nand searching and sorting algorithms. Includes two laboratory hours per\nweek. Prerequisites: COSC 236; MATH 211 or MATH 273.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 568,
+          "manifest_page": 568,
+          "catalog_page": 568,
+          "course_code": "COSC 237",
+          "course_title": "INTRODUCTION TO COMPUTER SCIENCE II",
+          "units": "4",
+          "pdf_pages": [
+            568
+          ],
+          "catalog_pages": [
+            568
+          ],
+          "pdf_end_page": 568,
+          "catalog_end_page": 568,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "COSC 336",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "08bfcb92633f9d405b0895ffb3d3f5e9476877500499927a9d7abce4e2edcbab",
+        "text": "COSC 336 DATA STRUCTURES AND\nALGORITHM ANALYSIS (4)\nFundamental data structures used in programming and the basic\ntechniques used to design and analyze algorithms. Topics include:\ncomplexity analysis of elementary algorithms, linear data structures,\ntrees, heaps, graphs, search algorithms (balanced binary trees, B-trees,\nhashing), sorting algorithms, basic graph algorithms (graph traversal,\ntopological sorting, shortest path, minimum spanning trees), and\nparadigms in the design of algorithms (divide and conquer, dynamic\nprogramming, greedy). Prerequisites: COSC 237 and MATH 274.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 568,
+          "manifest_page": 568,
+          "catalog_page": 568,
+          "course_code": "COSC 336",
+          "course_title": "DATA STRUCTURES AND ALGORITHM ANALYSIS",
+          "units": "4",
+          "pdf_pages": [
+            568
+          ],
+          "catalog_pages": [
+            568
+          ],
+          "pdf_end_page": 568,
+          "catalog_end_page": 568,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "COSC 412",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "ecdefb0cf3eb4db5023edca473573213182c8f88eaa335bda5eec692219e6783",
+        "text": "COSC 412 SOFTWARE ENGINEERING (3)\nMethodology of designing and programming for a wide area of\napplications with a high degree of modiﬁability, efﬁciency, reliability, and\nunderstanding. Prerequisite: COSC 336.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 569,
+          "manifest_page": 569,
+          "catalog_page": 569,
+          "course_code": "COSC 412",
+          "course_title": "SOFTWARE ENGINEERING",
+          "units": "3",
+          "pdf_pages": [
+            569
+          ],
+          "catalog_pages": [
+            569
+          ],
+          "pdf_end_page": 569,
+          "catalog_end_page": 569,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "COSC 418",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "e02c64dd7782c497b93498437560cc3b5db5181112284395156366c4aa463db4",
+        "text": "COSC 418 ETHICAL AND SOCIETAL\nCONCERNS OF COMPUTER SCIENTISTS\n(3)\nEthical questions and societal concerns related to the widespread use\nof computers and the resulting responsibilities of computer scientists.\nPrerequisites: junior/senior standing; ENGL 317 or BUSX 301; must have\npreviously taken a computing class. Core: Ethical Issues & Perspectives.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 569,
+          "manifest_page": 569,
+          "catalog_page": 569,
+          "course_code": "COSC 418",
+          "course_title": "ETHICAL AND SOCIETAL CONCERNS OF COMPUTER SCIENTISTS",
+          "units": "3",
+          "pdf_pages": [
+            569
+          ],
+          "catalog_pages": [
+            569
+          ],
+          "pdf_end_page": 569,
+          "catalog_end_page": 569,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "COSC 436",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "124dbf95e9a84d47b27a337519c2111e90c5594c00deec34c73e6016236f34d8",
+        "text": "COSC 436 OBJECT-ORIENTED DESIGN &\nPROGRAMMING (3)\nIntroduction to object-oriented design and programming technology\n(OOD/OOP). Main phases in object-oriented design and techniques\nin object-oriented programming. Programming language design and\nimplementation issues for object-oriented languages. Prerequisite: COSC\n336.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 569,
+          "manifest_page": 569,
+          "catalog_page": 569,
+          "course_code": "COSC 436",
+          "course_title": "OBJECT-ORIENTED DESIGN & PROGRAMMING",
+          "units": "3",
+          "pdf_pages": [
+            569
+          ],
+          "catalog_pages": [
+            569
+          ],
+          "pdf_end_page": 569,
+          "catalog_end_page": 569,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "COSC 484",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "7e72c7579f96f8bcebfc788e3a034e556fdda385a7c254565c71479d9352b5d4",
+        "text": "COSC 484 WEB-BASED PROGRAM (3)\nApplications executing on a client-server system, emphasizing client\nside. Technologies include HTTP protocol, dynamic HTML, server-\nside programming, and client-side JavaScript libraries & frameworks.\nPrerequisite: COSC 336.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 571,
+          "manifest_page": 571,
+          "catalog_page": 571,
+          "course_code": "COSC 484",
+          "course_title": "WEB-BASED PROGRAM",
+          "units": "3",
+          "pdf_pages": [
+            571
+          ],
+          "catalog_pages": [
+            571
+          ],
+          "pdf_end_page": 571,
+          "catalog_end_page": 571,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "DFST 101",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "19eef7f79824ccd02a4b6defe1f5a88609963670fb7dab31a6defea7d63a4c15",
+        "text": "DFST 101 INTRODUCTION TO DEAF\nSTUDIES (3)\nMultidisciplinary introduction to concepts and issues in Deaf culture\nand the Deaf community. No prior knowledge of ASL is required. Core:\nDiversity & Difference.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 578,
+          "manifest_page": 578,
+          "catalog_page": 578,
+          "course_code": "DFST 101",
+          "course_title": "INTRODUCTION TO DEAF STUDIES",
+          "units": "3",
+          "pdf_pages": [
+            578
+          ],
+          "catalog_pages": [
+            578
+          ],
+          "pdf_end_page": 578,
+          "catalog_end_page": 578,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "EBTM 365",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "9e8d2fabdc5f2da97dcc81645b34d411e09fff6de403a520a7863e9f554e072a",
+        "text": "EBTM 365 PRINCIPLES OF OPERATIONS\nMANAGEMENT (3)\nStrategies and techniques for service and manufacturing operations.\nA number of quantitative techniques are presented. Practical business\napplications and international competitiveness are stressed throughout\nthe course. Students will use industry relevant software in the course.\nStudents who have successfully completed MNGT 365 will not receive\nadditional credit for EBTM 365. Prerequisites: EBTM 251, EBTM 300, and\n(ECON 205 or MATH 231/MATH 233); major in ACCT, BUAD, CIS, EBUS,\nMATH, XBACI, XCIEB or XEBBA; junior/senior standing.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 555,
+          "manifest_page": 555,
+          "catalog_page": 555,
+          "course_code": "EBTM 365",
+          "course_title": "PRINCIPLES OF OPERATIONS MANAGEMENT",
+          "units": "3",
+          "pdf_pages": [
+            555
+          ],
+          "catalog_pages": [
+            555
+          ],
+          "pdf_end_page": 555,
+          "catalog_end_page": 555,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "EBTM 419",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "7dd1c697e1c07c502f9e8da200f543e59e4142e3bdf83187db80c053b38c4ea9",
+        "text": "EBTM 419 SUPPLY-CHAIN MANAGEMENT\n(3)\nBasic concepts and strategies adopted in SCM. Primary focus is to\ndevelop a good understanding of strategic, tactical and operational\nissues of SCM and become familiar with the integration of various SCM\nentities. A number of essential techniques of SCM are presented as\nsupplementary materials. Topics include: transportation management\nand network design, e-procurement, uncertainty management, supply\nchain coordination & integration, value of information (sharing), global\nSCM, customer value and SCM, information technology/standards in\nSCM. Not open to students who have successfully completed MNGT 419.\nPrerequisites: EBTM 365; junior/senior major standing.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 556,
+          "manifest_page": 556,
+          "catalog_page": 556,
+          "course_code": "EBTM 419",
+          "course_title": "SUPPLY-CHAIN MANAGEMENT",
+          "units": "3",
+          "pdf_pages": [
+            556
+          ],
+          "catalog_pages": [
+            556
+          ],
+          "pdf_end_page": 556,
+          "catalog_end_page": 556,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "EBTM 454",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "ade6d2a9955f67490ec6adcab0198e6c4dc36ea2fc68914ec31d8b134bde7965",
+        "text": "EBTM 454 BUSINESS PROCESS\nMANAGEMENT (3)\nBusiness Process Management concepts, architecture, and\nspeciﬁcations, introduction to modeling/design tools used to design,\noptimize and automate business processes as well as performance\nmeasuring approaches for evaluating business process performance.\nStudents will have hands-on experience modeling processes and\ndeveloping robotic process automation (RPA) solutions. Prerequisites:\nEBTM 300 or EBTM 337 / MNGT 337, EBTM 365 /MNGT 365, major\nstanding, junior or senior standing.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 556,
+          "manifest_page": 556,
+          "catalog_page": 556,
+          "course_code": "EBTM 454",
+          "course_title": "BUSINESS PROCESS MANAGEMENT",
+          "units": "3",
+          "pdf_pages": [
+            556
+          ],
+          "catalog_pages": [
+            556
+          ],
+          "pdf_end_page": 556,
+          "catalog_end_page": 556,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ECON 201",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "93091273c8e4c47535e7da8ef08acc6fd284e1dbf41a9908be50afffeb4f2ca0",
+        "text": "ECON 201 MICROECONOMIC PRINCIPLES\n(3)\nEconomic reasoning of individual choice in household and market\ndecisions. Behavior of ﬁrms in competitive and noncompetitive markets,\nfunctioning of labor and capital markets, role of the entrepreneur\nand effects of government policies. Students who have successfully\ncompleted the honors version of this course (ECON 203) will not receive\nadditional credit for this course. Core: Social & Behavioral Sciences.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 584,
+          "manifest_page": 584,
+          "catalog_page": 584,
+          "course_code": "ECON 201",
+          "course_title": "MICROECONOMIC PRINCIPLES",
+          "units": "3",
+          "pdf_pages": [
+            584
+          ],
+          "catalog_pages": [
+            584
+          ],
+          "pdf_end_page": 584,
+          "catalog_end_page": 584,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "ENGL 317",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "71bbe0c1033a7940680e6010ce010d0b16b6ea3c32ed914e43d13295a4962fbc",
+        "text": "ENGL 317 WRITING FOR BUSINESS AND\nINDUSTRY (3)\nStandard written formats used in business and industry, including\ncorrespondence, memoranda, and reports. Projects individualized to meet\nstudent needs and career interests. Requires grade of C or better to fulﬁll\nCore requirement. Prerequisite: ENGL 102 or ENGL 190 or equivalent.\nCore: Advanced Writing Seminar.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 597,
+          "manifest_page": 597,
+          "catalog_page": 597,
+          "course_code": "ENGL 317",
+          "course_title": "WRITING FOR BUSINESS AND INDUSTRY",
+          "units": "3",
+          "pdf_pages": [
+            597
+          ],
+          "catalog_pages": [
+            597
+          ],
+          "pdf_end_page": 597,
+          "catalog_end_page": 597,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "HCMN 305",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "59377ce621deabb179730dc4a1a0cbfd73d21880cbecb2c9347c9fd1b1d8a596",
+        "text": "HCMN 305 HEALTH ADMINISTRATION (3)\nA survey of current approaches to the theories, practices, and\norganization of health services administration. Prerequisites: major\nsophomore standing; HLTH 207 or consent of department.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 620,
+          "manifest_page": 620,
+          "catalog_page": 620,
+          "course_code": "HCMN 305",
+          "course_title": "HEALTH ADMINISTRATION",
+          "units": "3",
+          "pdf_pages": [
+            620
+          ],
+          "catalog_pages": [
+            620
+          ],
+          "pdf_end_page": 620,
+          "catalog_end_page": 620,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "HLTH 207",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "7bca134e9b5d0d05a27ad19cf7ad1ecf9ae30d071f74b0f51a1b6d4a4ef05234",
+        "text": "HLTH 207 HEALTH CARE IN THE U.S. (3)\nAnalysis of health care demands, cost, supply, and recipients. Analysis\nof different health care settings and factors such as professionalism,\nthe professional education system, authority structures, ethical\nresponsibilities, and referrals. Emerging policy debate and role of\nmanaged care are also explored. Core: The United States as a Nation.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 621,
+          "manifest_page": 621,
+          "catalog_page": 621,
+          "course_code": "HLTH 207",
+          "course_title": "HEALTH CARE IN THE U.S.",
+          "units": "3",
+          "pdf_pages": [
+            621
+          ],
+          "catalog_pages": [
+            621
+          ],
+          "pdf_end_page": 621,
+          "catalog_end_page": 621,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "ITEC 231",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "30ff52a19626f0b6fb7e776b4ac788b87c0d17d42194f746cac061a126df0e0d",
+        "text": "ITEC 231 FUNDAMENTALS OF WEB\nTECHNOLOGIES (3)\nIntroduction to web systems and technologies, including the\nfundamentals of design, implementation, and evaluation of web-based\napplications including related software, databases, interfaces, and digital\nmedia. Social, ethical, and security issues related to web-based systems\nare also explored. Prerequisites: CIS 211 and (COSC 236 or ITEC 236).",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 634,
+          "manifest_page": 634,
+          "catalog_page": 634,
+          "course_code": "ITEC 231",
+          "course_title": "FUNDAMENTALS OF WEB TECHNOLOGIES",
+          "units": "3",
+          "pdf_pages": [
+            634
+          ],
+          "catalog_pages": [
+            634
+          ],
+          "pdf_end_page": 634,
+          "catalog_end_page": 634,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ITEC 336",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "5b5df17e1b5e2da4e5bbabbc95284036582d663b2245263cd29e09090ddfa412",
+        "text": "ITEC 336 LEGAL AND POLICY ISSUES IN\nINFORMATION TECHNOLOGY (3)\nAn in-depth exploration of the civil and common law issues that apply\nto information technology. In addition, the course explores statutes,\njurisdictional, and constitutional issues related to computer crime\nand privacy in the digital age. Course content includes addressing the\nlegal system, rules of evidence, evidence seizure and handling, court\npresentation, individual rights, and free speech. Prerequisite: CIS 211.\nCorequisite: COSC 236 or ITEC 236.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 635,
+          "manifest_page": 635,
+          "catalog_page": 635,
+          "course_code": "ITEC 336",
+          "course_title": "LEGAL AND POLICY ISSUES IN INFORMATION TECHNOLOGY",
+          "units": "3",
+          "pdf_pages": [
+            635
+          ],
+          "catalog_pages": [
+            635
+          ],
+          "pdf_end_page": 635,
+          "catalog_end_page": 635,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ITEC 345",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "f48e38ff53ab1d117f06a2b6c535905786c728289e6eaec9d1b1e179fdc17273",
+        "text": "ITEC 345 SCRIPTING LANGUAGES (3)\nProvides students with a solid foundation in the concepts which underlie\nmany scripting languages and environments without focusing exclusively\non any on elanguage. The emphasis will be on the underlying concepts\nbehind the development of small programs in various scripting languages\ncommonly found in industry. Student will develop, test, and execute\nprograms in a hands-on environment. Prerequisites: MATH 263 and\n(COSC 236 or ITEC 236).",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 635,
+          "manifest_page": 635,
+          "catalog_page": 635,
+          "course_code": "ITEC 345",
+          "course_title": "SCRIPTING LANGUAGES",
+          "units": "3",
+          "pdf_pages": [
+            635
+          ],
+          "catalog_pages": [
+            635
+          ],
+          "pdf_end_page": 635,
+          "catalog_end_page": 635,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ITEC 423",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "bad4dec39859c75a03143de8bff5517716a88b7c6baa907f9fbcade05073be51",
+        "text": "ITEC 423 EMERGING INTERNET\nTECHNOLOGIES (3)\nFocuses on emerging technologies that are essential in current trends\nand techniques related to Internet-based applications and their role in\nthe IT ﬁeld. Surveys the framework and essential elements in emerging\nInternet technology. Innovative technologies and related topics will\nbe introduced along with the basic foundations required for their\nimplementation and use. Prerequisite: ITEC 231 or consent of instructor.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 635,
+          "manifest_page": 635,
+          "catalog_page": 635,
+          "course_code": "ITEC 423",
+          "course_title": "EMERGING INTERNET TECHNOLOGIES",
+          "units": "3",
+          "pdf_pages": [
+            635
+          ],
+          "catalog_pages": [
+            635
+          ],
+          "pdf_end_page": 635,
+          "catalog_end_page": 635,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ITEC 427",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "b5b7ab8c857c8ae0782d49fec5b9bd3621e2ae0e4f8d457efaf581c01056cca6",
+        "text": "ITEC 427 CLOUD COMPUTING FOR\nENTERPRISES (3)\nFocuses on cloud computing and its role in the IT ﬁeld. Introduces the\nfundamental elements, frameworks and standards of cloud computing.\nStudents will work on group and individual projects related to cloud\ncomputing. Prerequisite: ITEC 231 or consent of instructor.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 635,
+          "manifest_page": 635,
+          "catalog_page": 635,
+          "course_code": "ITEC 427",
+          "course_title": "CLOUD COMPUTING FOR ENTERPRISES",
+          "units": "3",
+          "pdf_pages": [
+            635
+          ],
+          "catalog_pages": [
+            635
+          ],
+          "pdf_end_page": 635,
+          "catalog_end_page": 635,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "ITEC 433",
+      "mentioned_in_years": [
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "d3f65e3f23515140b668e933105ba7c2fb1236291aaa2860eef6b11da76e7694",
+        "text": "ITEC 433 CYBER SECURITY RISK\nMANAGEMENT (3)\nCyber security decisions, from resource management to threat\nmanagement, require the application of risk management principles to be\nsuccessful. This course identiﬁes critical risk management components\nand investigates how they are applied in cyber security decisions utilizing\nFederal guidelines and regulations. Prerequisites: ITEC 250 and CIS 377.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 635,
+          "manifest_page": 635,
+          "catalog_page": 635,
+          "course_code": "ITEC 433",
+          "course_title": "CYBER SECURITY RISK MANAGEMENT",
+          "units": "3",
+          "pdf_pages": [
+            635
+          ],
+          "catalog_pages": [
+            635
+          ],
+          "pdf_end_page": 635,
+          "catalog_end_page": 635,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "MATH 211",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "e4147f310752fb115514d2fc2935083ad219c5aeee327570face103239cdd78e",
+        "text": "MATH 211 CALCULUS FOR APPLICATIONS\n(3)\nIntended primarily for students in biology, business, economics,\npsychology and the social sciences. Elements of differential and integral\ncalculus from an intuitive standpoint with emphasis on the use of\ncalculus in the above ﬁelds. Exponential and logarithmic functions,\npartial derivatives included. Not open to mathematics majors or minors.\nPrerequisite: qualifying score on the Math Placement Test or MATH 115\n(recommended) or MATH 119. Core: Mathematics.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 659,
+          "manifest_page": 659,
+          "catalog_page": 659,
+          "course_code": "MATH 211",
+          "course_title": "CALCULUS FOR APPLICATIONS",
+          "units": "3",
+          "pdf_pages": [
+            659
+          ],
+          "catalog_pages": [
+            659
+          ],
+          "pdf_end_page": 659,
+          "catalog_end_page": 659,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "MATH 231",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "006339eb5e9b6650547f075c3d5ab65ad3e262521a125f1ab8aae628bf007f43",
+        "text": "MATH 231 BASIC STATISTICS (3)\nA non-calculus based introduction to statistics with emphasis on\napplications. Topics include categorical and quantitative data collection\nthrough sampling and experimental design, data description and displays,\nconﬁdence intervals and hypothesis tests for one- and two-samples, and\nmatched-pairs design; normal and t-distributions; correlation and simple\nlinear regression. Emphasis on interpretations of results throughout.\nSubstantial use of a computer package as a learning and computational\ntool. Students who have successfully completed the honors version of\nthis course (MATH 233) will not receive additional credit for this course.\nPrerequisite: qualifying score on Math Placement exam or MATH 100\n(recommended) or MATH 102 or higher. Core: Mathematics.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 659,
+          "manifest_page": 659,
+          "catalog_page": 659,
+          "course_code": "MATH 231",
+          "course_title": "BASIC STATISTICS",
+          "units": "3",
+          "pdf_pages": [
+            659
+          ],
+          "catalog_pages": [
+            659
+          ],
+          "pdf_end_page": 659,
+          "catalog_end_page": 659,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "MATH 263",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "9b4ea7dfbf00f6e0b255c053a8d1a72bf31ed94007a9c6bf4cf97bc567ffdc1f",
+        "text": "MATH 263 DISCRETE MATHEMATICS (3)\nSets, logic, induction, functions, relations, sequences, recursion,\ncombinatorics, graphs and trees, matrices with an emphasis on\napplications in computer science. Prerequisite: COSC 236.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 660,
+          "manifest_page": 660,
+          "catalog_page": 660,
+          "course_code": "MATH 263",
+          "course_title": "DISCRETE MATHEMATICS",
+          "units": "3",
+          "pdf_pages": [
+            660
+          ],
+          "catalog_pages": [
+            660
+          ],
+          "pdf_end_page": 660,
+          "catalog_end_page": 660,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "MATH 273",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "2733879eb991d75244cca1ba31cf964ed23eb611d16cbb5ef5510f84a299d5c1",
+        "text": "MATH 273 CALCULUS I (4)\nFunctions, limits, and continuity; differentiation of algebraic and\ntrigonometric functions; mean value theorem; differentials; introduction\nto integration; applications. Four lecture hours and one laboratory hour\nper week. Students who have successfully completed the honors version\nof this course (MATH 283) will not receive additional credit for this\ncourse. Prerequisite: qualifying score on Math Placement exam or MATH\n117 or MATH 119. Core: Mathematics.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 660,
+          "manifest_page": 660,
+          "catalog_page": 660,
+          "course_code": "MATH 273",
+          "course_title": "CALCULUS I",
+          "units": "4",
+          "pdf_pages": [
+            660
+          ],
+          "catalog_pages": [
+            660
+          ],
+          "pdf_end_page": 660,
+          "catalog_end_page": 660,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "MATH 330",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "0590df05bb37df2ea30c5899b975b59637481bcdb05f239d4e1999a33b7e7135",
+        "text": "MATH 330 INTRODUCTION TO\nSTATISTICAL METHODS (4)\nAn introductory course for students with mathematics and computing\nbackgrounds emphasizing statistical ideas and techniques. Descriptive\nstatistics, probability, estimation and sampling, hypothesis testing,\nregression and correlation, and analysis of variance. A statistical package\nsuch as MINITAB is introduced as a computational tool. Prerequisite:\nMATH 274.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 662,
+          "manifest_page": 662,
+          "catalog_page": 662,
+          "course_code": "MATH 330",
+          "course_title": "INTRODUCTION TO STATISTICAL METHODS",
+          "units": "4",
+          "pdf_pages": [
+            662
+          ],
+          "catalog_pages": [
+            662
+          ],
+          "pdf_end_page": 662,
+          "catalog_end_page": 662,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "MKTG 341",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "4fb3e4d2401f66c007701fb4c512bc4f2d6ba1a5fe469f162e5a813f7ada73d5",
+        "text": "MKTG 341 MARKETING AND CREATIVITY\n(3)\nProvides an overview of the discipline of marketing and its importance\nin the global economy. In this course, students will learn how marketing\nstrategies and tactics are used to create value for all stakeholders.\nStudents will practice both critical and creative thinking and then utilize\nquantitative and qualitative analysis to solve real-world marketing\nproblems. Prerequisite: sophomore major/minor standing.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 652,
+          "manifest_page": 652,
+          "catalog_page": 652,
+          "course_code": "MKTG 341",
+          "course_title": "MARKETING AND CREATIVITY",
+          "units": "3",
+          "pdf_pages": [
+            652
+          ],
+          "catalog_pages": [
+            652
+          ],
+          "pdf_end_page": 652,
+          "catalog_end_page": 652,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "MNGT 361",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "4bb270462a0deeb29325dd4d7964bc60e1d381a5205211b569ae61829512a106",
+        "text": "MNGT 361 LEADERSHIP AND\nMANAGEMENT (3)\nExperience how leadership impacts organizational culture, strategy, and\nperformance. Topics include making strategic decisions; leading and\nmotivating; building and managing teams; managing communication,\nconflict, and power dynamics; human resource management;\nentrepreneurship; international business. Prerequisite: sophomore/junior/\nsenior major/minor standing.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 650,
+          "manifest_page": 650,
+          "catalog_page": 650,
+          "course_code": "MNGT 361",
+          "course_title": "LEADERSHIP AND MANAGEMENT",
+          "units": "3",
+          "pdf_pages": [
+            650
+          ],
+          "catalog_pages": [
+            650
+          ],
+          "pdf_end_page": 650,
+          "catalog_end_page": 650,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "MNGT 395",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027"
+      ],
+      "current_record": {
+        "chunk_id": "d6d7f1602801022dad8e990352226dbfdde8620fcee9e797041dc270455e3aab",
+        "text": "MNGT 395 MANAGEMENT OF\nORGANIZATIONAL BEHAVIOR (3)\nOrganizational behavior as a means to understand, explain, and\nimprove human behavior and interactions: job performance, work\nmotivation, job attitudes, trust and justice, work teams, power/politics\nand influence, leadership stress/ well-being at work, career management,\ndecision making, and organizational effectiveness. Students who have\nsuccessfully completed MNGT 421 would not receive additional credit for\nMNGT 395. Prerequisites: MNGT 361; junior/senior major standing.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 651,
+          "manifest_page": 651,
+          "catalog_page": 651,
+          "course_code": "MNGT 395",
+          "course_title": "MANAGEMENT OF ORGANIZATIONAL BEHAVIOR",
+          "units": "3",
+          "pdf_pages": [
+            651
+          ],
+          "catalog_pages": [
+            651
+          ],
+          "pdf_end_page": 651,
+          "catalog_end_page": 651,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    },
+    {
+      "course_code": "OCTH 211",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023"
+      ],
+      "current_record": null,
+      "rule_status": "NO_CURRENT_DESCRIPTION"
+    },
+    {
+      "course_code": "POSC 103",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020"
+      ],
+      "current_record": {
+        "chunk_id": "84c5a0945f3b10b50609538b1355eb22679a76932669c6fb37a2d0c406dd73f0",
+        "text": "POSC 103 AMERICAN NATIONAL\nGOVERNMENT (3)\nStructure and functions of the government of the United States and\nthe problems involved in the extension of the scope of democratic\ngovernment in our contemporary life. Core: The United States as a Nation.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 702,
+          "manifest_page": 702,
+          "catalog_page": 702,
+          "course_code": "POSC 103",
+          "course_title": "AMERICAN NATIONAL GOVERNMENT",
+          "units": "3",
+          "pdf_pages": [
+            702
+          ],
+          "catalog_pages": [
+            702
+          ],
+          "pdf_end_page": 702,
+          "catalog_end_page": 702,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "POSC 207",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020"
+      ],
+      "current_record": {
+        "chunk_id": "cfa4a50ea19bbfb2a0a81dda20d7c9ac1374c8fb93e4e48c400863a955909ff9",
+        "text": "POSC 207 STATE GOVERNMENT (3)\nHistorical background, state constitutions, and the legislative, executive\nand judicial branches of government. Problems of state administration\nand federal-state relations. Core: The United States as a Nation.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 702,
+          "manifest_page": 702,
+          "catalog_page": 702,
+          "course_code": "POSC 207",
+          "course_title": "STATE GOVERNMENT",
+          "units": "3",
+          "pdf_pages": [
+            702
+          ],
+          "catalog_pages": [
+            702
+          ],
+          "pdf_end_page": 702,
+          "catalog_end_page": 702,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "NO_EXPLICIT_LABEL_FOUND"
+    },
+    {
+      "course_code": "POSC 375",
+      "mentioned_in_years": [
+        "2017-2018",
+        "2018-2019",
+        "2019-2020"
+      ],
+      "current_record": {
+        "chunk_id": "f3bca4b9716a6d55b687f466e591688f74565a4ea6a40649a11dea3b5375b6ae",
+        "text": "POSC 375 PUBLIC ADMINISTRATION (3)\nAdministration as a central element of contemporary society, with special\nreference to the problems of government organization, control, personnel,\nﬁnance and public relations. Prerequisite: POSC 103.",
+        "metadata": {
+          "catalog_year": "2026-2027",
+          "source_file": "2026-27_undergrad.pdf",
+          "document_type": "course_descriptions",
+          "program": "University-wide",
+          "section": "Course Descriptions",
+          "manifest_row": 33,
+          "pdf_page": 703,
+          "manifest_page": 703,
+          "catalog_page": 703,
+          "course_code": "POSC 375",
+          "course_title": "PUBLIC ADMINISTRATION",
+          "units": "3",
+          "pdf_pages": [
+            703
+          ],
+          "catalog_pages": [
+            703
+          ],
+          "pdf_end_page": 703,
+          "catalog_end_page": 703,
+          "chunk_number": 1,
+          "chunking_strategy": "course_record"
+        }
+      },
+      "rule_status": "ENCODED_RULE"
+    }
+  ]
+}

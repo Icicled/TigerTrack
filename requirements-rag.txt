@@ -1,5 +1,0 @@
-pypdf>=5.9,<8
-numpy>=2
-langchain-core>=1,<2
-langchain-text-splitters>=1,<2
-langchain-google-genai>=4.5,<5
