@@ -16,7 +16,7 @@ Prerequisites: Git (for cloning), Python 3.15 (the team's existing development e
 
 From the directory where you want to keep the project:
 
-```powershell
+```
 git clone https://github.com/Icicled/TigerTrack.git
 cd TigerTrack
 py -3.15 -m venv .venv
@@ -31,17 +31,17 @@ If using the ZIP distribution, extract it and enter its `TigerTrack` directory i
 
 Create a Gemini API key at [Google AI Studio](https://aistudio.google.com/api-keys). Create `.env` in the repository root if it does not already exist:
 
-```powershell
+```
 notepad .env
 ```
 
 Add the following line, replacing the placeholder with your own key:
 
-```dotenv
+```
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Do not commit or share the real key. Use public or synthetic inputs only. No `.env.example` is distributed.
+Do not commit or share the real key. Use public or synthetic inputs only. 
 
 ## 2. Knowledge base and embedding index
 
@@ -60,7 +60,7 @@ Historical degree coverage and current course coverage are deliberate: students 
 
 The original corpus contains 3,353 chunks. The application uses `data/processed/rag/catalog_index.npz` (completed version-2 index). `catalog_index.partial.npz` is a resumable checkpoint, not a usable production index. If a matching final index exists, skip the build. If the matching chunks and checkpoint exist, resume rather than re-extracting:
 
-```powershell
+```
 python -m src.rag.index --batch-size 16 --batch-delay 15 --max-retries 8 --resume
 ```
 
@@ -70,7 +70,7 @@ A successful build writes the final index and removes the partial checkpoint. A 
 
 If the chunk file is missing or you deliberately intend to rebuild, first obtain the source documents and manifest. Preview the selected printed-page sections, checking headings, tables, footnotes and offsets against the PDFs:
 
-```powershell
+```
 python -m src.rag.ingest --page-basis printed --preview
 python -m src.rag.ingest --page-basis printed
 python -m src.rag.index --batch-size 16 --batch-delay 15 --max-retries 8 --resume
@@ -91,14 +91,14 @@ The enhanced catalog path requires a completed index. Transfer lookup uses the w
 
 Optional direct retrieval diagnostic (one query embedding when matching metadata exists):
 
-```powershell
+```
 python -m src.rag.retriever "What are the Systems track requirements?" --catalog-year 2021-2022 --document-type is_major_requirements --program "Information Systems" --k 8
 python -m src.rag.retriever "What are the prerequisites for CIS 368?" --catalog-year 2026-2027 --document-type course_descriptions --course-code "CIS 368" --k 4
 ```
 
 ## 4. System architecture and configuration
 
-```text
+```
 Question → local input guard → Gemini semantic safety / structured parser
     → orchestrator
         ├─ catalog request → metadata-filtered vector retrieval
@@ -153,7 +153,7 @@ Catalog evidence receives request-local IDs (S1, S2, etc.). Valid markers resolv
 
 ## 5. Testing and evaluation
 
-```powershell
+```
 python -m unittest discover -s tests -v
 python -m unittest discover -s evaluation/component_experiments -p "test_prompt_harness_offline.py" -v
 python -m evaluation.component_experiments.input_guard_stress_test --strict
@@ -161,7 +161,7 @@ python -m evaluation.component_experiments.input_guard_stress_test --strict
 
 The November 27 cleanup verification reported 346 passing regression tests, two passing offline prompt tests and 100/100 correct guard decisions on the synthetic development stress set. These checks do not measure live answer accuracy or comprehensive safety.
 
-```powershell
+```
 python -m streamlit run evaluation/evaluation_builder.py
 python -m streamlit run evaluation/evaluation_runner.py
 ```
@@ -170,7 +170,7 @@ The existing runner collects and grades baseline responses only; the paired enha
 
 ## 6. Repository map
 
-```text
+```
 TigerTrack/
 ├── README.md
 ├── requirements.txt
