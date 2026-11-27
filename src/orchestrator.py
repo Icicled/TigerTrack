@@ -10,6 +10,7 @@ from src.semantic_safety import LocalInputBlocked, safety_payload
 
 from src.request_parser import (
     DEFAULT_PARSER_MODEL,
+    PARSER_PROMPT_VERSION,
     TigerTrackRequest,
     parse_user_request,
 )
@@ -39,6 +40,7 @@ INTENT_TO_HANDLER = {
     "POLICY_INFORMATION": "policy",
     "ADVISOR_REQUIRED": "advisor_redirect",
     "OUT_OF_SCOPE": "out_of_scope",
+    "ACADEMIC_CONVERSATION": "academic_conversation",
 }
 
 
@@ -215,6 +217,9 @@ def _dispatch_structured(
             },
         }
 
+    if request.intent == "ACADEMIC_CONVERSATION":
+        return {"route": _structured_route_payload(request), "result": {"status": "ACADEMIC_CONVERSATION", "message": "I’m here to help you understand academic information, one question at a time."}}
+
     if request.intent == OUT_OF_SCOPE:
         return {
             "route": _structured_route_payload(request),
@@ -261,7 +266,7 @@ def dispatch_question(
     question: str,
     parser_model: str = DEFAULT_PARSER_MODEL,
     allow_fallback: bool = True,
-    *, context=None,
+    *, context=None, generate_title=False, on_safety_clear=None,
 ) -> dict[str, Any]:
     """
     End-to-end TigerTrack request orchestration.
@@ -280,6 +285,7 @@ def dispatch_question(
             question=question,
             model_name=parser_model,
             **({"context": context} if context is not None else {}),
+            **({"generate_title": True} if generate_title else {}),
         )
     except LocalInputBlocked as error:
         return safety_payload(error.decision.status, "local_guard")
@@ -288,6 +294,8 @@ def dispatch_question(
             raise RuntimeError("TigerTrack safety assessment unavailable.") from None
         return _deterministic_fallback(question, error)
 
+    if request.safety_status == "CLEAR" and on_safety_clear is not None:
+        on_safety_clear()
     output = _dispatch_structured(request, question=question)
     if request.safety_status != "CLEAR":
         return output
@@ -295,7 +303,18 @@ def dispatch_question(
         "mode": "gemini_structured",
         "model": parser_model,
         "schema": "TigerTrackRequest",
+        "prompt_version": PARSER_PROMPT_VERSION,
+        "parsed_intent": request.intent,
+        "parsed_needs_clarification": request._parsed_needs_clarification,
+        "context_forwarded_to_parser": request._context_forwarded,
+        "context_validation_passed": request._context_validation_passed,
     }
+    if generate_title:
+        output["parser"]["title_prompt_version"] = "conversation-title-v1"
+        # Display-only metadata: never inserted into the structured route.
+        from src.memory.titles import safe_generated_title
+        output["conversation_title"] = safe_generated_title(
+            getattr(request, "conversation_title", None), question)
     return output
 
 

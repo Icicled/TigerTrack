@@ -9,7 +9,7 @@ import streamlit as st
 # ---------------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_FILE = BASE_DIR / "test_cases.json"
+DATA_FILE = BASE_DIR / "datasets" / "test_cases.json"
 
 
 # ---------------------------------------------------------

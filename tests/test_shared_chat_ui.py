@@ -62,8 +62,8 @@ class StoreAndUITests(unittest.TestCase):
         self.assertNotIn(question,repr(st.events));self.assertEqual(self.store.get(self.cid)['messages'],[])
     def test_persistent_submit_no_duplicate_session_history(self):
         st=FakeStreamlit(None);history=[];q='What are CIS334 prerequisites?'
-        def execute(store,cid,question):
-            self.assertEqual((store,cid,question),(self.store,self.cid,q));store.append_turn(cid,0,q,'Example',AcademicContext(),payload=self.payload);return {'payload':self.payload,'answer':'Example','saved':True}
+        def execute(store,cid,question,*,on_safety_clear=None):
+            self.assertEqual((store,cid,question),(self.store,self.cid,q));on_safety_clear();store.append_turn(cid,0,q,'Example',AcademicContext(),payload=self.payload);return {'payload':self.payload,'answer':'Example','saved':True}
         with patch('src.memory.workflow.run_conversation_turn',side_effect=execute):submit(st,q,'enhanced',self.store,self.cid,history)
         self.assertEqual(history,[]);self.assertEqual(len(self.store.get(self.cid)['messages']),2);self.assertIn(q,repr(st.events))
     def test_stateless_does_not_access_memory(self):
@@ -76,13 +76,34 @@ class Rerun(BaseException): pass
 
 class SidebarStreamlit(FakeStreamlit):
     """Emulate a single user action and Streamlit's rerun boundary."""
-    def __init__(self,state=None,action=None,selected=None,title='',confirm=False,stateless=False,question=None):
-        super().__init__(question,state=state);self.action=action;self.selected=selected;self.title_text=title;self.confirm=confirm;self.stateless=stateless
-    def toggle(self,label,**kw): return self.stateless if label=='Stateless evaluation mode' else False
-    def button(self,label,**kw): return label==self.action and not kw.get('disabled',False)
+    def __init__(self,state=None,action=None,selected=None,title='',confirm=False,stateless=False,question=None,debug=False,manage_id=None):
+        super().__init__(question,state=state,debug=debug);self.manage_id=manage_id;self.current_form=None;self.action=action;self.selected=selected;self.title_text=title;self.confirm=confirm;self.stateless=stateless
+    def toggle(self,label,**kw): return self.stateless if label=='Stateless evaluation mode' else self.debug
+    def button(self,label,**kw):
+        self.events.append(('button',(label,),kw))
+        return ((label==self.action and (self.manage_id is None or kw.get('key','').endswith(self.manage_id))) or (self.selected is not None and kw.get('key','').endswith('chat_pick_'+self.selected))) and not kw.get('disabled',False)
     def selectbox(self,label,options,index=0,**kw): return self.selected if self.selected in options else options[index]
     def text_input(self,*a,**kw): return self.title_text
-    def form_submit_button(self,label,**kw): return label==self.action
+    def container(self,*a,**kw):
+        from contextlib import nullcontext
+        return nullcontext()
+    def popover(self,*a,**kw):
+        from contextlib import nullcontext
+        self.events.append(('popover',a,kw))
+        return nullcontext()
+    def columns(self,spec,**kw):
+        from contextlib import nullcontext
+        return [nullcontext() for _ in spec]
+    def form(self,key,**kw):
+        from contextlib import contextmanager
+        @contextmanager
+        def form_context():
+            self.current_form=key
+            try: yield
+            finally: self.current_form=None
+        return form_context()
+    def form_submit_button(self,label,**kw):
+        return label==self.action and (self.manage_id is None or self.current_form.endswith(self.manage_id))
     def checkbox(self,*a,**kw): return self.confirm
     def rerun(self): raise Rerun()
 
@@ -101,12 +122,48 @@ class SidebarTests(unittest.TestCase):
             try: run_app('enhanced')
             except Rerun: pass
         return st,create
+    def test_starter_click_uses_normal_submission(self):
+        from src.ui.chat import STARTER_PROMPTS
+        with patch('src.ui.chat.submit', return_value=True) as submit_turn:
+            st,_=self.launch(action=STARTER_PROMPTS[0])
+            submit_turn.assert_called_once_with(st, STARTER_PROMPTS[0], 'enhanced', self.store, self.cid, [])
+            self.launch()
+            self.assertEqual(submit_turn.call_count, 1)
+
+    def test_starter_click_stateless(self):
+        from src.ui.chat import STARTER_PROMPTS
+        with patch('src.ui.chat.submit', return_value=True) as submit_turn:
+            st,create=self.launch(stateless=True,action=STARTER_PROMPTS[1])
+            create.assert_not_called()
+            submit_turn.assert_called_once_with(st, STARTER_PROMPTS[1], 'enhanced', None, None, [])
+
+    def test_starters_hidden_after_saved_turn(self):
+        from src.ui.chat import STARTER_PROMPTS
+        self.store.append_turn(self.cid,0,STARTER_PROMPTS[0],'Example',AcademicContext(),payload={'route':{'safety_status':'CLEAR'},'result':{'status':'RAG_EVIDENCE_RETRIEVED','evidence':[]}})
+        st,_=self.launch()
+        self.assertFalse(any(n=='button' and k.get('key','').startswith('tt_enhanced_starter_prompt_') for n,a,k in st.events))
+
     def test_new_select_resume(self):
         self.launch();self.assertEqual(self.state['tt_enhanced_selected'],self.cid)
         self.launch(action='＋ New chat');new=self.state['tt_enhanced_selected'];self.assertNotEqual(new,self.cid)
         self.launch();self.assertEqual(self.state['tt_enhanced_selected'],new)
         self.launch(selected=self.cid);self.assertEqual(self.state['tt_enhanced_selected'],self.cid)
         self.assertEqual(len(self.store.list()),2)
+    def test_titles_only_and_debug_identifier(self):
+        self.store.rename(self.cid,'Prerequisites for CIS 368')
+        st,_=self.launch()
+        labels=[a[0] for n,a,k in st.events if n=='button']
+        self.assertIn('Prerequisites for CIS 368',labels)
+        self.assertFalse(any(self.cid[:6] in label for label in labels))
+        self.assertFalse(any(n=='json' and a and isinstance(a[0],dict) and 'conversation_id' in a[0] for n,a,k in st.events))
+        st,_=self.launch(debug=True)
+        self.assertTrue(any(n=='json' and a and a[0]=={'conversation_id':self.cid,'mode':'enhanced'} for n,a,k in st.events))
+    def test_duplicate_titles_have_distinct_keys(self):
+        other=self.store.create()
+        st,_=self.launch()
+        keys=[k['key'] for n,a,k in st.events if n=='button' and a[0]=='New conversation']
+        self.assertEqual(len(keys),2); self.assertEqual(len(set(keys)),2)
+        self.launch(selected=other); self.assertEqual(self.state['tt_enhanced_selected'],other)
     def test_rename_reset_delete(self):
         self.launch(action='Rename',title='Course requirements');self.assertEqual(self.store.get(self.cid)['title'],'Course requirements')
         p={'route':{'safety_status':'CLEAR'},'result':{'status':'RAG_EVIDENCE_RETRIEVED','evidence':[]}}
@@ -114,6 +171,28 @@ class SidebarTests(unittest.TestCase):
         self.launch(action='Reset academic context');row=self.store.get(self.cid);self.assertEqual(len(row['messages']),2);self.assertIsNone(row['context']['last_intent'])
         self.launch(action='Delete conversation',confirm=False);self.assertEqual(len(self.store.list()),1)
         self.launch(action='Delete conversation',confirm=True);self.assertEqual(self.store.list(),[])
+    def test_inactive_duplicate_chat_management_targets_id(self):
+        self.launch()
+        other=self.store.create()
+        self.launch(action='Rename',title='Other academic chat',manage_id=other)
+        self.assertEqual(self.store.get(other)['title'],'Other academic chat')
+        self.assertEqual(self.store.get(self.cid)['title'],'New conversation')
+        self.assertEqual(self.state['tt_enhanced_selected'],self.cid)
+        self.launch(action='Reset academic context',manage_id=other)
+        self.assertEqual(self.store.get(other)['revision'],2)
+        self.assertEqual(self.store.get(self.cid)['revision'],0)
+        self.launch(action='Delete conversation',confirm=False,manage_id=other)
+        self.assertEqual(len(self.store.list()),2)
+        self.launch(action='Delete conversation',confirm=True,manage_id=other)
+        self.assertEqual(len(self.store.list()),1)
+        self.assertEqual(self.state['tt_enhanced_selected'],self.cid)
+    def test_per_chat_popovers_and_removed_panels(self):
+        self.store.create()
+        st,_=self.launch()
+        self.assertEqual(sum(n=='popover' for n,a,k in st.events),2)
+        self.assertNotIn('System status',repr(st.events))
+        self.assertNotIn('Manage conversation',repr(st.events))
+
     def test_stateless_mode_never_opens_db(self):
         _,create=self.launch(stateless=True);create.assert_not_called()
         self.assertEqual(len(self.store.list()),1)
@@ -132,7 +211,7 @@ class GeneratedPresentationTests(unittest.TestCase):
         self.assertIn(answer,repr(st.events));self.assertIn('**Catalog evidence**',repr(st.events))
     def test_fallback_is_visible(self):
         payload,_,_=self.result()
-        from src.enhanced import build_user_summary
+        from src.academic_pipeline import build_user_summary
         answer=build_user_summary(payload)
         payload['response_generator']={'mode':'retrieval_only_fallback','fallback_used':True}
         view=build_presentation(payload,answer)

@@ -1,3 +1,3 @@
-Question: How many units is DEMO 150?
-Fictional evidence: DEMO 150, 3 units. Example catalog, p. 11.
-Ideal answer: DEMO 150 is a 3-unit course. (Example catalog, p. 11.)
+Question: I am finding these academic requirements hard to follow.
+Fictional result: safe conversational acknowledgment; no academic evidence supplied.
+Ideal answer: There is a lot to keep track of! We can look at the requirements in smaller pieces so they are easier to understand.

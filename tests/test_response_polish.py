@@ -22,9 +22,9 @@ class PolishTests(unittest.TestCase):
     def test_missing_lookup_does_not_create_verified_result(self):
         payload={'result':{'status':'RAG_NO_EVIDENCE','evidence':[]},'response_generator':{'mode':'gemini_grounded_response'}}
         view=build_presentation(payload,'Not found'); self.assertNotIn('verified_result',view); self.assertEqual(view['summary'],'Not found')
-    def test_lookup_style_has_followup_and_example(self):
+    def test_lookup_style_has_optional_followup_and_example(self):
         prompt=build_style_instruction({'intent':'PREREQUISITE_LOOKUP'}, {'status':'RAG_EVIDENCE_RETRIEVED','evidence':[]})
-        self.assertIn('Include that invitation',prompt); self.assertIn('three prerequisite requirements',prompt); self.assertIn('using just the course codes',prompt)
+        self.assertIn('no obligatory invitation',prompt); self.assertIn('three prerequisite requirements',prompt); self.assertIn('one course from each alternative group',prompt)
     def test_transfer_panel(self):
         st=Display(); render_answer(st,{'presentation':{'version':1,'summary':'Answer','transfer_evidence':[{'Row':1}]}},False)
         self.assertEqual(len(st.panels),1); self.assertIn([{'Row':1}],st.content)

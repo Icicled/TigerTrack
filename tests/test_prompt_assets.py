@@ -42,7 +42,7 @@ class PromptAssetsTests(unittest.TestCase):
     def test_dynamic_selection_unchanged(self):
         route = {"intent": "PREREQUISITE_ELIGIBILITY"}
         result = {"status": "RAG_EVIDENCE_RETRIEVED"}
-        expected = STYLE_INSTRUCTION + "\n\nFICTIONAL STYLE EXAMPLES\n\n" + GENERAL_EXAMPLE + "\n\n" + EXAMPLES["rag_prereq"]
+        expected = STYLE_INSTRUCTION + "\n\nFICTIONAL STYLE EXAMPLES\n\n" + EXAMPLES["rag_general"] + "\n\n" + EXAMPLES["rag_prereq"]
         self.assertEqual(build_style_instruction(route, result), expected)
         self.assertNotIn(EXAMPLES["rag_degree"], expected)
         self.assertEqual(OPERATING_CONSTRAINTS, prompt_loader.load_prompt("enhanced/operating_constraints.txt"))

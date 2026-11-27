@@ -10,6 +10,36 @@ from src.prompt_loader import load_prompt
 COURSE_FIELDS = ('target_courses', 'source_courses', 'completed_courses', 'in_progress_courses', 'transfer_courses')
 TRACKS = Literal['Business','Systems','Interface Design','Data Analytics','Data Analytics and AI']
 ACADEMIC_INTENTS = Literal['PREREQUISITE_LOOKUP','PREREQUISITE_ELIGIBILITY','TRANSFER_EQUIVALENCY','TRANSFER_REQUIREMENT_MATCH','DEGREE_REQUIREMENT_STATUS','POLICY_INFORMATION']
+RetrievalScope = Literal["is_major_requirements", "core_requirements", "general_degree_requirements"]
+PolicyTopic = Literal['COURSE_REPEAT','GRADING','ACADEMIC_STANDING','GRADUATION','REGISTRATION','WITHDRAWAL','TRANSFER_POLICY','CATALOG_RULES','OTHER']
+POLICY_TOPICS = set(PolicyTopic.__args__)
+
+class TaskAnchor(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    last_intent: ACADEMIC_INTENTS
+    target_courses: list[str] = Field(default_factory=list,max_length=20)
+    source_courses: list[str] = Field(default_factory=list,max_length=100)
+    catalog_year: str | None = None
+    course_catalog_year: str | None = None
+    track: TRACKS | None = None
+    transfer_institution: Literal['CCBC'] | None = None
+    retrieval_scopes: list[RetrievalScope] = Field(default_factory=list, max_length=3)
+    policy_topic: PolicyTopic | None = None
+
+    @field_validator('target_courses','source_courses')
+    @classmethod
+    def validate_codes(cls, values):
+        if any(not re.fullmatch(r'[A-Z]{2,6} \d{3}[A-Z]?', v) for v in values):
+            raise ValueError('Invalid task anchor course code')
+        return values
+
+    @field_validator('catalog_year','course_catalog_year')
+    @classmethod
+    def validate_year(cls, value):
+        if value is not None and value not in {f'{i}-{i+1}' for i in range(2017,2027)}:
+            raise ValueError('Invalid task anchor year')
+        return value
+
 CODE = re.compile(r'(?<![A-Z0-9])([A-Z]{2,6})\s*[- ]?\s*(\d{3}[A-Z]?)(?![A-Z0-9])')
 
 def explicit_codes(text: str) -> set[str]:
@@ -18,6 +48,10 @@ def explicit_codes(text: str) -> set[str]:
 class AcademicContext(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True)
     last_intent: ACADEMIC_INTENTS | None = None
+    retrieval_scopes: list[RetrievalScope] = Field(default_factory=list, max_length=3)
+    policy_topic: PolicyTopic | None = None
+    previous_task: TaskAnchor | None = None
+    pending_task: TaskAnchor | None = None
     catalog_year: str | None = None
     course_catalog_year: str | None = None
     track: TRACKS | None = None
@@ -52,7 +86,9 @@ class AcademicContext(BaseModel):
         fields['completed_courses'] = [c for c in fields['completed_courses'] if c not in excluded]
         return cls(last_intent=route['intent'],catalog_year=route.get('catalog_year'),
                    course_catalog_year=route.get('course_catalog_year'),
-                   track=route.get('track'),transfer_institution=route.get('transfer_institution'),**fields)
+                   track=route.get('track'),transfer_institution=route.get('transfer_institution'),
+                   retrieval_scopes=list(dict.fromkeys(route.get('retrieval_scopes',[]))),
+                   policy_topic=route.get('policy_topic') if route['intent']=='POLICY_INFORMATION' else None,**fields)
 
 
 def normalize_context(context):
@@ -69,11 +105,17 @@ def validate_context_resolution(request, question, context):
     current = explicit_codes(question)
     for field in COURSE_FIELDS + ('concurrent_courses',):
         allowed = current | set(getattr(context,field,[]))
+        # A suspended anchor contains no completed or in-progress coursework.
+        if field in ('target_courses','source_courses'):
+            for anchor in (context.previous_task, context.pending_task):
+                if anchor: allowed |= set(getattr(anchor,field,[]))
         if set(getattr(request,field)) - allowed:
             return False
     # A remembered course may be referenced but not moved to another role without
     # a new explicit mention. No general course-code list is a completion record.
     known = current | set().union(*(set(getattr(context,k)) for k in COURSE_FIELDS))
+    for anchor in (context.previous_task, context.pending_task):
+        if anchor: known |= set(anchor.target_courses) | set(anchor.source_courses)
     if set(request.course_codes)-known:
         return False
     return True

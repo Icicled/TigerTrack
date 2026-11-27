@@ -10,7 +10,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
 MODEL = 'gemini-3.5-flash-lite'
@@ -67,7 +67,7 @@ def main():
     from src import response_generator as generator
     from src.input_guard import check_input
     if 'C' in args.arms:
-        from src.enhanced_llm import ask_fully_enhanced
+        from src.enhanced import ask_fully_enhanced
     client = generator._build_client() if set(args.arms) & {'A','B'} else None
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out = HERE/'results'/stamp

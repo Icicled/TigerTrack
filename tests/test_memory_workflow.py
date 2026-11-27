@@ -6,7 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
-from src import request_parser as parser, orchestrator, enhanced, enhanced_llm
+from src import request_parser as parser, orchestrator, academic_pipeline as enhanced, enhanced as enhanced_llm
 from src.memory.context import AcademicContext
 from src.memory.database import ConversationStore, ConversationChanged
 from src.memory.workflow import run_conversation_turn
@@ -98,10 +98,13 @@ class MemoryTests(unittest.TestCase):
     def test_fully_enhanced_context_forwarded(self):
         full=ConversationStore('fully_enhanced',self.temp.name,db_factory=self.factory);cid=full.create()
         answer='Yes, if you earned at least 2.00 in ACCT 201.'
-        with patch.object(enhanced_llm,'generate_grounded_response',return_value=answer) as gen:
+        with patch.object(enhanced_llm,'generate_grounded_response',return_value=answer+' [S1]') as gen:
             self.call('I completed ACCT201. Can I take ACCT202?',store=full,cid=cid,target_courses=['ACCT202'],completed_courses=['ACCT201'])
             out,args=self.call('Do I meet those requirements?',store=full,cid=cid,target_courses=['ACCT202'],completed_courses=['ACCT201'])
             self.assertEqual(gen.call_count,2)
+        from src.evidence_citations import prepare_catalog_evidence
+        source=prepare_catalog_evidence(out['payload']['result'])[1]['S1']
+        answer += ' '+source.render()
         self.assertEqual(out['answer'],answer)
         self.assertIn('previous_academic_context',json.loads(args['input']))
         row=full.get(cid)

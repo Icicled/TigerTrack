@@ -2,7 +2,7 @@ import json
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
-from src import enhanced_llm, response_generator
+from src import enhanced as enhanced_llm, response_generator
 from src.response_examples import select_example_keys
 from src.semantic_safety import SAFETY_TERMINAL_STATUSES, safety_payload
 from src.memory.database import ConversationStore

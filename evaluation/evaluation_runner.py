@@ -14,11 +14,11 @@ import streamlit as st
 EVALUATION_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = EVALUATION_DIR.parent
 
-WORKING_CASES_FILE = EVALUATION_DIR / "test_cases.json"
-FROZEN_CASES_FILE = EVALUATION_DIR / "test_cases_frozen.json"
+WORKING_CASES_FILE = EVALUATION_DIR / "datasets" / "test_cases.json"
+FROZEN_CASES_FILE = EVALUATION_DIR / "datasets" / "test_cases_frozen.json"
 
-RAW_RESULTS_FILE = EVALUATION_DIR / "baseline_results.jsonl"
-SCORES_FILE = EVALUATION_DIR / "baseline_scores.jsonl"
+RAW_RESULTS_FILE = EVALUATION_DIR / "results" / "baseline_results.jsonl"
+SCORES_FILE = EVALUATION_DIR / "results" / "baseline_scores.jsonl"
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -782,7 +782,7 @@ st.caption(
 
 st.dataframe(
     build_dataset_breakdown(cases),
-    use_container_width=True,
+    width='stretch',
     hide_index=True,
 )
 
@@ -1029,7 +1029,7 @@ with run_tab:
 
     if st.button(
         "Run Selected Case with Baseline API",
-        use_container_width=True,
+        width='stretch',
         disabled=not overwrite_response,
     ):
         with st.spinner(
@@ -1074,7 +1074,7 @@ with manual_tab:
 
     if st.button(
         "Save Manual Baseline Response",
-        use_container_width=True,
+        width='stretch',
         disabled=(
             not overwrite_response
             or not manual_response.strip()
@@ -1137,7 +1137,7 @@ with st.expander(
 
     if st.button(
         "Run All Pending Cases",
-        use_container_width=True,
+        width='stretch',
         disabled=not pending_cases,
     ):
         total = len(pending_cases)
@@ -1420,7 +1420,7 @@ else:
 
         save_score = st.form_submit_button(
             "Save Human Score",
-            use_container_width=True,
+            width='stretch',
         )
 
     if save_score:
@@ -1541,7 +1541,7 @@ else:
 
     st.dataframe(
         breakdown,
-        use_container_width=True,
+        width='stretch',
         hide_index=True,
     )
 

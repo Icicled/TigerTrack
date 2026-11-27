@@ -9,7 +9,7 @@ from unittest.mock import patch, Mock
 from src.request_parser import TigerTrackRequest
 from src.orchestrator import _dispatch_structured
 from src.rag.academic_service import dispatch_catalog
-from src.enhanced_llm import ask_fully_enhanced
+from src.enhanced import ask_fully_enhanced
 from src.ui.presentation import build_presentation
 from src.output_guard import validate_output
 from src.response_examples import select_example_keys
@@ -72,14 +72,14 @@ class RAGFirst(unittest.TestCase):
     def test_generation_and_ui(self):
         r=dispatch_catalog(request(target_courses=['CIS 368']),'Question',retriever=fake)
         payload={'route':{'safety_status':'CLEAR','intent':'PREREQUISITE_LOOKUP'},'result':r}
-        with patch('src.enhanced_llm.ask_enhanced_deterministic',return_value=payload),patch('src.enhanced_llm.generate_grounded_response',return_value='CIS 211 is required (example.pdf, p. 22).') as gen:
+        with patch('src.enhanced.ask_enhanced_deterministic',return_value=payload),patch('src.enhanced.generate_grounded_response',return_value='CIS 211 is required [S1].') as gen:
             p=ask_fully_enhanced('What are CIS 368 prerequisites?');gen.assert_called_once();self.assertEqual(p['response_generator']['mode'],'gemini_grounded_response')
-        v=build_presentation(p,p['final_answer']);self.assertEqual(v['evidence_kind'],'retrieved');self.assertNotIn('verified_result',v);self.assertTrue(v['catalog_evidence']);self.assertEqual(select_example_keys(payload['route'],r),('lookup','rag_prereq'))
-        self.assertFalse(validate_output('example.pdf, p. 23',r).allowed)
+        v=build_presentation(p,p['final_answer']);self.assertEqual(v['evidence_kind'],'retrieved');self.assertNotIn('verified_result',v);self.assertTrue(v['catalog_evidence']);self.assertEqual(select_example_keys(payload['route'],r),('rag_lookup','rag_prereq'))
+        self.assertTrue(validate_output('example.pdf, p. 23',r).allowed)
     def test_fallback_never_calculates(self):
         r=dispatch_catalog(request(target_courses=['CIS 368']),'Question',retriever=fake)
         payload={'route':{'safety_status':'CLEAR'},'result':r}
-        with patch('src.enhanced_llm.ask_enhanced_deterministic',return_value=payload),patch('src.enhanced_llm.generate_grounded_response',side_effect=RuntimeError):
+        with patch('src.enhanced.ask_enhanced_deterministic',return_value=payload),patch('src.enhanced.generate_grounded_response',side_effect=RuntimeError):
             p=ask_fully_enhanced('Question');self.assertIn('interpretation is not available',p['final_answer']);self.assertEqual(p['response_generator']['mode'],'retrieval_only_fallback')
 
     def test_raw_passages_reach_model(self):
@@ -90,13 +90,19 @@ class RAGFirst(unittest.TestCase):
         with patch('src.response_generator._build_client',return_value=client):
             generate_grounded_response('What are CIS 368 prerequisites?',payload)
         args=client.interactions.create.call_args.kwargs
-        self.assertEqual(json.loads(args['input'])['grounded_result'],r)
+        model_result=json.loads(args['input'])['grounded_result']
+        self.assertEqual(model_result['evidence'][0]['text'],r['evidence'][0]['text'])
+        self.assertEqual(model_result['evidence'][0]['evidence_id'],'S1')
+        self.assertNotIn('source_file',model_result['evidence'][0]['metadata'])
+        self.assertNotIn('catalog_page',model_result['evidence'][0]['metadata'])
+        self.assertEqual(model_result['coverage'],r['coverage'])
+        self.assertEqual(r['evidence'][0]['metadata']['source_file'],'example.pdf')
         self.assertIn('No prerequisite or degree conclusion is supplied by Python',args['system_instruction'])
         self.assertNotIn('Synthetic passage:',args['system_instruction'])
         self.assertFalse(args['store'])
     def test_no_evidence_skips_generation(self):
         payload={'route':{'safety_status':'CLEAR'},'result':{'status':'RAG_NO_EVIDENCE','message':'No evidence found.','evidence':[]}}
-        with patch('src.enhanced_llm.ask_enhanced_deterministic',return_value=payload),patch('src.enhanced_llm.generate_grounded_response') as gen:
+        with patch('src.enhanced.ask_enhanced_deterministic',return_value=payload),patch('src.enhanced.generate_grounded_response') as gen:
             out=ask_fully_enhanced('Question');gen.assert_not_called();self.assertEqual(out['final_answer'],'No evidence found.');self.assertFalse(build_presentation(out,out['final_answer'])['catalog_evidence'])
     def test_partial_comparison(self):
         def only_latest(query,**kwargs):

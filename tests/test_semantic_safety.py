@@ -6,8 +6,8 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from pydantic import ValidationError
-from src import request_parser as parser, orchestrator, enhanced_llm, response_generator
-from src.enhanced import build_user_summary
+from src import request_parser as parser, orchestrator, enhanced as enhanced_llm, response_generator
+from src.academic_pipeline import build_user_summary
 from src.input_guard import check_input, MESSAGES
 from src.semantic_safety import LocalInputBlocked, SAFETY_MESSAGES, SafetyFlags, resolve_safety_status
 

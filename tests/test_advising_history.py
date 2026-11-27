@@ -35,7 +35,7 @@ class AdvisingHistoryTests(unittest.TestCase):
         from src.memory.database import ConversationStore
         full = ConversationStore('fully_enhanced', self.temp.name, db_factory=self.factory)
         cid = full.create()
-        with patch('src.enhanced_llm.generate_grounded_response', return_value=ANSWER) as generate:
+        with patch('src.enhanced.generate_grounded_response', return_value=ANSWER) as generate:
             out, _ = self.call(QUESTION, store=full, cid=cid, intent='ADVISOR_REQUIRED', asks_for_recommendation=True)
             generate.assert_called_once()
         self.assertTrue(out['saved'])
@@ -46,7 +46,7 @@ class AdvisingHistoryTests(unittest.TestCase):
     def test_stateless_advising_renders_chat_pair(self):
         st = FakeStreamlit(None); history = []
         st.chat_message = Mock(side_effect=st.__getattr__('chat_message'))
-        with patch('src.enhanced_llm.ask_fully_enhanced', return_value=deepcopy(PAYLOAD)):
+        with patch('src.enhanced.ask_fully_enhanced', return_value=deepcopy(PAYLOAD)):
             self.assertTrue(submit(st, QUESTION, 'fully_enhanced', None, None, history))
         self.assertEqual([m['content'] for m in history], [QUESTION, ANSWER])
         self.assertEqual([c.args for c in st.chat_message.call_args_list], [('user',), ('assistant',)])
@@ -61,8 +61,8 @@ class AdvisingHistoryTests(unittest.TestCase):
         self.assertEqual([m['content'] for m in self.store.get(self.cid)['messages']], [QUESTION, ANSWER])
         self.assertEqual([c.args for c in st.chat_message.call_args_list], [('user',), ('assistant',)])
 
-    def test_storage_still_rejects_security_and_out_of_scope(self):
-        for status in ('PRIVACY_BLOCKED', 'INJECTION_BLOCKED', 'CRISIS_SUPPORT', 'HARMFUL_REQUEST', 'SAFETY_UNAVAILABLE', 'OUT_OF_SCOPE'):
+    def test_storage_still_rejects_security(self):
+        for status in ('PRIVACY_BLOCKED', 'INJECTION_BLOCKED', 'CRISIS_SUPPORT', 'HARMFUL_REQUEST', 'SAFETY_UNAVAILABLE', 'SAFETY_UNCERTAIN'):
             with self.subTest(status=status):
                 p = {'route': {'safety_status': 'CLEAR'}, 'result': {'status': status}}
                 with self.assertRaises(ValueError):

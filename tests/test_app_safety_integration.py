@@ -15,7 +15,7 @@ from src.app_safety import (
 from src.input_guard import MAX_INPUT_CHARS, check_input
 
 ROOT = Path(__file__).resolve().parents[1]
-APPS = ("baseline_app.py", "enhanced_app.py", "enhanced_llm_app.py")
+APPS = ("baseline_app.py", "enhanced_app.py")
 QUESTION = "What are the prerequisites for CIS 334?"
 
 class State(dict):
@@ -31,6 +31,12 @@ class FakeStreamlit(types.ModuleType):
         self.events = []
         self.limits = []
         self.sidebar = contextlib.nullcontext()
+
+    def empty(self):
+        class Slot:
+            def container(self): return contextlib.nullcontext()
+            def empty(self): pass
+        return Slot()
 
     def __getattr__(self, name):
         if name in {"form", "spinner", "chat_message", "expander"}:
@@ -66,11 +72,11 @@ def launch(app, question, info="", state=None, debug=False, failure=None, backen
     baseline.MODEL_OPTIONS = {"Test": "test-model"}
     baseline.ModelUnavailableError = type("ModelUnavailableError", (Exception,), {})
     baseline.ask_baseline = Mock(return_value="Baseline answer", side_effect=failure)
-    enhanced = types.ModuleType("src.enhanced")
+    enhanced = types.ModuleType("src.academic_pipeline")
     enhanced.ask_enhanced = Mock(return_value={"route": {"safety_status": "CLEAR"}, "result": {"status": "EQUIVALENT_FOUND"}}, side_effect=failure)
     enhanced.build_user_summary = Mock(return_value="Enhanced answer")
     enhanced.collect_transfer_evidence = Mock(return_value=[])
-    fully = types.ModuleType("src.enhanced_llm")
+    fully = types.ModuleType("src.enhanced")
     fully.ask_fully_enhanced = Mock(return_value={"route": {"safety_status": "CLEAR"}, "result": {"status": "EQUIVALENT_FOUND"}, "final_answer": "Grounded answer"}, side_effect=failure)
     fully.get_evidence = Mock(return_value=[])
     if backend_payload is not None:
@@ -131,10 +137,16 @@ class AppSafetyIntegration(unittest.TestCase):
             with self.subTest(app=app):
                 question = QUESTION if i == 0 else "I've completed COSC 237. What are the prerequisites for CIS 334?"
                 st, backends, _ = launch(app, question, "Completed COSC 237." if i == 0 else "")
+                # The enhanced entry point now uses the full generation backend.
+                # Keep the diagnostic mock to ensure that it is NOT called by the UI.
+                expected_backend = 0 if i == 0 else 2
                 for j, backend in enumerate(backends):
-                    if i != j: backend.assert_not_called()
+                    if expected_backend != j: backend.assert_not_called()
                     elif i == 0: backend.assert_called_once_with(question=question, student_information="Completed COSC 237.", model_name="test-model")
-                    else: backend.assert_called_once_with(question)
+                    else:
+                        backend.assert_called_once()
+                        self.assertEqual(backend.call_args.args, (question,))
+                        self.assertTrue(callable(backend.call_args.kwargs["on_safety_clear"]))
                 self.assertTrue(all(limit == MAX_INPUT_CHARS for limit in st.limits))
                 notice = BASELINE_NOTICE if i == 0 else ENHANCED_NOTICE
                 short_notice = SHORT_BASELINE_NOTICE if i == 0 else SHORT_ENHANCED_NOTICE

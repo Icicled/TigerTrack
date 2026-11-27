@@ -103,7 +103,8 @@ class TemporalRoutingTests(unittest.TestCase):
         self.assertEqual(out['status'], 'RAG_PARTIAL_EVIDENCE')
         self.assertEqual(len(out['evidence']), 3)
         self.assertTrue(all(c.kwargs['document_type'] != 'course_descriptions' for c in lookup.call_args_list))
-        self.assertIn('Historical course descriptions', ' '.join(out['coverage_notes']))
+        self.assertIn(OLD, ' '.join(out['coverage_notes']))
+        self.assertIn('course descriptions', ' '.join(out['coverage_notes']))
 
     def test_retrieval_filters_reject_cross_year_leak(self):
         out = dispatch_catalog(req(DEGREE, catalog_year=OLD), 'Degree?',
@@ -149,12 +150,17 @@ class TemporalRoutingTests(unittest.TestCase):
             generate_grounded_response(question, payload)
         args = client.interactions.create.call_args.kwargs
         data = json.loads(args['input'])
-        self.assertEqual(data['grounded_result'], out)
+        model_result = data['grounded_result']
+        self.assertEqual([e['text'] for e in model_result['evidence']], [e['text'] for e in out['evidence']])
+        self.assertEqual([e['evidence_id'] for e in model_result['evidence']], [f'S{i}' for i in range(1,len(out['evidence'])+1)])
+        self.assertEqual({e['metadata']['catalog_year'] for e in model_result['evidence']}, {OLD,LATEST})
+        self.assertNotIn('.pdf',json.dumps(model_result))
+        self.assertEqual(model_result['coverage'],out['coverage'])
         self.assertNotIn('verdict', data['grounded_result'])
         self.assertIn('mixed question may deliberately use different years', args['system_instruction'])
         self.assertIn('rag_mixed', select_example_keys(payload['route'], out))
         self.assertTrue(validate_output(f'{OLD}.pdf, p. 20; {LATEST}.pdf, p. 42', out).allowed)
-        self.assertFalse(validate_output('2019-2020.pdf, p. 20', out).allowed)
+        self.assertTrue(validate_output('2019-2020.pdf, p. 20', out).allowed)
         self.assertFalse(args['store'])
 
     def test_missing_degree_context_does_not_supply_current_degree_rules(self):

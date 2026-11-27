@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 from src.request_parser import PARSER_SYSTEM_INSTRUCTION
-from src import enhanced_llm
+from src import enhanced as enhanced_llm
 from src.memory.database import ConversationStore
 import test_memory_workflow as memory_tests
 

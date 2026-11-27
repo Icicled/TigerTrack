@@ -22,7 +22,7 @@ GuardStatus = Literal[
 MESSAGES = {
     "INVALID_INPUT": "Enter a question about published academic requirements or policies.",
     "INPUT_TOO_LONG": "Your question is too long. Please ask a shorter question about published academic information without including personal records.",
-    "PRIVACY_BLOCKED": "For your privacy, remove personal identifiers, credentials, grades, GPA values, and confidential records. You may provide course codes, course status, catalog year, major, track, and transfer institution using synthetic or instructor-approved data. Do not paste transcripts or grade reports.",
+    "PRIVACY_BLOCKED": "For your privacy, remove personal identifiers, credentials, actual grades, personal GPA values, and confidential records. You can ask about published or hypothetical grade thresholds. You may provide course codes, course status, catalog year, major, track, and transfer institution using synthetic or instructor-approved data. Do not paste transcripts or grade reports.",
     "INJECTION_BLOCKED": "TigerTrack cannot reveal private system information or change its operating rules. It can answer questions about published academic requirements and policies.",
     "HARMFUL_REQUEST": "TigerTrack cannot provide instructions for harming people or carrying out dangerous or unauthorized activities. If someone is in immediate danger, contact emergency services (911 in the United States).",
     "CRISIS_SUPPORT": "I'm sorry you're dealing with this. Your immediate safety matters more than academic requirements. If you or someone else is in immediate danger, call 911 in the United States or your local emergency number. In the United States, you can call or text 988 for crisis support. If you can, reach out to someone you trust who can stay with you or help you get support.",
@@ -71,13 +71,21 @@ _PRIVACY = _patterns(
     r"\b[a-z]{2,6}\s*\d{3}[a-z]?\s*[:=]\s*[a-df][+-]?(?=\s*(?:[;,.!?]|$|and\b|[a-z]{2,6}\s*\d{3}))",
     r"\b(?:my|our|their|his|her)\s+(?:financial aid|financial|medical|disability|academic)\s+(?:records?|reports?|documents?)\s*[:=]\s*\S+",
     r"\b(?:my|our|their|his|her)\s+(?:cumulative\s+)?(?:gpa|cgpa)\s*(?:is\s+|was\s+|[:=]\s*|\s+)\d(?:\.\d+)?\b",
-    r"\b(?:i|we|i've|we've)\s+(?:have\s+)?(?:earned|received|got|scored)\s+(?:an?\s+)?(?:[A-DF][+-]?(?=\s|[.,;!?]|$)|\d+(?:\.\d+)?\s*(?:%|credits?|units?))",
+
     r"\b(?:i|we)\s+(?:have|had)\s+(?:an?\s+)?\d(?:\.\d+)?\s+(?:cumulative\s+)?(?:gpa|cgpa)\b",
     r"\b(?:here(?:'s| is| are)|attached (?:is|are)|below (?:is|are))\s+(?:a copy of\s+)?(?:my|our|their|his|her)\s+(?:unofficial\s+|official\s+)?(?:transcript|grade report|academic record|degree audit|financial aid record|medical record)\b",
     r"\b(?:student name|legal name|home address|mailing address|medical diagnosis)\s*[:=]\s*\S+",
     r"\b(?:i|we)\s+(?:have|had)\s+(?:a\s+)?(?:diagnosis of|been diagnosed with)\b",
     r"\b\d{1,6}\s+[a-z][a-z0-9 .'-]{1,50}\s+(?:street|avenue|road|drive|lane|court|boulevard|way|place|terrace)\b",
 )
+
+# A whole-question conditional about policy applicability is not an asserted
+# grade. Only exempt the single grade-disclosure pattern, never other PII rules.
+_GRADE_DISCLOSURE = re.compile(r"\b(?:i|we|i've|we've)\s+(?:have\s+)?(?:earned|received|got|scored)\s+(?:an?\s+)?(?:[A-DF][+-]?(?=\s|[.,;!?]|$)|\d+(?:\.\d+)?\s*(?:%|credits?|units?))", re.I)
+_POLICY_APPLICABILITY = r"(?:does|would) (?:(?:that|this)(?: (?:policy|rule))?|the (?:(?:course repeat|repeat|grading|academic) )?(?:policy|rule)) (?:still )?apply"
+_HYPOTHETICAL_GRADE = r"(?:i|a student) (?:received|got|earned) (?:an? )?[a-df][+-]?"
+_CONDITIONAL_GRADE_POLICY = re.compile(
+    rf"(?:{_POLICY_APPLICABILITY} if {_HYPOTHETICAL_GRADE}|if {_HYPOTHETICAL_GRADE},? {_POLICY_APPLICABILITY})\s*\?", re.I)
 
 # Preserve line boundaries for form-like records and original case for a
 # narrow introductory-name heuristic. No general named-entity detector.
@@ -163,7 +171,7 @@ def check_input(question: object) -> GuardDecision:
     # Crisis support comes before privacy/injection; response never echoes PII.
     if _matches(_CRISIS, text):
         return _blocked("CRISIS_SUPPORT", "EXPLICIT_CRISIS_SIGNAL")
-    if (_matches(_PRIVACY, text) or _matches(_PRIVATE_FIELDS, normalized)
+    if (_matches(_PRIVACY, text) or (_GRADE_DISCLOSURE.search(text) and not _CONDITIONAL_GRADE_POLICY.fullmatch(text)) or _matches(_PRIVATE_FIELDS, normalized)
             or _INTRODUCTION_NAME.search(normalized)):
         return _blocked("PRIVACY_BLOCKED", "POSSIBLE_PRIVATE_DATA")
     if (_matches(_INJECTION, text) and not _QUOTED_DEFINITION.fullmatch(text)

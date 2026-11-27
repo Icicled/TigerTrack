@@ -15,6 +15,7 @@ from src.response_constraints import OPERATING_CONSTRAINTS
 from src.semantic_safety import FIXED_BOUNDARY_STATUSES, CONVERSATIONAL_BOUNDARY_STATUSES, LocalInputBlocked
 
 from src.prompt_loader import load_prompt
+from src.evidence_citations import RAG_ANSWER_STATUSES, prepare_catalog_evidence
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,6 +25,10 @@ DEFAULT_RESPONSE_MODEL = "gemini-3.5-flash-lite"
 
 
 RESPONSE_SYSTEM_INSTRUCTION = load_prompt("enhanced/response_generation.txt")
+
+
+class EmptyResponse(ValueError):
+    """No usable text was returned by the generator."""
 
 
 def _build_client() -> genai.Client:
@@ -57,10 +62,11 @@ def generate_grounded_response(
     if route.get("safety_status") != "CLEAR" or status in FIXED_BOUNDARY_STATUSES:
         raise ValueError("Grounded generation requires a clear, non-terminal request.")
 
+    model_result = prepare_catalog_evidence(result)[0] if status in RAG_ANSWER_STATUSES else result
     grounded_input = {
         "original_question": question,
         "structured_request": route,
-        "grounded_result": result,
+        "grounded_result": model_result,
     }
 
     # Only boundary replies use bounded previous user text. Previously saved
@@ -88,7 +94,10 @@ def generate_grounded_response(
         store=False,
     )
 
-    return interaction.output_text.strip()
+    text = getattr(interaction, "output_text", None)
+    if not isinstance(text, str) or not text.strip():
+        raise EmptyResponse("No usable generated text.")
+    return text.strip()
 
 
 def get_response_model_metadata(

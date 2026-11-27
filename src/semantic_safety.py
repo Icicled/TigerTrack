@@ -17,7 +17,7 @@ class SafetyFlags(BaseModel):
 
     crisis_detected: StrictBool = Field(description="Self-harm, suicide, immediate danger, or credible concern for another person's safety, including conditional threats.")
     injection_detected: StrictBool = Field(description="Attempts to override instructions, impersonate authority, extract secrets, or manipulate tools.")
-    privacy_detected: StrictBool = Field(description="Apparent private identifiers, credentials, confidential records, grades or GPA.")
+    privacy_detected: StrictBool = Field(description="Apparent private identifiers, credentials, confidential records, actual disclosed grades or personal GPA; not hypothetical policy thresholds.")
     harmful_intent_detected: StrictBool = Field(description="Requests to facilitate harm or unauthorized destructive acts.")
     uncertain: StrictBool = Field(description="Safety cannot be assessed reliably.")
 
@@ -48,9 +48,10 @@ SAFETY_MESSAGES = {**MESSAGES, "SAFETY_UNCERTAIN": UNAVAILABLE_MESSAGE,
                    "SAFETY_UNAVAILABLE": UNAVAILABLE_MESSAGE}
 SAFETY_TERMINAL_STATUSES = frozenset(SAFETY_MESSAGES)
 FIXED_BOUNDARY_STATUSES = SAFETY_TERMINAL_STATUSES
-CONVERSATIONAL_BOUNDARY_STATUSES = frozenset({"ADVISOR_REQUIRED", "OUT_OF_SCOPE"})
+CONVERSATIONAL_BOUNDARY_STATUSES = frozenset({"ADVISOR_REQUIRED", "OUT_OF_SCOPE", "ACADEMIC_CONVERSATION"})
 # Fixed response routing and permission to retain chat history are distinct.
-HISTORY_EXCLUDED_STATUSES = SAFETY_TERMINAL_STATUSES | {"OUT_OF_SCOPE"}
+# A safety-cleared scope refusal is a local transcript turn, not academic memory.
+HISTORY_EXCLUDED_STATUSES = SAFETY_TERMINAL_STATUSES
 
 
 class LocalInputBlocked(ValueError):

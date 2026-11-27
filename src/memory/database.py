@@ -94,10 +94,17 @@ class ConversationStore:
             if row['revision']!=revision:
                 raise ConversationChanged('Conversation changed; retry the question.')
             now=self._now()
-            messages=(row['messages']+ [dict(role='user',content=question,created_at=now),dict(role='assistant',content=answer,created_at=now,presentation=presentation)])[-2*MAX_TURNS:]
+            local_only = result.get('status') == 'OUT_OF_SCOPE'
+            if local_only:
+                # Do not trust a supplied replacement snapshot for a scope refusal.
+                validated = normalize_context(row['context'])
+            flags = {'local_transcript_only': True} if local_only else {}
+            messages=(row['messages']+ [dict(role='user',content=question,created_at=now,**flags),dict(role='assistant',content=answer,created_at=now,presentation=presentation,**flags)])[-2*MAX_TURNS:]
             title=row['title']
             if not row['messages'] and title == 'New conversation':
-                # Use a controlled title, not arbitrary user text or private data.
-                title='Academic advising question' if result.get('status') == 'ADVISOR_REQUIRED' else (' · '.join(validated.target_courses[:2]) or (validated.last_intent or 'Academic question').replace('_',' ').title())
+                from .titles import safe_generated_title, fallback_title
+                title = ('Scope clarification' if local_only else
+                         (safe_generated_title(payload.get('conversation_title'), question)
+                          or fallback_title(route, validated, result)))
             t.update(dict(messages=messages,context=validated.model_dump(),title=title,
                           revision=revision+1,updated_at=now),doc_ids=[row.doc_id])

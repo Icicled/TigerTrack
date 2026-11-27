@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from src.prompt_loader import load_prompt, load_examples
 
-PROMPT_VERSION = 'student-friendly-v7-rag'
+PROMPT_VERSION = 'student-friendly-v11-final'
 
 STYLE_INSTRUCTION = load_prompt("enhanced/personality.txt")
 
@@ -27,6 +27,8 @@ EXAMPLES = load_examples("enhanced/few_shot_examples.json", required_keys={
     'transfer_match',
     'transfer',
     'clarify',
+    'rag_general',
+    'rag_lookup',
     'rag_prereq',
     'rag_degree',
     'rag_mixed',
@@ -50,7 +52,7 @@ def select_example_keys(route: dict, result: object) -> tuple[str, ...]:
             if 'DEGREE_REQUIREMENT_STATUS' in intents: keys.append('rag_degree')
             if 'POLICY_INFORMATION' in intents: keys.append('rag_policy')
             return tuple(keys[:3])
-        if intent == 'PREREQUISITE_LOOKUP': return ('lookup', 'rag_prereq')
+        if intent == 'PREREQUISITE_LOOKUP': return ('rag_lookup', 'rag_prereq')
         if intent == 'PREREQUISITE_ELIGIBILITY': return ('rag_prereq',)
         if intent == 'DEGREE_REQUIREMENT_STATUS': return ('rag_degree',)
         return ('rag_policy',)
@@ -94,5 +96,7 @@ def select_example_keys(route: dict, result: object) -> tuple[str, ...]:
 
 def build_style_instruction(route: dict, result: object) -> str:
     keys = select_example_keys(route, result)
-    demos = '\n\n'.join([GENERAL_EXAMPLE, *(EXAMPLES[k] for k in keys)])
+    rag = isinstance(result, dict) and result.get('status') in {'RAG_EVIDENCE_RETRIEVED', 'RAG_PARTIAL_EVIDENCE'}
+    general = EXAMPLES['rag_general'] if rag else GENERAL_EXAMPLE
+    demos = '\n\n'.join(filter(None, [general, *(EXAMPLES[k] for k in keys)]))
     return STYLE_INSTRUCTION + '\n\nFICTIONAL STYLE EXAMPLES\n\n' + demos

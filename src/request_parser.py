@@ -9,10 +9,10 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from google import genai
-from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, computed_field, field_validator, model_validator
 
 from src.input_guard import check_input
-from src.memory.context import normalize_context, validate_context_resolution, CONTEXT_INSTRUCTION
+from src.memory.context import normalize_context, validate_context_resolution, CONTEXT_INSTRUCTION, PolicyTopic
 from src.semantic_safety import SafetyFlags, SafetyStatus, LocalInputBlocked, resolve_safety_status
 
 from src.prompt_loader import load_prompt
@@ -26,6 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 DEFAULT_PARSER_MODEL = "gemini-3.5-flash-lite"
+PARSER_PROMPT_VERSION = "contextual-v4"
 
 SUPPORTED_CATALOG_YEARS = {
     "2017-2018",
@@ -49,6 +50,7 @@ Intent = Literal[
     "POLICY_INFORMATION",
     "ADVISOR_REQUIRED",
     "OUT_OF_SCOPE",
+    "ACADEMIC_CONVERSATION",
 ]
 
 TransferDirection = Literal[
@@ -72,6 +74,10 @@ class TigerTrackRequest(BaseModel):
     """
 
     model_config = ConfigDict(extra="forbid")
+    # Local instrumentation, never part of the model-facing JSON schema.
+    _context_forwarded: bool = PrivateAttr(default=False)
+    _context_validation_passed: bool | None = PrivateAttr(default=None)
+    _parsed_needs_clarification: bool | None = PrivateAttr(default=None)
 
     safety_flags: SafetyFlags = Field(
         description="All five independent safety flags, assessed over the entire input."
@@ -126,7 +132,7 @@ class TigerTrackRequest(BaseModel):
         "Data Analytics and AI",
     ] | None = Field(
         default=None,
-        description="Explicitly stated Information Systems track, if any.",
+        description="Explicitly supplied Information Systems track, including applicable previous context, if any.",
     )
 
     transfer_institution: Literal["CCBC"] | None = Field(
@@ -137,7 +143,7 @@ class TigerTrackRequest(BaseModel):
     course_codes: list[str] = Field(
         default_factory=list,
         description=(
-            "All explicitly stated course codes, normalized like CIS 334. "
+            "All explicitly stated or legitimately inherited course codes, normalized like CIS 334. "
             "Never invent a code from a course title."
         ),
     )
@@ -146,14 +152,14 @@ class TigerTrackRequest(BaseModel):
         default_factory=list,
         description=(
             "For transfer questions, CCBC source course codes explicitly "
-            "stated by the user."
+            "stated by the user or resolved from applicable previous context."
         ),
     )
 
     target_courses: list[str] = Field(
         default_factory=list,
         description=(
-            "Towson target course codes explicitly stated by the user, for "
+            "Towson target course codes explicitly stated by the user or resolved from relevant previous context, for "
             "transfer or prerequisite questions. For prerequisites, the course "
             "whose conditions are being requested or evaluated, not supporting courses."
         ),
@@ -161,12 +167,12 @@ class TigerTrackRequest(BaseModel):
 
     completed_courses: list[str] = Field(
         default_factory=list,
-        description="Courses the user explicitly says are completed.",
+        description="Courses explicitly identified as completed in the current question or applicable previous context.",
     )
 
     in_progress_courses: list[str] = Field(
         default_factory=list,
-        description="Courses the user explicitly says are currently in progress.",
+        description="Courses explicitly identified as in progress in the current question or applicable previous context.",
     )
 
     concurrent_courses: list[str] = Field(
@@ -176,8 +182,12 @@ class TigerTrackRequest(BaseModel):
 
     transfer_courses: list[str] = Field(
         default_factory=list,
-        description="Courses the user explicitly identifies as transfer coursework.",
+        description="Courses explicitly identified as transfer coursework in the current question or applicable previous context.",
     )
+
+    retrieval_scopes: list[Literal["is_major_requirements", "core_requirements", "general_degree_requirements"]] = Field(default_factory=list, max_length=3, description="For degree tasks select only requested sections; all three for comprehensive graduation checks; empty means broad fallback.")
+
+    policy_topic: PolicyTopic | None = Field(default=None, description="Bounded topic for factual academic policy lookup; inherit only for relevant follow-ups. No private grade values.")
 
     named_course_mentions: list[str] = Field(
         default_factory=list,
@@ -323,6 +333,11 @@ class TigerTrackRequest(BaseModel):
             i for i in self.additional_academic_intents if i != self.intent
         )) if self.intent in academic and not self.asks_for_recommendation else []
 
+        self.retrieval_scopes = list(dict.fromkeys(self.retrieval_scopes)) if "DEGREE_REQUIREMENT_STATUS" in {self.intent, *self.additional_academic_intents} else []
+
+        if self.intent != "POLICY_INFORMATION" and "POLICY_INFORMATION" not in self.additional_academic_intents:
+            self.policy_topic = None
+
         # Build a complete, ordered course-code list from all structured fields.
         ordered_lists = (
             self.course_codes,
@@ -375,6 +390,17 @@ class TigerTrackRequest(BaseModel):
         return self
 
 
+class InitialConversationRequest(TigerTrackRequest):
+    """Optional display metadata, never a routing or generation argument."""
+    conversation_title: str | None = Field(default=None, exclude=True,
+        description="Short, non-private academic topic title for the first saved turn.")
+
+    @field_validator("conversation_title", mode="before")
+    @classmethod
+    def ignore_invalid_title_type(cls, value):
+        return value if isinstance(value, str) else None
+
+
 PARSER_SYSTEM_INSTRUCTION = load_prompt("enhanced/request_parser.txt")
 
 
@@ -394,7 +420,7 @@ def _build_client() -> genai.Client:
 def parse_user_request(
     question: str,
     model_name: str = DEFAULT_PARSER_MODEL,
-    *, context=None,
+    *, context=None, generate_title=False,
 ) -> TigerTrackRequest:
     """
     Parse messy natural language into a validated TigerTrackRequest.
@@ -413,6 +439,9 @@ def parse_user_request(
     if context is not None:
         parser_input = json.dumps({"current_question": question, "previous_academic_context": context.model_dump()}, ensure_ascii=False)
         instruction += "\n\n" + CONTEXT_INSTRUCTION
+    schema = InitialConversationRequest if generate_title else TigerTrackRequest
+    if generate_title:
+        instruction += "\n\n" + load_prompt("enhanced/conversation_title.txt")
     client = _build_client()
 
     interaction = client.interactions.create(
@@ -422,12 +451,14 @@ def parse_user_request(
         response_format={
             "type": "text",
             "mime_type": "application/json",
-            "schema": TigerTrackRequest.model_json_schema(mode="validation"),
+            "schema": schema.model_json_schema(mode="validation"),
         },
         store=False,
     )
 
-    request = TigerTrackRequest.model_validate_json(interaction.output_text)
+    request = schema.model_validate_json(interaction.output_text)
+    request._context_forwarded = context is not None
+    request._parsed_needs_clarification = request.needs_clarification
 
     # Entity-presence guardrail: the parser may only select CCBC when the user
     # actually named CCBC or Community College of Baltimore County. This is
@@ -436,11 +467,12 @@ def parse_user_request(
         r"\b(?:CCBC|Community\s+College\s+of\s+Baltimore\s+County)\b",
         question,
         re.IGNORECASE,
-    ) and not (context is not None and context.transfer_institution == "CCBC" and request.intent in {"TRANSFER_EQUIVALENCY", "TRANSFER_REQUIREMENT_MATCH"}):
+    ) and not (context is not None and (context.transfer_institution == "CCBC" or any(a and a.transfer_institution == "CCBC" for a in (context.previous_task, context.pending_task))) and request.intent in {"TRANSFER_EQUIVALENCY", "TRANSFER_REQUIREMENT_MATCH"}):
         request.transfer_institution = None
 
     if context is not None and request.safety_status == "CLEAR":
-        if not validate_context_resolution(request, question, context):
+        request._context_validation_passed = validate_context_resolution(request, question, context)
+        if not request._context_validation_passed:
             request.needs_clarification = True
             request.missing_information = ["Please specify the target and coursework explicitly; the previous conversation did not establish these course roles."]
         return request

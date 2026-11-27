@@ -18,8 +18,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_TRANSFER_FILE = (
     BASE_DIR
     / "data"
-    / "raw"
-    / "transfer"
+    / "structured"
     / "CCBCTransferEquivalency.xlsx"
 )
 SHEET_NAME = "EQInMyList"
@@ -322,6 +321,14 @@ def find_ccbc_courses_for_towson(
         _row_to_result(row) for _, row in direct_matches.iterrows()
     ]
 
+    comment_results = []
+    for _, row in data.iterrows():
+        if row["equivalent_code"] == normalized_target:
+            continue
+        comment = _clean_optional_text(row["Comments"])
+        if comment and normalized_target in {f"{m[1].upper()} {m[2].upper()}" for m in COURSE_CODE_PATTERN.finditer(comment)}:
+            comment_results.append(_row_to_result(row))
+
     combination_results = []
 
     for rule in COMBINATION_RULES:
@@ -348,6 +355,7 @@ def find_ccbc_courses_for_towson(
         "towson_course": normalized_target,
         "direct_matches": direct_results,
         "combination_matches": combination_results,
+        "comment_candidates": comment_results,
     }
 
 

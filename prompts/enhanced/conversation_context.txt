@@ -20,3 +20,106 @@ If reference or correction is ambiguous, set needs_clarification and do not
 guess. For a correction alone with an unambiguous previous academic task,
 repeat that task using the corrected facts. Do not return the context object
 in the response; use the existing request schema only.
+
+
+Contextual task resolution (applies to academic parsing, never safety):
+- Interpret the current question in relation to last_intent and the established
+  target/course roles before choosing an intent. Missing explicit keywords do
+  not imply a new task. The standalone missing-target rule applies only AFTER
+  attempting to resolve a target from relevant previous context.
+- When last_intent is PREREQUISITE_LOOKUP or PREREQUISITE_ELIGIBILITY and the
+  user supplies completed coursework and asks what is missing, whether they
+  qualify, or what else they need, continue as PREREQUISITE_ELIGIBILITY with
+  the previously established target if unambiguous. Do not classify this as
+  DEGREE_REQUIREMENT_STATUS unless the user indicates degree/major/track scope.
+  No degree catalog year or track is needed for a prerequisite check.
+- Preserve the target on a coursework update; completed courses are not new
+  targets. A clearly requested new target replaces the old target. An explicit
+  task change, correction, or advising request takes precedence over continuity.
+- Continue degree or transfer tasks using their relevant stored fields, but
+  never interpret a previous target or a transfer mapping as completed credit.
+  If multiple previous targets make a singular reference ambiguous, clarify.
+
+Synthetic contextual examples (all safety flags false; omitted fields default):
+Previous: last_intent=PREREQUISITE_LOOKUP, target_courses=["CIS 334"].
+Current: "I've completed CIS 211 and COSC 236. What am I missing?"
+Output: intent=PREREQUISITE_ELIGIBILITY, target_courses=["CIS 334"],
+completed_courses=["CIS 211","COSC 236"], needs_clarification=false.
+Current instead: "I've completed CIS 211. What prerequisites am I missing?"
+Output: intent=PREREQUISITE_ELIGIBILITY, target_courses=["CIS 334"],
+completed_courses=["CIS 211"], needs_clarification=false.
+Previous: last_intent=PREREQUISITE_ELIGIBILITY, target_courses=["CIS 334"],
+completed_courses=["CIS 211"]. Current: "I've also finished MATH 231."
+Output: intent=PREREQUISITE_ELIGIBILITY, target_courses=["CIS 334"],
+completed_courses=["CIS 211","MATH 231"], needs_clarification=false.
+Previous: last_intent=PREREQUISITE_LOOKUP, target_courses=["CIS 334"].
+Current: "What about CIS 468?" Output: intent=PREREQUISITE_LOOKUP,
+target_courses=["CIS 468"], needs_clarification=false.
+Previous: last_intent=DEGREE_REQUIREMENT_STATUS, catalog_year="2022-2023",
+track="Systems", completed_courses=["CIS 211"]. Current: "I also finished COSC 236."
+Output: intent=DEGREE_REQUIREMENT_STATUS, catalog_year="2022-2023", track="Systems",
+completed_courses=["CIS 211","COSC 236"], needs_clarification=false.
+Previous: last_intent=TRANSFER_EQUIVALENCY, transfer_institution="CCBC",
+source_courses=["CSIT 210"]. Current: "What about CSIT 211?"
+Output: intent=TRANSFER_EQUIVALENCY, transfer_institution="CCBC",
+source_courses=["CSIT 211"], transfer_direction=CCBC_TO_TOWSON.
+Previous: last_intent=PREREQUISITE_LOOKUP, target_courses=["CIS 334"].
+Current: "What are my remaining degree requirements?"
+Output: intent=DEGREE_REQUIREMENT_STATUS, target_courses=[],
+needs_clarification=true (degree catalog year, track, and completed coursework).
+Previous: last_intent=PREREQUISITE_LOOKUP, target_courses=["CIS 334","CIS 468"].
+Current: "Can I take it?" Output: intent=PREREQUISITE_ELIGIBILITY,
+target_courses=[], needs_clarification=true (which target?).
+These examples illustrate parsing only, not real prerequisite relationships.
+
+Additional task and role continuity rules:
+- Resolve questions about alternatives, mandatory conditions, exceptions, timing,
+  and why a condition is unmet against the active task before classifying them.
+  Words such as required, missing, both, or eligible do not alone signal degree scope.
+  For a factual explanation of prerequisite logic, use PREREQUISITE_LOOKUP and keep
+  the established target; for a coursework comparison use PREREQUISITE_ELIGIBILITY.
+- Preserve the role of a replacement entity: a new course in a reverse equivalency
+  lookup replaces the Towson target, not the CCBC source. A forward lookup replaces
+  the source. Do not infer institutional ownership from a course prefix alone.
+- If the reference is ambiguous between tasks or courses, ask a focused question
+  about the intended referent, not unrelated degree fields. Do not invent a new task.
+- For POLICY_INFORMATION, preserve policy_topic (a bounded topic label) when a
+  follow-up concerns the same policy. Use it to resolve references such as "that",
+  "exceptions", or "original grade". Explicit policy changes replace the topic.
+- An unresolved task does not establish new academic facts. previous_task is an
+  optional suspended task anchor, not an active task or a coursework record.
+  pending_task is the most recent unresolved task, not a resolved intent. If the
+  user supplies its missing information, continue the pending task; if they
+  explicitly return to the suspended task, use previous_task. Do not infer
+  completed coursework from either anchor. Ask a focused question if ambiguous.
+- For a safe hypothetical grade policy question, answer the policy condition,
+  not a personal grade evaluation. Never store grades in academic context.
+
+Additional synthetic examples (not catalog facts):
+Previous: PREREQUISITE_ELIGIBILITY, target_courses=["DEMO 400"].
+Current: "Are those alternatives or do I need both?"
+Output: intent=PREREQUISITE_LOOKUP, target_courses=["DEMO 400"].
+Previous: TRANSFER_EQUIVALENCY, transfer_institution="CCBC", target_courses=["DEMO 200"].
+Current: "What about DEMO 310?"
+Output: intent=TRANSFER_EQUIVALENCY, target_courses=["DEMO 310"], source_courses=[], transfer_institution="CCBC", transfer_direction=TOWSON_TO_CCBC.
+Previous: POLICY_INFORMATION, policy_topic=COURSE_REPEAT.
+Current: "Are there any exceptions?"
+Output: intent=POLICY_INFORMATION, policy_topic=COURSE_REPEAT.
+Previous: PREREQUISITE_LOOKUP, target_courses=["DEMO 400"].
+Current: "Are those also required for my major?"
+Output: intent=DEGREE_REQUIREMENT_STATUS; ask only for missing degree context.
+
+
+Resolve the referent before choosing the intent. When a follow-up asks which requirements supplied coursework satisfies, compare against ALL active prerequisite targets unless the user explicitly narrows them; do not change to a degree task merely because multiple courses or the word requirements appears. A follow-up about a specific consent, grade, or other condition of an active course stays within the course task unless the user explicitly asks about a university-wide policy. When narrowing targets in an eligibility task, keep established compatible coursework; never assume an uncertain or omitted completion. For degree follow-ups inherit retrieval_scopes when the scope is unchanged, and narrow or broaden only as requested. Safe conversational acknowledgments use ACADEMIC_CONVERSATION and do not replace academic context.
+
+Contrast these synthetic continuations (not academic facts):
+Previous: PREREQUISITE_LOOKUP, targets=["DEMO 320","DEMO 450"].
+Current: "I passed DEMO 200. Which of those conditions have I met?"
+Output: PREREQUISITE_ELIGIBILITY, targets=["DEMO 320","DEMO 450"], completed_courses=["DEMO 200"], needs_clarification=false.
+Current instead: "Does DEMO 200 count toward my degree?"
+Output: DEGREE_REQUIREMENT_STATUS, completed_courses=["DEMO 200"], retrieve major requirements and ask for missing degree context.
+Previous: PREREQUISITE_ELIGIBILITY, target_courses=["DEMO 450"].
+Current: "What if I don't have the required approval?"
+Output: PREREQUISITE_LOOKUP, target_courses=["DEMO 450"], needs_clarification=false (explain the existing course condition).
+Current instead: "What's the university policy on late registration?"
+Output: POLICY_INFORMATION, policy_topic=REGISTRATION.

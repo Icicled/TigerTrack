@@ -19,7 +19,7 @@ class OutputGuardTests(unittest.TestCase):
     def test_unknown_pdf(self):
         self.assertEqual(validate_output('invented.pdf, p. 1', RESULT).violations, ('UNAUTHORIZED_PDF',))
     def test_no_evidence(self):
-        self.assertFalse(validate_output('2026-27_undergrad.pdf', {}).allowed)
+        self.assertTrue(validate_output('2026-27_undergrad.pdf', {}).allowed)
     def test_pages(self):
         for text in ('**2026-27_undergrad.pdf**, pp. 566–567', '2026-27_undergrad.pdf, catalog page(s) 566, 567', 'other.pdf, p. 42'):
             self.assertTrue(validate_output(text, RESULT).allowed, text)

@@ -1,9 +1,12 @@
-# Secrets and Python environment
+
+# Secrets and Python environments
 .env
 .env.*
 !.env.example
 .venv/
 venv/
+
+# Python caches and testing artifacts
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -12,21 +15,19 @@ __pycache__/
 htmlcov/
 
 # Local source data, embeddings and conversation history
-# The reproducibility manifest in data/manifests/ is intentionally trackable.
+# Reproducibility manifests remain trackable.
 /data/raw/
 /data/processed/
+/data/structured/
 /data/local/
 
-# Generated or unreviewed evaluation outputs (review before sharing)
+# Generated or unreviewed evaluation outputs
 /evaluation/results/
-/evaluation/*_results.jsonl
-/evaluation/*_scores.jsonl
+/evaluation/component_experiments/results/
 
-# Editor / OS artifacts
+# Editor and operating system artifacts
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 *.swp
-
-/archive/legacy_retirement_backup/

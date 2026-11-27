@@ -346,6 +346,8 @@ def find_ccbc_options_for_towson_course(
         ),
         "direct_options": raw["direct_matches"],
         "combination_options": raw["combination_matches"],
+        "comment_candidates": raw.get("comment_candidates", []),
+        "comment_candidate_notice": "Notes mentioning the requested target are candidates, not automatic equivalents. Read the exact wording and keep every stated condition; the row course may not be the course named in a conditional mapping.",
         "requires_official_review": not has_matches,
     }
 

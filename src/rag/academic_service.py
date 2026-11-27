@@ -11,6 +11,10 @@ ACADEMIC_INTENTS = frozenset({'PREREQUISITE_LOOKUP', 'PREREQUISITE_ELIGIBILITY',
 RAG_STATUSES = frozenset({'RAG_EVIDENCE_RETRIEVED', 'RAG_PARTIAL_EVIDENCE',
                           'RAG_NO_EVIDENCE', 'RAG_UNAVAILABLE'})
 LATEST = '2026-2027'
+# Audited indexed corpus maxima: 9 IS major, 30 Core and 7 general degree
+# passages per year. Keep modest headroom while retrieving complete eligible
+# degree sections in the current corpus. Future growth remains bounded.
+DEGREE_LIMITS = {'is_major_requirements': 16, 'core_requirements': 32, 'general_degree_requirements': 8}
 
 
 def dispatch_catalog(request, question, *, retriever=None, index_path=None):
@@ -44,16 +48,18 @@ def dispatch_catalog(request, question, *, retriever=None, index_path=None):
     plans = []
     missing = []
     if 'DEGREE_REQUIREMENT_STATUS' in intents:
-        if request.student_specific and (not request.catalog_year or not request.track):
-            missing.append('Please specify your applicable degree catalog year and Information Systems track before I compare your coursework.')
+        scopes = set(getattr(request, 'retrieval_scopes', []) or DEGREE_LIMITS)
+        if request.student_specific and (not request.catalog_year or ('is_major_requirements' in scopes and not request.track)):
+            missing.append('Please specify your applicable degree catalog year' + (' and Information Systems track' if 'is_major_requirements' in scopes else '') + ' before I compare your coursework.')
         else:
             for year in degree_years:
-                for kind, k in [('is_major_requirements', 16), ('core_requirements', 6), ('general_degree_requirements', 6)]:
-                    plans.append((year, kind, None, k, 'degree', kind == 'is_major_requirements'))
+                for kind, k in DEGREE_LIMITS.items():
+                    if kind in scopes:
+                        plans.append((year, kind, None, k, 'degree', True))
     if any(i.startswith('PREREQUISITE') for i in intents):
         course_year = getattr(request, 'course_catalog_year', None) or LATEST
         if course_year != LATEST:
-            missing.append(f'Historical course descriptions for {course_year} are outside the indexed scope. Current course information is indexed for {LATEST}; it cannot establish historical prerequisites.')
+            missing.append(f"I only have course descriptions from the {LATEST} catalog, so I can't confirm what the prerequisites were in {course_year}.")
         elif not request.target_courses:
             missing.append('Please specify the course code whose description or prerequisites you want to check.')
         else:
@@ -63,6 +69,7 @@ def dispatch_catalog(request, question, *, retriever=None, index_path=None):
         for kind, k in [('academic_policy', 8), ('transfer_policy', 4), ('general_degree_requirements', 4), ('core_requirements', 4)]:
             plans.append((LATEST, kind, None, k, 'policy', kind == 'academic_policy'))
     base['requested_intents'] = intents
+    base['degree_retrieval_scopes'] = list(dict.fromkeys(p[1] for p in plans if p[4]=='degree'))
     base['coverage_notes'] = missing
     base['catalog_years'] = list(dict.fromkeys(p[0] for p in plans))
     seen = set(); failed = False; missing_required = bool(missing)
@@ -70,6 +77,8 @@ def dispatch_catalog(request, question, *, retriever=None, index_path=None):
         # Distinguish historical degree evidence from current registration evidence.
         # Preserve one embedding per year by reusing the same query across filters.
         query = ' | '.join(filter(None, [year, ', '.join(intents), request.track, ', '.join(request.target_courses), question]))
+        if purpose == 'policy' and getattr(request, 'policy_topic', None):
+            query += ' | ' + request.policy_topic.replace('_', ' ').lower()
         scope = {'catalog_year': year, 'document_type': kind}
         if code:
             scope['course_code'] = code
@@ -88,10 +97,13 @@ def dispatch_catalog(request, question, *, retriever=None, index_path=None):
         base['coverage'].append({**scope, 'purpose': purpose, 'status': state, 'count': len(matches),
                                  'eligible_count': eligible_count,
                                  'truncated': type(eligible_count) is int and eligible_count > len(matches)})
+        if purpose == 'degree' and type(eligible_count) is int and eligible_count > len(matches):
+            missing_required = True
+            missing.append(f'Only {len(matches)} of {eligible_count} eligible {kind.replace("_", " ")} passages for {year} were retrieved; this is not complete indexed coverage.')
         if not matches and required:
             missing_required = True
             if purpose == 'course':
-                missing.append(f'I could not retrieve a usable current course description for {code} ({year}). This does not establish that the course was discontinued or that it has no prerequisites.')
+                missing.append(f"I couldn't find a usable course description for {code} in the {year} catalog. I don't have enough information to say whether it was discontinued or whether it has prerequisites.")
             else:
                 missing.append(f'No usable {kind.replace("_", " ")} evidence was retrieved for {year}.')
         for match in matches:
