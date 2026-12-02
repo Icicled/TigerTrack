@@ -9,13 +9,10 @@ from google import genai
 # Model configuration
 # ---------------------------------------------------------
 
-MODEL_OPTIONS = {
-    "Gemini 3.8 Flash": "gemini-3.8-flash",
-    "Gemini 3.5 Flash-Lite": "gemini-3.5-flash-lite",
-    "Gemini 3.6 Flash": "gemini-3.6-flash",
-}
+DEFAULT_MODEL_NAME = "gemini-3.5-flash-lite"
 
-DEFAULT_MODEL_NAME = "gemini-3.8-flash"
+# Fixed generation model for the controlled baseline/enhanced comparison.
+MODEL_OPTIONS = {"Gemini 3.5 Flash-Lite": DEFAULT_MODEL_NAME}
 
 # Backward-compatible name used by the evaluation runner.
 MODEL_NAME = DEFAULT_MODEL_NAME
@@ -46,7 +43,7 @@ client = genai.Client(api_key=api_key)
 # ---------------------------------------------------------
 
 class ModelUnavailableError(Exception):
-    """Raised when the selected Gemini model is temporarily unavailable."""
+    """Raised when the fixed Gemini model is temporarily unavailable."""
     pass
 
 
@@ -77,7 +74,7 @@ def ask_baseline(
     model_name: str = DEFAULT_MODEL_NAME,
 ) -> str:
     """
-    Send a question to the selected baseline Gemini model.
+    Send a question to the fixed baseline Gemini model.
 
     The baseline receives no Towson knowledge base,
     retrieval tools, structured academic rules,
@@ -117,8 +114,7 @@ def ask_baseline(
         ):
             raise ModelUnavailableError(
                 f"{get_model_label(model_name)} is currently experiencing "
-                "high demand. Try another model or try this request again "
-                "shortly."
+                "high demand. Try this request again shortly."
             ) from error
 
         raise
@@ -131,7 +127,7 @@ def ask_baseline(
 def main():
     print("=" * 60)
     print("TigerTrack Baseline")
-    print(f"Default model: {get_model_label(DEFAULT_MODEL_NAME)}")
+    print(f"Fixed model: {get_model_label(DEFAULT_MODEL_NAME)}")
     print("No RAG, academic rules, or external retrieval")
     print("=" * 60)
 

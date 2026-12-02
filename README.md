@@ -112,7 +112,7 @@ The parser resolves intent, course codes, track, supplied coursework and catalog
 
 | Component | Current source configuration |
 | --- | --- |
-| Baseline | `gemini-3.8-flash` default; selectable `gemini-3.5-flash-lite` and `gemini-3.6-flash` (`src/baseline.py`) |
+| Baseline | `gemini-3.5-flash-lite` (fixed; `src/baseline.py`) |
 | Structured parser | `gemini-3.5-flash-lite` (`src/request_parser.py`) |
 | Response generator | `gemini-3.5-flash-lite` (`src/response_generator.py`) |
 | Embeddings | `gemini-embedding-001`, 768 dimensions (`src/rag/config.py`); provider may report an alias in quota messages |
@@ -166,7 +166,7 @@ python -m streamlit run evaluation/evaluation_builder.py
 python -m streamlit run evaluation/evaluation_runner.py
 ```
 
-The existing runner collects and grades baseline responses only; the paired enhanced evaluator remains future work. For a controlled comparison, select the same generation model in both arms (the documented enhanced default is Gemini 3.5 Flash-Lite), use identical independent questions and context, and score against a shared reference rubric. Separate structured transfer from catalog RAG cases. Record accuracy, completeness, citation support, retrieval relevance and coverage, boundary behavior, latency, token usage and errors when available. Do not give reference answers to either model. A frozen copy is not necessarily an unseen holdout. See [evaluation/README.md](evaluation/README.md) for commands and protocol.
+The existing runner collects and grades baseline responses only; the paired enhanced evaluator remains future work. Both baseline and enhanced systems use Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) for response generation in the standard application configuration. The baseline model is fixed, with no model-selection control. Holding the generation model constant reduces confounding from differences in model capability and allows evaluation of the collective effect of the system enhancements, not the individual contribution of each enhancement. Use identical independent questions and comparable context, and score against a shared reference rubric. Keep historical results under their original model IDs and exclude other-model results from the controlled comparison. Separate structured transfer from catalog RAG cases. Record accuracy, completeness, citation support, retrieval relevance and coverage, boundary behavior, latency, token usage and errors when available. Do not give reference answers to either model. A frozen copy is not necessarily an unseen holdout. See [evaluation/README.md](evaluation/README.md) for commands and protocol.
 
 ## 6. Repository map
 

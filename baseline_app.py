@@ -24,31 +24,15 @@ st.title("🐯 TigerTrack")
 st.subheader("Baseline System")
 
 # ---------------------------------------------------------
-# Model selector
+# Fixed model
 # ---------------------------------------------------------
 
 with st.sidebar:
-    st.markdown("### Model settings")
-    model_labels = list(MODEL_OPTIONS.keys())
-
-    default_label = next(
-        label
-        for label, model_id in MODEL_OPTIONS.items()
-        if model_id == DEFAULT_MODEL_NAME
-    )
-
-    selected_model_label = st.selectbox(
-        "Baseline model",
-        model_labels,
-        index=model_labels.index(default_label),
-        help=(
-            "Choose the Gemini model used for this baseline request. "
-            "For final evaluation, use one fixed model consistently."
-        ),
-    )
-
-    selected_model = MODEL_OPTIONS[selected_model_label]
-    st.caption(f"{selected_model} · Zero-shot · No catalog retrieval")
+    st.markdown("### Model")
+    fixed_model = DEFAULT_MODEL_NAME
+    fixed_model_label = next(label for label, model_id in MODEL_OPTIONS.items() if model_id == fixed_model)
+    st.caption(f"{fixed_model_label} · `{fixed_model}`")
+    st.caption("Fixed for comparison with the enhanced system · Zero-shot · No catalog retrieval")
     with st.expander("Privacy & academic limitations", expanded=False):
         st.caption(PUBLIC_CHAT_NOTICE)
         st.caption(BASELINE_NOTICE)
@@ -102,7 +86,7 @@ if submitted:
     else:
         try:
             with st.spinner(
-                f"Generating response with {selected_model_label}..."
+                f"Generating response with {fixed_model_label}..."
             ):
                 response = ask_baseline(
                     question=question.strip(),
@@ -111,19 +95,19 @@ if submitted:
                         if student_information.strip()
                         else None
                     ),
-                    model_name=selected_model,
+                    model_name=fixed_model,
                 )
 
             st.markdown("### Response")
             st.caption(
-                f"Model used: `{selected_model}` "
-                f"({selected_model_label})"
+                f"Model used: `{fixed_model}` "
+                f"({fixed_model_label})"
             )
             st.write(response)
             st.caption(SHORT_BASELINE_NOTICE)
 
         except ModelUnavailableError:
-            st.warning("The selected model is unavailable. Please try again later.")
+            st.warning("The baseline model is unavailable. Please try again later.")
 
         except Exception:
             st.error(
