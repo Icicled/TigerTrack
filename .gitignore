@@ -14,11 +14,22 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Local source data, embeddings and conversation history
-# Reproducibility manifests remain trackable.
-/data/raw/
-/data/processed/
-/data/structured/
+# Academic knowledge base
+/data/raw/*
+!/data/raw/catalogs/
+/data/raw/catalogs/*
+!/data/raw/catalogs/*_undergrad.pdf
+
+/data/processed/*
+!/data/processed/rag/
+/data/processed/rag/*
+!/data/processed/rag/chunks.json
+!/data/processed/rag/catalog_index.npz
+
+/data/structured/*
+!/data/structured/CCBCTransferEquivalency.xlsx
+
+# Private conversation history and runtime data
 /data/local/
 
 # Generated or unreviewed evaluation outputs
